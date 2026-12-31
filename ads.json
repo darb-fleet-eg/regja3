@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-31T11:27:57.782Z",
+ "updatedAt": "2026-12-31T11:38:08.656Z",
  "coverage": [
   "cairo",
   "giza",
@@ -54,7 +54,7 @@
    "used": 47,
    "unknown": 42,
    "new": 31,
-   "checkedAt": "2026-12-31T11:27:57.782Z"
+   "checkedAt": "2026-12-31T11:38:08.656Z"
   },
   "giza": {
    "name": "الجيزة",
@@ -64,7 +64,7 @@
    "used": 54,
    "unknown": 36,
    "new": 30,
-   "checkedAt": "2026-12-31T11:27:57.782Z"
+   "checkedAt": "2026-12-31T11:38:08.656Z"
   },
   "alexandria": {
    "name": "الإسكندرية",
@@ -74,7 +74,7 @@
    "used": 41,
    "unknown": 44,
    "new": 35,
-   "checkedAt": "2026-12-31T11:27:57.782Z"
+   "checkedAt": "2026-12-31T11:38:08.656Z"
   },
   "qalyubia": {
    "name": "القليوبية",
@@ -84,7 +84,7 @@
    "used": 27,
    "unknown": 14,
    "new": 11,
-   "checkedAt": "2026-12-31T11:27:57.782Z"
+   "checkedAt": "2026-12-31T11:38:08.656Z"
   },
   "dakahlia": {
    "name": "الدقهلية",
@@ -94,7 +94,7 @@
    "used": 7,
    "unknown": 8,
    "new": 4,
-   "checkedAt": "2026-12-31T11:27:57.782Z"
+   "checkedAt": "2026-12-31T11:38:08.656Z"
   },
   "sharqia": {
    "name": "الشرقية",
@@ -104,7 +104,7 @@
    "used": 19,
    "unknown": 8,
    "new": 12,
-   "checkedAt": "2026-12-31T11:27:57.782Z"
+   "checkedAt": "2026-12-31T11:38:08.656Z"
   },
   "gharbia": {
    "name": "الغربية",
@@ -114,7 +114,7 @@
    "used": 11,
    "unknown": 2,
    "new": 3,
-   "checkedAt": "2026-12-31T11:27:57.782Z"
+   "checkedAt": "2026-12-31T11:38:08.656Z"
   },
   "monufia": {
    "name": "المنوفية",
@@ -124,7 +124,7 @@
    "used": 22,
    "unknown": 8,
    "new": 4,
-   "checkedAt": "2026-12-31T11:27:57.782Z"
+   "checkedAt": "2026-12-31T11:38:08.656Z"
   },
   "beheira": {
    "name": "البحيرة",
@@ -134,7 +134,7 @@
    "used": 7,
    "unknown": 4,
    "new": 3,
-   "checkedAt": "2026-12-31T11:27:57.782Z"
+   "checkedAt": "2026-12-31T11:38:08.656Z"
   },
   "portsaid": {
    "name": "بورسعيد",
@@ -144,7 +144,7 @@
    "used": 0,
    "unknown": 0,
    "new": 0,
-   "checkedAt": "2026-12-31T11:27:57.782Z"
+   "checkedAt": "2026-12-31T11:38:08.656Z"
   },
   "suez": {
    "name": "السويس",
@@ -154,7 +154,7 @@
    "used": 3,
    "unknown": 3,
    "new": 2,
-   "checkedAt": "2026-12-31T11:27:57.782Z"
+   "checkedAt": "2026-12-31T11:38:08.656Z"
   },
   "ismailia": {
    "name": "الإسماعيلية",
@@ -164,7 +164,7 @@
    "used": 9,
    "unknown": 8,
    "new": 0,
-   "checkedAt": "2026-12-31T11:27:57.782Z"
+   "checkedAt": "2026-12-31T11:38:08.656Z"
   },
   "minya": {
    "name": "المنيا",
@@ -174,7 +174,7 @@
    "used": 11,
    "unknown": 6,
    "new": 5,
-   "checkedAt": "2026-12-31T11:27:57.782Z"
+   "checkedAt": "2026-12-31T11:38:08.656Z"
   },
   "asyut": {
    "name": "أسيوط",
@@ -184,7 +184,7 @@
    "used": 9,
    "unknown": 10,
    "new": 10,
-   "checkedAt": "2026-12-31T11:27:57.782Z"
+   "checkedAt": "2026-12-31T11:38:08.656Z"
   },
   "sohag": {
    "name": "سوهاج",
@@ -194,7 +194,7 @@
    "used": 7,
    "unknown": 10,
    "new": 4,
-   "checkedAt": "2026-12-31T11:27:57.782Z"
+   "checkedAt": "2026-12-31T11:38:08.656Z"
   }
  },
  "sources": [
@@ -208,7 +208,7 @@
    "used": 274,
    "unknown": 203,
    "newExcluded": 154,
-   "checkedAt": "2026-12-31T11:27:57.782Z"
+   "checkedAt": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "dubizzle",
@@ -217,7 +217,7 @@
    "note": "HTTP 403",
    "count": 0,
    "scanned": 0,
-   "checkedAt": "2026-12-31T11:27:57.782Z"
+   "checkedAt": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "facebook",
@@ -226,7 +226,7 @@
    "note": "تحويل لتسجيل الدخول",
    "count": 0,
    "scanned": 0,
-   "checkedAt": "2026-12-31T11:27:57.782Z"
+   "checkedAt": "2026-12-31T11:38:08.656Z"
   }
  ],
  "totalAds": 477,
@@ -241,7 +241,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292174990",
@@ -253,7 +253,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292126756",
@@ -265,7 +265,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292123802",
@@ -277,7 +277,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292166204",
@@ -289,7 +289,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292164270",
@@ -301,7 +301,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292164224",
@@ -313,7 +313,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292159686",
@@ -325,7 +325,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292152288",
@@ -337,7 +337,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292151802",
@@ -349,7 +349,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292148426",
@@ -361,7 +361,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292146856",
@@ -373,7 +373,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292101668",
@@ -385,7 +385,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292139114",
@@ -397,7 +397,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292079452",
@@ -409,7 +409,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292124056",
@@ -421,7 +421,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292122740",
@@ -433,7 +433,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292121850",
@@ -445,7 +445,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292071724",
@@ -457,7 +457,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292097544",
@@ -469,7 +469,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292087238",
@@ -481,7 +481,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292036690",
@@ -493,7 +493,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292079526",
@@ -505,7 +505,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292059134",
@@ -517,7 +517,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292058030",
@@ -529,7 +529,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292057264",
@@ -541,7 +541,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292047664",
@@ -553,7 +553,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292023454",
@@ -565,7 +565,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292023282",
@@ -577,7 +577,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291966572",
@@ -589,7 +589,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292004160",
@@ -601,7 +601,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291945598",
@@ -613,7 +613,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291944088",
@@ -625,7 +625,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291985020",
@@ -637,7 +637,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291984942",
@@ -649,7 +649,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291920744",
@@ -661,7 +661,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291963670",
@@ -673,7 +673,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291910146",
@@ -685,7 +685,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291906966",
@@ -697,7 +697,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291946248",
@@ -709,7 +709,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291944384",
@@ -721,7 +721,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291936978",
@@ -733,7 +733,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291934238",
@@ -745,7 +745,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291883972",
@@ -757,7 +757,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291913406",
@@ -769,7 +769,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291911774",
@@ -781,7 +781,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291906396",
@@ -793,7 +793,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292120030",
@@ -805,7 +805,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292157528",
@@ -817,7 +817,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292106868",
@@ -829,7 +829,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292146998",
@@ -841,7 +841,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292122790",
@@ -853,7 +853,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292105344",
@@ -865,7 +865,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292092720",
@@ -877,7 +877,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292086390",
@@ -889,7 +889,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292086110",
@@ -901,7 +901,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292055338",
@@ -913,7 +913,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292036392",
@@ -925,7 +925,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291993272",
@@ -937,7 +937,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292025890",
@@ -949,7 +949,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292011326",
@@ -961,7 +961,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291992102",
@@ -973,7 +973,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291936764",
@@ -985,7 +985,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291967100",
@@ -997,7 +997,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291917450",
@@ -1009,7 +1009,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291958720",
@@ -1021,7 +1021,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291924106",
@@ -1033,7 +1033,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291921560",
@@ -1045,7 +1045,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291919070",
@@ -1057,7 +1057,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291866792",
@@ -1069,7 +1069,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291904414",
@@ -1081,7 +1081,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291854264",
@@ -1093,7 +1093,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291894056",
@@ -1105,7 +1105,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291878974",
@@ -1117,7 +1117,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291828426",
@@ -1129,7 +1129,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291842966",
@@ -1141,7 +1141,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291783992",
@@ -1153,7 +1153,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291770480",
@@ -1165,7 +1165,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291747874",
@@ -1177,7 +1177,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291698376",
@@ -1189,7 +1189,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291691718",
@@ -1201,7 +1201,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291634810",
@@ -1213,7 +1213,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291665304",
@@ -1225,7 +1225,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291636716",
@@ -1237,7 +1237,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291591180",
@@ -1249,7 +1249,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291623244",
@@ -1261,7 +1261,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291608724",
@@ -1273,7 +1273,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291565220",
@@ -1285,7 +1285,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291510400",
@@ -1297,7 +1297,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291492932",
@@ -1309,7 +1309,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291538608",
@@ -1321,7 +1321,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291487126",
@@ -1333,7 +1333,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291519036",
@@ -1345,7 +1345,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291486214",
@@ -1357,7 +1357,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291434528",
@@ -1369,7 +1369,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291454168",
@@ -1381,7 +1381,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291395924",
@@ -1393,7 +1393,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291374636",
@@ -1405,7 +1405,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291412488",
@@ -1417,7 +1417,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291408866",
@@ -1429,7 +1429,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291408532",
@@ -1441,7 +1441,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292179194",
@@ -1453,7 +1453,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292160806",
@@ -1465,7 +1465,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292114540",
@@ -1477,7 +1477,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292108232",
@@ -1489,7 +1489,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292061834",
@@ -1501,7 +1501,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291992984",
@@ -1513,7 +1513,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292020584",
@@ -1525,7 +1525,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291991404",
@@ -1537,7 +1537,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291858384",
@@ -1549,7 +1549,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291846170",
@@ -1561,7 +1561,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291832680",
@@ -1573,7 +1573,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291739792",
@@ -1585,7 +1585,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291774524",
@@ -1597,7 +1597,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291656238",
@@ -1609,7 +1609,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291697040",
@@ -1621,7 +1621,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291618574",
@@ -1633,7 +1633,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291661996",
@@ -1645,7 +1645,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291579530",
@@ -1657,7 +1657,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291477238",
@@ -1669,7 +1669,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291456302",
@@ -1681,7 +1681,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291370794",
@@ -1693,7 +1693,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291409310",
@@ -1705,7 +1705,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291349498",
@@ -1717,7 +1717,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291335458",
@@ -1729,7 +1729,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291254924",
@@ -1741,7 +1741,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291246988",
@@ -1753,7 +1753,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291218424",
@@ -1765,7 +1765,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291152378",
@@ -1777,7 +1777,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291148666",
@@ -1789,7 +1789,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291089974",
@@ -1801,7 +1801,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291114788",
@@ -1813,7 +1813,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291089382",
@@ -1825,7 +1825,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291070624",
@@ -1837,7 +1837,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291070288",
@@ -1849,7 +1849,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290999482",
@@ -1861,7 +1861,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290926734",
@@ -1873,7 +1873,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290905770",
@@ -1885,7 +1885,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290895214",
@@ -1897,7 +1897,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290848800",
@@ -1909,7 +1909,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290885078",
@@ -1921,7 +1921,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290832124",
@@ -1933,7 +1933,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291965854",
@@ -1945,7 +1945,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291982568",
@@ -1957,7 +1957,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291875020",
@@ -1969,7 +1969,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291783514",
@@ -1981,7 +1981,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291783162",
@@ -1993,7 +1993,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291731716",
@@ -2005,7 +2005,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291686514",
@@ -2017,7 +2017,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291590812",
@@ -2029,7 +2029,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291605192",
@@ -2041,7 +2041,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291484072",
@@ -2053,7 +2053,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291376422",
@@ -2065,7 +2065,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291382196",
@@ -2077,7 +2077,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291284792",
@@ -2089,7 +2089,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291248534",
@@ -2101,7 +2101,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291156508",
@@ -2113,7 +2113,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290707358",
@@ -2125,7 +2125,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290638956",
@@ -2137,7 +2137,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290614356",
@@ -2149,7 +2149,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290535636",
@@ -2161,7 +2161,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290321818",
@@ -2173,7 +2173,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290244434",
@@ -2185,7 +2185,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290123196",
@@ -2197,7 +2197,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290146444",
@@ -2209,7 +2209,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289734162",
@@ -2221,7 +2221,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289734258",
@@ -2233,7 +2233,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289663998",
@@ -2245,7 +2245,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289610080",
@@ -2257,7 +2257,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291992024",
@@ -2269,7 +2269,7 @@
    "gov": "dakahlia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291058232",
@@ -2281,7 +2281,7 @@
    "gov": "dakahlia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290531296",
@@ -2293,7 +2293,7 @@
    "gov": "dakahlia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289950248",
@@ -2305,7 +2305,7 @@
    "gov": "dakahlia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289865830",
@@ -2317,7 +2317,7 @@
    "gov": "dakahlia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289779738",
@@ -2329,7 +2329,7 @@
    "gov": "dakahlia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289623522",
@@ -2341,7 +2341,7 @@
    "gov": "dakahlia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292167648",
@@ -2353,7 +2353,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291964616",
@@ -2365,7 +2365,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291704560",
@@ -2377,7 +2377,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291700038",
@@ -2389,7 +2389,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291595298",
@@ -2401,7 +2401,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291327374",
@@ -2413,7 +2413,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291259538",
@@ -2425,7 +2425,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291194268",
@@ -2437,7 +2437,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290929110",
@@ -2449,7 +2449,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290853880",
@@ -2461,7 +2461,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290736510",
@@ -2473,7 +2473,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290507894",
@@ -2485,7 +2485,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290455274",
@@ -2497,7 +2497,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290473298",
@@ -2509,7 +2509,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290439810",
@@ -2521,7 +2521,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290403450",
@@ -2533,7 +2533,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290292346",
@@ -2545,7 +2545,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290233562",
@@ -2557,7 +2557,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289992214",
@@ -2569,7 +2569,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291675902",
@@ -2581,7 +2581,7 @@
    "gov": "gharbia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291197726",
@@ -2593,7 +2593,7 @@
    "gov": "gharbia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291144770",
@@ -2605,7 +2605,7 @@
    "gov": "gharbia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291171004",
@@ -2617,7 +2617,7 @@
    "gov": "gharbia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291170890",
@@ -2629,7 +2629,7 @@
    "gov": "gharbia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291056066",
@@ -2641,7 +2641,7 @@
    "gov": "gharbia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290754858",
@@ -2653,7 +2653,7 @@
    "gov": "gharbia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290616800",
@@ -2665,7 +2665,7 @@
    "gov": "gharbia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290123762",
@@ -2677,7 +2677,7 @@
    "gov": "gharbia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290027228",
@@ -2689,7 +2689,7 @@
    "gov": "gharbia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290055438",
@@ -2701,7 +2701,7 @@
    "gov": "gharbia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291885916",
@@ -2713,7 +2713,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291841902",
@@ -2725,7 +2725,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291838594",
@@ -2737,7 +2737,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291794764",
@@ -2749,7 +2749,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291832538",
@@ -2761,7 +2761,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291800150",
@@ -2773,7 +2773,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291671224",
@@ -2785,7 +2785,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291695858",
@@ -2797,7 +2797,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291643494",
@@ -2809,7 +2809,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291668084",
@@ -2821,7 +2821,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291643664",
@@ -2833,7 +2833,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291624524",
@@ -2845,7 +2845,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291253970",
@@ -2857,7 +2857,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291066452",
@@ -2869,7 +2869,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290850784",
@@ -2881,7 +2881,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290337542",
@@ -2893,7 +2893,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290276652",
@@ -2905,7 +2905,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290211090",
@@ -2917,7 +2917,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290137620",
@@ -2929,7 +2929,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289886424",
@@ -2941,7 +2941,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289781726",
@@ -2953,7 +2953,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289582560",
@@ -2965,7 +2965,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292123648",
@@ -2977,7 +2977,7 @@
    "gov": "beheira",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291825604",
@@ -2989,7 +2989,7 @@
    "gov": "beheira",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291756574",
@@ -3001,7 +3001,7 @@
    "gov": "beheira",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291681916",
@@ -3013,7 +3013,7 @@
    "gov": "beheira",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291274764",
@@ -3025,7 +3025,7 @@
    "gov": "beheira",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291085254",
@@ -3037,7 +3037,7 @@
    "gov": "beheira",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290136648",
@@ -3049,7 +3049,7 @@
    "gov": "beheira",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291493952",
@@ -3061,7 +3061,7 @@
    "gov": "suez",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290940000",
@@ -3073,7 +3073,7 @@
    "gov": "suez",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290239496",
@@ -3085,7 +3085,7 @@
    "gov": "suez",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292160156",
@@ -3097,7 +3097,7 @@
    "gov": "ismailia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292074346",
@@ -3109,7 +3109,7 @@
    "gov": "ismailia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291321974",
@@ -3121,7 +3121,7 @@
    "gov": "ismailia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291359446",
@@ -3133,7 +3133,7 @@
    "gov": "ismailia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291299936",
@@ -3145,7 +3145,7 @@
    "gov": "ismailia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290367932",
@@ -3157,7 +3157,7 @@
    "gov": "ismailia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290317420",
@@ -3169,7 +3169,7 @@
    "gov": "ismailia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290287772",
@@ -3181,7 +3181,7 @@
    "gov": "ismailia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289717264",
@@ -3193,7 +3193,7 @@
    "gov": "ismailia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292038550",
@@ -3205,7 +3205,7 @@
    "gov": "minya",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291718988",
@@ -3217,7 +3217,7 @@
    "gov": "minya",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291472122",
@@ -3229,7 +3229,7 @@
    "gov": "minya",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290940306",
@@ -3241,7 +3241,7 @@
    "gov": "minya",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290843694",
@@ -3253,7 +3253,7 @@
    "gov": "minya",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290748286",
@@ -3265,7 +3265,7 @@
    "gov": "minya",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290795782",
@@ -3277,7 +3277,7 @@
    "gov": "minya",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290440178",
@@ -3289,7 +3289,7 @@
    "gov": "minya",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290481242",
@@ -3301,7 +3301,7 @@
    "gov": "minya",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290238262",
@@ -3313,7 +3313,7 @@
    "gov": "minya",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289516638",
@@ -3325,7 +3325,7 @@
    "gov": "minya",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291654460",
@@ -3337,7 +3337,7 @@
    "gov": "asyut",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291499604",
@@ -3349,7 +3349,7 @@
    "gov": "asyut",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290745062",
@@ -3361,7 +3361,7 @@
    "gov": "asyut",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290424776",
@@ -3373,7 +3373,7 @@
    "gov": "asyut",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290156858",
@@ -3385,7 +3385,7 @@
    "gov": "asyut",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290083206",
@@ -3397,7 +3397,7 @@
    "gov": "asyut",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289948906",
@@ -3409,7 +3409,7 @@
    "gov": "asyut",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289759978",
@@ -3421,7 +3421,7 @@
    "gov": "asyut",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289730930",
@@ -3433,7 +3433,7 @@
    "gov": "asyut",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291823118",
@@ -3445,7 +3445,7 @@
    "gov": "sohag",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291812718",
@@ -3457,7 +3457,7 @@
    "gov": "sohag",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291236468",
@@ -3469,7 +3469,7 @@
    "gov": "sohag",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290392698",
@@ -3481,7 +3481,7 @@
    "gov": "sohag",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290338422",
@@ -3493,7 +3493,7 @@
    "gov": "sohag",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290291042",
@@ -3505,7 +3505,7 @@
    "gov": "sohag",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290117260",
@@ -3517,7 +3517,7 @@
    "gov": "sohag",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292175406",
@@ -3529,7 +3529,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292166244",
@@ -3541,7 +3541,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292166162",
@@ -3553,7 +3553,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292123028",
@@ -3565,7 +3565,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292166126",
@@ -3577,7 +3577,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292164728",
@@ -3589,7 +3589,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292121764",
@@ -3601,7 +3601,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292118182",
@@ -3613,7 +3613,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292161372",
@@ -3625,7 +3625,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292157326",
@@ -3637,7 +3637,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292153504",
@@ -3649,7 +3649,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292136594",
@@ -3661,7 +3661,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292126104",
@@ -3673,7 +3673,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292079474",
@@ -3685,7 +3685,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292119220",
@@ -3697,7 +3697,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292098406",
@@ -3709,7 +3709,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292098390",
@@ -3721,7 +3721,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292098372",
@@ -3733,7 +3733,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292081036",
@@ -3745,7 +3745,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292079558",
@@ -3757,7 +3757,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292079496",
@@ -3769,7 +3769,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292069842",
@@ -3781,7 +3781,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292062898",
@@ -3793,7 +3793,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292062860",
@@ -3805,7 +3805,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292005274",
@@ -3817,7 +3817,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292037278",
@@ -3829,7 +3829,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291985258",
@@ -3841,7 +3841,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292014400",
@@ -3853,7 +3853,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292014210",
@@ -3865,7 +3865,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291993264",
@@ -3877,7 +3877,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291993256",
@@ -3889,7 +3889,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291984964",
@@ -3901,7 +3901,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291979064",
@@ -3913,7 +3913,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291959400",
@@ -3925,7 +3925,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291953384",
@@ -3937,7 +3937,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291905270",
@@ -3949,7 +3949,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291867630",
@@ -3961,7 +3961,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291906448",
@@ -3973,7 +3973,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291866280",
@@ -3985,7 +3985,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291903144",
@@ -3997,7 +3997,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291863278",
@@ -4009,7 +4009,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291902484",
@@ -4021,7 +4021,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292162202",
@@ -4033,7 +4033,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292134952",
@@ -4045,7 +4045,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292124472",
@@ -4057,7 +4057,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292123556",
@@ -4069,7 +4069,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292123102",
@@ -4081,7 +4081,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292101750",
@@ -4093,7 +4093,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291975790",
@@ -4105,7 +4105,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291944756",
@@ -4117,7 +4117,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291923116",
@@ -4129,7 +4129,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291922040",
@@ -4141,7 +4141,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291920618",
@@ -4153,7 +4153,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291920262",
@@ -4165,7 +4165,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291919784",
@@ -4177,7 +4177,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291895892",
@@ -4189,7 +4189,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291879944",
@@ -4201,7 +4201,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291865012",
@@ -4213,7 +4213,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291819718",
@@ -4225,7 +4225,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291850038",
@@ -4237,7 +4237,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291694340",
@@ -4249,7 +4249,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291682934",
@@ -4261,7 +4261,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291676402",
@@ -4273,7 +4273,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291626916",
@@ -4285,7 +4285,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291666116",
@@ -4297,7 +4297,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291616290",
@@ -4309,7 +4309,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291605980",
@@ -4321,7 +4321,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291564910",
@@ -4333,7 +4333,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291603968",
@@ -4345,7 +4345,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291598640",
@@ -4357,7 +4357,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291507468",
@@ -4369,7 +4369,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291505086",
@@ -4381,7 +4381,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291467692",
@@ -4393,7 +4393,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291502256",
@@ -4405,7 +4405,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291501624",
@@ -4417,7 +4417,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291479222",
@@ -4429,7 +4429,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291474696",
@@ -4441,7 +4441,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291465568",
@@ -4453,7 +4453,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292166200",
@@ -4465,7 +4465,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292138188",
@@ -4477,7 +4477,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292092430",
@@ -4489,7 +4489,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292088514",
@@ -4501,7 +4501,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292087606",
@@ -4513,7 +4513,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292055110",
@@ -4525,7 +4525,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291946700",
@@ -4537,7 +4537,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291963358",
@@ -4549,7 +4549,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291904176",
@@ -4561,7 +4561,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291908738",
@@ -4573,7 +4573,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291899624",
@@ -4585,7 +4585,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291879090",
@@ -4597,7 +4597,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291825426",
@@ -4609,7 +4609,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291813034",
@@ -4621,7 +4621,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291734904",
@@ -4633,7 +4633,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291586832",
@@ -4645,7 +4645,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291513088",
@@ -4657,7 +4657,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291512768",
@@ -4669,7 +4669,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291358434",
@@ -4681,7 +4681,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291372896",
@@ -4693,7 +4693,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291314620",
@@ -4705,7 +4705,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291297686",
@@ -4717,7 +4717,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291283288",
@@ -4729,7 +4729,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291280534",
@@ -4741,7 +4741,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291118762",
@@ -4753,7 +4753,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291148206",
@@ -4765,7 +4765,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291045948",
@@ -4777,7 +4777,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291070592",
@@ -4789,7 +4789,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291070216",
@@ -4801,7 +4801,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291070154",
@@ -4813,7 +4813,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291070088",
@@ -4825,7 +4825,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291070032",
@@ -4837,7 +4837,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291069974",
@@ -4849,7 +4849,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291069888",
@@ -4861,7 +4861,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291069834",
@@ -4873,7 +4873,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291055322",
@@ -4885,7 +4885,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290993698",
@@ -4897,7 +4897,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290955744",
@@ -4909,7 +4909,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290876534",
@@ -4921,7 +4921,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290896320",
@@ -4933,7 +4933,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290868312",
@@ -4945,7 +4945,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290868250",
@@ -4957,7 +4957,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290861482",
@@ -4969,7 +4969,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290785276",
@@ -4981,7 +4981,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292165940",
@@ -4993,7 +4993,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292014332",
@@ -5005,7 +5005,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291875004",
@@ -5017,7 +5017,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291807532",
@@ -5029,7 +5029,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291516820",
@@ -5041,7 +5041,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291502472",
@@ -5053,7 +5053,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291517270",
@@ -5065,7 +5065,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291517174",
@@ -5077,7 +5077,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291517040",
@@ -5089,7 +5089,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291504072",
@@ -5101,7 +5101,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291365200",
@@ -5113,7 +5113,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291028172",
@@ -5125,7 +5125,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290929634",
@@ -5137,7 +5137,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290146472",
@@ -5149,7 +5149,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292120120",
@@ -5161,7 +5161,7 @@
    "gov": "dakahlia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292111568",
@@ -5173,7 +5173,7 @@
    "gov": "dakahlia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291924744",
@@ -5185,7 +5185,7 @@
    "gov": "dakahlia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291908776",
@@ -5197,7 +5197,7 @@
    "gov": "dakahlia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291228020",
@@ -5209,7 +5209,7 @@
    "gov": "dakahlia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291040106",
@@ -5221,7 +5221,7 @@
    "gov": "dakahlia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291054572",
@@ -5233,7 +5233,7 @@
    "gov": "dakahlia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290059916",
@@ -5245,7 +5245,7 @@
    "gov": "dakahlia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291717178",
@@ -5257,7 +5257,7 @@
    "gov": "sharqia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291334032",
@@ -5269,7 +5269,7 @@
    "gov": "sharqia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291210448",
@@ -5281,7 +5281,7 @@
    "gov": "sharqia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291113158",
@@ -5293,7 +5293,7 @@
    "gov": "sharqia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291107694",
@@ -5305,7 +5305,7 @@
    "gov": "sharqia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290576932",
@@ -5317,7 +5317,7 @@
    "gov": "sharqia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290272742",
@@ -5329,7 +5329,7 @@
    "gov": "sharqia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290222996",
@@ -5341,7 +5341,7 @@
    "gov": "sharqia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291117384",
@@ -5353,7 +5353,7 @@
    "gov": "gharbia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290055104",
@@ -5365,7 +5365,7 @@
    "gov": "gharbia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291992614",
@@ -5377,7 +5377,7 @@
    "gov": "monufia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291635328",
@@ -5389,7 +5389,7 @@
    "gov": "monufia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291626660",
@@ -5401,7 +5401,7 @@
    "gov": "monufia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291177714",
@@ -5413,7 +5413,7 @@
    "gov": "monufia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291167032",
@@ -5425,7 +5425,7 @@
    "gov": "monufia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290054498",
@@ -5437,7 +5437,7 @@
    "gov": "monufia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289757510",
@@ -5449,7 +5449,7 @@
    "gov": "monufia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289541650",
@@ -5461,7 +5461,7 @@
    "gov": "monufia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291180236",
@@ -5473,7 +5473,7 @@
    "gov": "beheira",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291142100",
@@ -5485,7 +5485,7 @@
    "gov": "beheira",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291135322",
@@ -5497,7 +5497,7 @@
    "gov": "beheira",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289706728",
@@ -5509,7 +5509,7 @@
    "gov": "beheira",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292054362",
@@ -5521,7 +5521,7 @@
    "gov": "suez",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289899876",
@@ -5533,7 +5533,7 @@
    "gov": "suez",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289749064",
@@ -5545,7 +5545,7 @@
    "gov": "suez",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291829386",
@@ -5557,7 +5557,7 @@
    "gov": "ismailia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291290556",
@@ -5569,7 +5569,7 @@
    "gov": "ismailia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291172612",
@@ -5581,7 +5581,7 @@
    "gov": "ismailia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291026764",
@@ -5593,7 +5593,7 @@
    "gov": "ismailia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290655404",
@@ -5605,7 +5605,7 @@
    "gov": "ismailia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290305826",
@@ -5617,7 +5617,7 @@
    "gov": "ismailia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289719202",
@@ -5629,7 +5629,7 @@
    "gov": "ismailia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289609638",
@@ -5641,7 +5641,7 @@
    "gov": "ismailia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291609074",
@@ -5653,7 +5653,7 @@
    "gov": "minya",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291445658",
@@ -5665,7 +5665,7 @@
    "gov": "minya",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291297730",
@@ -5677,7 +5677,7 @@
    "gov": "minya",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290573012",
@@ -5689,7 +5689,7 @@
    "gov": "minya",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290440324",
@@ -5701,7 +5701,7 @@
    "gov": "minya",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289645134",
@@ -5713,7 +5713,7 @@
    "gov": "minya",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291878256",
@@ -5725,7 +5725,7 @@
    "gov": "asyut",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291743728",
@@ -5737,7 +5737,7 @@
    "gov": "asyut",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291667466",
@@ -5749,7 +5749,7 @@
    "gov": "asyut",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291602266",
@@ -5761,7 +5761,7 @@
    "gov": "asyut",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291420318",
@@ -5773,7 +5773,7 @@
    "gov": "asyut",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291354496",
@@ -5785,7 +5785,7 @@
    "gov": "asyut",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291122520",
@@ -5797,7 +5797,7 @@
    "gov": "asyut",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290051300",
@@ -5809,7 +5809,7 @@
    "gov": "asyut",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289832352",
@@ -5821,7 +5821,7 @@
    "gov": "asyut",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:289485366",
@@ -5833,7 +5833,7 @@
    "gov": "asyut",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:292177268",
@@ -5845,7 +5845,7 @@
    "gov": "sohag",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291942028",
@@ -5857,7 +5857,7 @@
    "gov": "sohag",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291734978",
@@ -5869,7 +5869,7 @@
    "gov": "sohag",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291630630",
@@ -5881,7 +5881,7 @@
    "gov": "sohag",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291549020",
@@ -5893,7 +5893,7 @@
    "gov": "sohag",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291383138",
@@ -5905,7 +5905,7 @@
    "gov": "sohag",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:291202342",
@@ -5917,7 +5917,7 @@
    "gov": "sohag",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290268344",
@@ -5929,7 +5929,7 @@
    "gov": "sohag",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290198532",
@@ -5941,7 +5941,7 @@
    "gov": "sohag",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   },
   {
    "id": "opensooq:290067734",
@@ -5953,7 +5953,7 @@
    "gov": "sohag",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:27:57.782Z"
+   "lastSeen": "2026-12-31T11:38:08.656Z"
   }
  ]
 }
