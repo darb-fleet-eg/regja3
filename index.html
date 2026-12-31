@@ -452,6 +452,14 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(
 .chip.ok i{background:#2E8B6F}
 .chip.bad i{background:#B4453F}
 .chip.warn i{background:#C79A3A}
+
+.watch-stats{
+  display:flex;align-items:center;gap:0;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:10px 4px;margin:0 0 12px;box-shadow:var(--shadow);
+}
+.watch-stats span{flex:1;text-align:center;font-size:11.5px;color:var(--muted);border-inline-start:1px solid var(--line-2)}
+.watch-stats span:first-child{border-inline-start:0}
+.watch-stats b{display:block;font-size:17px;font-weight:700;color:var(--ink);line-height:1.4;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -1209,24 +1217,50 @@ function money(n){
 function normTxt(s){
   return String(s || '').toLowerCase().replace(/[\u064B-\u065F\u0640]/g, '').replace(/[^a-z0-9\u0621-\u064A]+/g, ' ').trim();
 }
-const GENERIC_W = ['samsung','galaxy','iphone','apple','xiaomi','redmi','poco','oppo','realme','huawei','honor','infinix','tecno','nokia','vivo','note','pro','max','plus','ultra','mini','lite','mobile','phone','smartphone','سامسونج','ايفون','شاومي','موبايل','هاتف','جالكسي'];
-function modelTokens(model){
-  const words = normTxt(model).split(' ').filter(function(w){ return w.length > 1; });
-  const strong = words.filter(function(w){ return GENERIC_W.indexOf(w) === -1; });
-  return strong.length ? strong : words;
+const BRAND_GROUPS = [
+  ['iphone','apple','ايفون','أيفون'],
+  ['samsung','galaxy','سامسونج','جالكسي','جلاكسى'],
+  ['redmi','ريدمي'],
+  ['xiaomi','شاومي'],
+  ['oppo','اوبو','أوبو'],
+  ['realme','ريلمي'],
+  ['huawei','هواوي'],
+  ['honor','هونر'],
+  ['infinix','انفينكس'],
+  ['tecno','تكنو'],
+  ['nokia','نوكيا'],
+  ['vivo','فيفو'],
+  ['oneplus','ون']
+];
+const SUFFIXES = ['pro','max','plus','ultra','mini','lite','se','fe','note','prime','neo'];
+
+function brandGroupOf(tokens) {
+  for (const g of BRAND_GROUPS) {
+    if (tokens.some(t => g.includes(t))) return g;
+  }
+  return null;
 }
-function modelMatch(title, model){
-  const t = normTxt(title);
-  if(!t) return false;
-  const words = t.split(' ');
-  const tokens = modelTokens(model);
-  if(!tokens.length) return false;
-  return tokens.every(function(tok){
-    if(/^\d+$/.test(tok)){
-      return words.some(function(w){ return w === tok || (w.indexOf(tok) === 0 && !/^\d/.test(w.charAt(tok.length))); });
-    }
-    return t.indexOf(tok) !== -1;
-  });
+
+/**
+ * مطابقة دقيقة: نفس البراند + نفس رقم/كود الموديل + نفس اللواحق.
+ * iPhone 13  لا يطابق  iPhone 13 Pro Max
+ * iPhone 13  لا يطابق  Redmi 13C
+ */
+function modelMatch(title, query) {
+  const t = normTxt(title).split(' ').filter(Boolean);
+  const q = normTxt(query).split(' ').filter(w => w.length > 1);
+  if (!q.length || !t.length) return false;
+
+  const group = brandGroupOf(q);
+  if (group && !t.some(tok => group.includes(tok))) return false;
+
+  const qSuffix = q.filter(w => SUFFIXES.includes(w));
+  const tSuffix = t.filter(w => SUFFIXES.includes(w));
+  if (tSuffix.some(s => !qSuffix.includes(s))) return false;
+
+  const modelTokens = q.filter(w => !SUFFIXES.includes(w) && !(group || []).includes(w));
+  if (!modelTokens.length) return true;
+  return modelTokens.every(m => t.includes(m));
 }
 
 function screenWatch(){
@@ -1286,9 +1320,15 @@ function watchResults(data, w){
   const blocked = (data.sources || []).filter(function(s){ return s.status === 'blocked'; });
   const scanned = (data.sources || []).reduce(function(m, s){ return Math.max(m, s.scanned || 0); }, 0);
 
+  const excluded = Math.max(0, (scanned || 0) - all.length);
   let head = '<div class="watch-meta">' +
       '<span class="wm-item">' + icon('i-clock') + 'آخر تحديث: ' + esc(relTime(data.updatedAt)) + '</span>' +
       '<span class="wm-item">بيتحدّث كل ٣ ساعات</span>' +
+    '</div>' +
+    '<div class="watch-stats">' +
+      '<span><b>' + (scanned || 0) + '</b> إعلان اتقرأ</span>' +
+      '<span><b>' + all.length + '</b> مطابق</span>' +
+      '<span><b>' + excluded + '</b> اتستبعدوا</span>' +
     '</div>';
 
   let list = '';
