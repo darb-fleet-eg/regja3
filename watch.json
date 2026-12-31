@@ -1,0 +1,7 @@
+{
+  "queries": [
+    { "model": "iPhone 13", "governorate": "cairo" },
+    { "model": "Samsung Galaxy A32", "governorate": "cairo" }
+  ],
+  "notes": "الموديلات اللي المراقبة بتشتغل عليها. التطبيق بيعرض نتائج الموديل اللي المستخدم بيكتبه، والباقي بيقول له إنه مش متغطي."
+}
