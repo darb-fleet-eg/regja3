@@ -388,6 +388,70 @@ strong{font-weight:600}
 /* ---------- fixes ---------- */
 .modal .danger-link svg{width:16px;height:16px;flex:none}
 .modal .danger-link{justify-content:flex-start;align-items:center;gap:7px}
+
+/* ---------- watch ads ---------- */
+.card-cta{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:right;
+  background:var(--primary-soft);border:1px solid #CFE5E0;border-radius:16px;
+  padding:13px 14px;margin:0 0 12px;transition:background .15s;
+}
+.card-cta:active{background:#DBEDE9}
+.card-cta .ic{width:40px;height:40px;border-radius:12px;background:#fff;color:var(--primary);display:grid;place-items:center;flex:none}
+.card-cta .ic svg{width:21px;height:21px}
+.card-cta .t{flex:1;min-width:0}
+.card-cta .t b{display:block;font-size:15.5px;font-weight:600;color:#0A4A42;line-height:1.35}
+.card-cta .t span{display:block;font-size:12px;color:#3E7C72;line-height:1.4}
+.card-cta .chev{color:#7FA9A1}
+.card-cta .chev svg{width:17px;height:17px}
+
+select{
+  width:100%;min-height:52px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;
+  background-color:#fff;font-size:16px;appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235C6B75' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9.5 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 14px center;background-size:18px;
+}
+select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(13,92,82,.12)}
+
+.watch-hint{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:14px;color:var(--muted)}
+.watch-hint svg{width:22px;height:22px;color:var(--primary);flex:none}
+.watch-hint b{display:block;font-size:14.5px;color:var(--ink);font-weight:600;line-height:1.4}
+.watch-hint span{display:block;font-size:12.5px;line-height:1.5}
+.watch-loading{text-align:center;color:var(--muted);font-size:14px;padding:26px 0}
+.watch-meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:16px 0 10px;font-size:12.5px;color:var(--muted)}
+.wm-item{display:inline-flex;align-items:center;gap:5px}
+.wm-item svg{width:14px;height:14px}
+
+.ads{display:flex;flex-direction:column;gap:10px}
+.ad{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.ad.matched{border-color:#BFDCD4;box-shadow:0 0 0 2px rgba(13,92,82,.09)}
+.ad-main{display:flex;gap:12px;padding:12px 12px 10px;align-items:flex-start}
+.ad-thumb{width:64px;height:64px;border-radius:12px;background:#F1F5F6;flex:none;overflow:hidden;display:grid;place-items:center;color:#9BABB2}
+.ad-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ad-thumb svg{width:24px;height:24px}
+.ad-txt{flex:1;min-width:0;display:block}
+.ad-title{display:block;font-size:14px;font-weight:600;line-height:1.5;color:var(--ink);margin-bottom:5px}
+.ad-meta{display:flex;align-items:center;gap:8px;font-size:13px}
+.ad-price{font-weight:700;color:var(--primary)}
+.ad-src{font-size:11px;color:var(--muted);background:#F2F5F6;border-radius:99px;padding:2px 8px}
+.ad-time{display:block;font-size:11.5px;color:var(--muted);margin-top:5px}
+.ad-time .new{font-style:normal;background:var(--danger-soft);color:var(--danger);border-radius:99px;padding:1px 7px;font-size:10.5px;font-weight:600;margin-inline-end:4px}
+.ad-actions{display:flex;gap:8px;padding:0 12px 12px}
+.vbtn{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:7px 11px;background:#fff}
+.vbtn svg{width:14px;height:14px}
+.vbtn.on{background:var(--primary-soft);border-color:#CFE5E0;color:var(--primary)}
+
+.empty{background:#fff;border:1px dashed #D6DFE3;border-radius:16px;padding:26px 18px;text-align:center;color:var(--muted)}
+.empty svg{width:30px;height:30px;margin:0 auto 10px;color:#9BABB2}
+.empty b{display:block;font-size:16px;color:var(--ink);margin-bottom:6px}
+.empty p{font-size:13px;margin:0 0 6px;line-height:1.65}
+.empty .tiny{margin-top:8px}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--ink-2)}
+.chip i{width:7px;height:7px;border-radius:99px;background:#C9D3D8;flex:none}
+.chip.ok i{background:#2E8B6F}
+.chip.bad i{background:#B4453F}
+.chip.warn i{background:#C79A3A}
 </style>
 </head>
 <body>
@@ -452,6 +516,18 @@ strong{font-weight:600}
     <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <path d="M5 7h14"/><path d="M9.5 7V5.2a1.2 1.2 0 0 1 1.2-1.2h2.6a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="M6.8 7l.8 11.2a2 2 0 0 0 2 1.8h4.8a2 2 0 0 0 2-1.8L17.2 7"/>
     </symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 12 18.4 7.4"/><path d="M12 20a8 8 0 1 1 8-8"/><path d="M12 16.4a4.4 4.4 0 1 1 4.4-4.4"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.2 4.2"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.8"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6.6" y="2.4" width="10.8" height="19.2" rx="3"/><path d="M10.4 18.8h3.2"/>
+    </symbol>
     <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="8" cy="12" r="3.4"/><path d="M11.4 12H20"/><path d="M17.2 12v3"/><path d="M14.2 12v2.2"/>
     </symbol>
@@ -469,7 +545,7 @@ strong{font-weight:600}
    ========================================================= */
 
 const KEY = 'regja3.v1';
-const DEFAULT = { device:{ model:'', serial:'', photo:'', phone:'', reward:'' }, lastPlace:'', owner:'', updatedAt:'' };
+const DEFAULT = { device:{ model:'', serial:'', photo:'', phone:'', reward:'' }, lastPlace:'', owner:'', updatedAt:'', watch:null, verdicts:{} };
 
 let D = loadData();
 let showInfo = false;
@@ -562,6 +638,7 @@ function parseHash(){
   if(p[0] === 'prepare' || p[0] === 'family') return { name:'prepare', mode:p[0], step:Math.min(3, Math.max(1, parseInt(p[1] || '1', 10) || 1)) };
   if(p[0] === 'stolen') return { name:'stolen', step:Math.min(4, Math.max(1, parseInt(p[1] || '1', 10) || 1)) };
   if(p[0] === 'report') return { name:'report' };
+  if(p[0] === 'watch') return { name:'watch' };
   if(p[0] === 'ready') return { name:'ready' };
   return { name:'home' };
 }
@@ -576,12 +653,14 @@ function render(){
   if(r.name === 'prepare') html = screenPrepare(r.mode, r.step);
   else if(r.name === 'stolen') html = screenStolen(r.step);
   else if(r.name === 'report') html = screenReport();
+  else if(r.name === 'watch') html = screenWatch();
   else if(r.name === 'ready') html = screenReady();
   else html = screenHome();
   const app = document.getElementById('app');
   app.innerHTML = html + (showInfo ? infoSheet() : '');
   document.body.style.overflow = showInfo ? 'hidden' : '';
   if(r.name === 'report') syncSheet();
+  if(r.name === 'watch') setTimeout(fillWatch, 20);
 }
 
 /* ---------- shared chrome ---------- */
@@ -640,6 +719,12 @@ function screenHome(){
     '<button class="prepare-btn" data-action="go" data-to="#/prepare/1">' +
       '<span class="ic">' + icon('i-shield') + '</span>' +
       '<span class="t"><b>جهّز موبايلك</b><span>٣ خطوات قبل ما تحتاجها</span></span>' +
+      '<span class="chev">' + icon('i-chev-left') + '</span>' +
+    '</button>' +
+
+    '<button class="card-cta" data-action="go" data-to="#/watch">' +
+      '<span class="ic">' + icon('i-radar') + '</span>' +
+      '<span class="t"><b>راقب الإعلانات</b><span>بنشوف لو موبايلك معروض للبيع</span></span>' +
       '<span class="chev">' + icon('i-chev-left') + '</span>' +
     '</button>' +
 
@@ -976,6 +1061,17 @@ function infoSheet(){
    الأحداث
    ========================================================= */
 document.addEventListener('click', function(e){
+  const v = e.target.closest('[data-verdict]');
+  if(v){
+    const id = v.getAttribute('data-ad');
+    D.verdicts = D.verdicts || {};
+    if(v.getAttribute('data-verdict') === 'no') D.verdicts[id] = 'no';
+    else D.verdicts[id] = (D.verdicts[id] === 'match' ? '' : 'match');
+    if(!D.verdicts[id]) delete D.verdicts[id];
+    saveData();
+    if(watchData) document.getElementById('watchBody').innerHTML = watchResults(watchData, D.watch || {});
+    return;
+  }
   const t = e.target.closest('[data-action]');
   if(!t) return;
   const act = t.getAttribute('data-action');
@@ -989,6 +1085,15 @@ document.addEventListener('click', function(e){
     saveData();
     showInfo = false;
     go('#/ready');
+    return;
+  }
+  if(act === 'watch-start'){
+    const m = document.getElementById('wModel');
+    const g = document.getElementById('wGov');
+    D.watch = { model: (m ? m.value.trim() : ''), gov: (g ? g.value : 'cairo'), started: true, startedAt: Date.now() };
+    saveData();
+    render();
+    toast('المراقبة اشتغلت');
     return;
   }
   if(act === 'copy-lock'){ copyText(lockMessage(), 'الرسالة اتنسخت'); return; }
@@ -1059,7 +1164,206 @@ function readPhoto(file){
   img.onerror = function(){ URL.revokeObjectURL(url); toast('مش قادر أقرا الصورة دي'); };
   img.src = url;
 }
+/* =========================================================
+   مراقبة الإعلانات
+   بتقرا data/ads.json اللي GitHub Actions بيحدّثه كل ٣ ساعات.
+   ========================================================= */
 
+const GOVS = [
+  ['cairo','القاهرة'], ['giza','الجيزة'], ['alexandria','الإسكندرية'], ['qalyubia','القليوبية'],
+  ['portsaid','بورسعيد'], ['suez','السويس'], ['ismailia','الإسماعيلية'], ['damietta','دمياط'],
+  ['dakahlia','الدقهلية'], ['sharqia','الشرقية'], ['gharbia','الغربية'], ['monufia','المنوفية'],
+  ['beheira','البحيرة'], ['kafrelsheikh','كفر الشيخ'], ['faiyum','الفيوم'], ['benisuef','بني سويف'],
+  ['minya','المنيا'], ['asyut','أسيوط'], ['sohag','سوهاج'], ['qena','قنا'],
+  ['luxor','الأقصر'], ['aswan','أسوان'], ['redsea','البحر الأحمر'], ['matrouh','مطروح'],
+  ['northsinai','شمال سيناء'], ['southsinai','جنوب سيناء'], ['newvalley','الوادي الجديد']
+];
+let watchData = null;
+let watchError = '';
+
+function govName(slug){
+  const g = GOVS.find(function(x){ return x[0] === slug; });
+  return g ? g[1] : 'القاهرة';
+}
+function govOptions(cur){
+  return GOVS.map(function(g){
+    return '<option value="' + g[0] + '"' + (g[0] === cur ? ' selected' : '') + '>' + g[1] + '</option>';
+  }).join('');
+}
+function relTime(iso){
+  const t = new Date(iso).getTime();
+  if(!t) return '';
+  const mins = Math.max(0, Math.round((Date.now() - t) / 60000));
+  if(mins < 2) return 'دلوقتي';
+  if(mins < 60) return 'قبل ' + mins + ' دقيقة';
+  const h = Math.round(mins / 60);
+  if(h < 24) return 'قبل ' + h + ' ساعة';
+  const d = Math.round(h / 24);
+  return d === 1 ? 'امبارح' : 'قبل ' + d + ' يوم';
+}
+function money(n){
+  if(n == null || isNaN(n)) return 'السعر مش مكتوب';
+  try { return new Intl.NumberFormat('ar-EG-u-nu-latn').format(n) + ' جنيه'; }
+  catch(e){ return n + ' جنيه'; }
+}
+function normTxt(s){
+  return String(s || '').toLowerCase().replace(/[\u064B-\u065F\u0640]/g, '').replace(/[^a-z0-9\u0621-\u064A]+/g, ' ').trim();
+}
+const GENERIC_W = ['samsung','galaxy','iphone','apple','xiaomi','redmi','poco','oppo','realme','huawei','honor','infinix','tecno','nokia','vivo','note','pro','max','plus','ultra','mini','lite','mobile','phone','smartphone','سامسونج','ايفون','شاومي','موبايل','هاتف','جالكسي'];
+function modelTokens(model){
+  const words = normTxt(model).split(' ').filter(function(w){ return w.length > 1; });
+  const strong = words.filter(function(w){ return GENERIC_W.indexOf(w) === -1; });
+  return strong.length ? strong : words;
+}
+function modelMatch(title, model){
+  const t = normTxt(title);
+  if(!t) return false;
+  const words = t.split(' ');
+  const tokens = modelTokens(model);
+  if(!tokens.length) return false;
+  return tokens.every(function(tok){
+    if(/^\d+$/.test(tok)){
+      return words.some(function(w){ return w === tok || (w.indexOf(tok) === 0 && !/^\d/.test(w.charAt(tok.length))); });
+    }
+    return t.indexOf(tok) !== -1;
+  });
+}
+
+function screenWatch(){
+  const w = D.watch || {};
+  return flowBar('راقب الإعلانات', '#/') +
+  '<main class="screen">' +
+    '<h1>راقب الإعلانات</h1>' +
+    '<p class="lead">بندوّر على موديل موبايلك في إعلانات البيع المستعمل. لو حد عرضه للبيع، هتلاقيه هنا.</p>' +
+    '<div class="card">' +
+      '<label class="field"><span>الموديل</span>' +
+        '<input id="wModel" data-watch="model" value="' + esc(w.model || D.device.model || '') + '" placeholder="مثال: iPhone 13" autocomplete="off">' +
+      '</label>' +
+      '<label class="field" style="margin-bottom:14px"><span>المحافظة</span>' +
+        '<select id="wGov" data-watch="gov">' + govOptions(w.gov || 'cairo') + '</select>' +
+      '</label>' +
+      '<button class="btn btn-primary" data-action="watch-start">' + icon('i-radar') + 'ابدأ المراقبة</button>' +
+    '</div>' +
+    '<div id="watchBody"></div>' +
+  '</main>';
+}
+
+function watchShell(){
+  return '<div class="watch-loading">بنجيب آخر النتائج…</div>';
+}
+
+async function fillWatch(){
+  const host = document.getElementById('watchBody');
+  if(!host) return;
+  const w = D.watch || {};
+  if(!w.started){
+    host.innerHTML = '<div class="watch-hint">' + icon('i-radar') +
+      '<div><b>لسه مبدأتش المراقبة</b><span>اكتب الموديل والمحافظة، ودوس «ابدأ المراقبة».</span></div></div>';
+    return;
+  }
+  host.innerHTML = watchShell();
+  let data = null;
+  try{
+    const res = await fetch('ads.json?t=' + Date.now(), { cache: 'no-store' });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    data = await res.json();
+  }catch(e){
+    watchData = null;
+    watchError = 'مش قادر أجيب نتائج المراقبة دلوقتي. اتأكد من النت وجرّب تاني.';
+    host.innerHTML = watchEmpty(true);
+    return;
+  }
+  watchData = data;
+  watchError = '';
+  host.innerHTML = watchResults(data, w);
+}
+
+function watchResults(data, w){
+  const verdicts = D.verdicts || {};
+  const model = (w.model || '').trim();
+  const all = (data.ads || []).filter(function(a){ return modelMatch(a.title, model); });
+  const ads = all.filter(function(a){ return verdicts[a.id] !== 'no'; });
+  const blocked = (data.sources || []).filter(function(s){ return s.status === 'blocked'; });
+  const scanned = (data.sources || []).reduce(function(m, s){ return Math.max(m, s.scanned || 0); }, 0);
+
+  let head = '<div class="watch-meta">' +
+      '<span class="wm-item">' + icon('i-clock') + 'آخر تحديث: ' + esc(relTime(data.updatedAt)) + '</span>' +
+      '<span class="wm-item">بيتحدّث كل ٣ ساعات</span>' +
+    '</div>';
+
+  let list = '';
+  if(ads.length){
+    list = '<div class="ads">' + ads.map(function(a){ return adCard(a, verdicts[a.id]); }).join('') + '</div>';
+  }else{
+    list = watchEmpty(false, scanned);
+  }
+
+  let sources = '<div class="chips">' + (data.sources || []).map(function(s){
+    const ok = s.status === 'ok';
+    const cls = ok ? 'ok' : (s.status === 'blocked' ? 'bad' : 'warn');
+    const label = ok ? 'شغّال' : (s.status === 'blocked' ? 'محجوب' : 'مفيش نتائج');
+    return '<span class="chip ' + cls + '"><i></i>' + esc(s.name) + ' — ' + label + '</span>';
+  }).join('') + '</div>';
+
+  const note = '<div class="note" style="margin-top:14px">' + icon('i-alert') +
+    '<div>المراقبة دي بتغطي <b>جزء من الإعلانات بس</b>. أوليكس (بقت دوبيزل) بتحجب القراءة الآلية، وفيسبوك ماركت بيعرض عدد محدود للزوار من غير تسجيل دخول. ' +
+    (blocked.length ? 'المصادر المحجوبة متسجلة فوق.' : '') + '</div></div>';
+
+  const manual = '<div class="link-list">' +
+    '<a class="link-row" href="' + olxUrl(model) + '" target="_blank" rel="noopener">' +
+      '<span class="ic">' + icon('i-external') + '</span>' +
+      '<span class="t"><b>افتح البحث على أوليكس / دوبيزل</b><span>بحث يدوي بالموديل</span></span>' +
+      '<span class="ext">' + icon('i-chev-left') + '</span></a>' +
+    '<a class="link-row" href="' + fbUrl(model, w.gov) + '" target="_blank" rel="noopener">' +
+      '<span class="ic">' + icon('i-search') + '</span>' +
+      '<span class="t"><b>افتح فيسبوك ماركت</b><span>بحث يدوي — بيسأل تسجيل دخول</span></span>' +
+      '<span class="ext">' + icon('i-chev-left') + '</span></a>' +
+  '</div>';
+
+  return head + list + '<div style="height:6px"></div>' + sources + note + manual +
+    '<p class="tiny" style="text-align:center;margin-top:14px">المراقبة بتشتغل من غير أي حساب ومن غير أي كوكيز. لو مصدر حجب، بنسجّله وبنكمّل.</p>';
+}
+
+function adCard(a, verdict){
+  const fresh = (Date.now() - new Date(a.firstSeen).getTime()) < 6 * 3600 * 1000;
+  return '<div class="ad' + (verdict === 'match' ? ' matched' : '') + '">' +
+    '<a class="ad-main" href="' + esc(a.url) + '" target="_blank" rel="noopener">' +
+      '<span class="ad-thumb">' + (a.image ? '<img src="' + esc(a.image) + '" alt="" loading="lazy">' : icon('i-phone')) + '</span>' +
+      '<span class="ad-txt">' +
+        '<b class="ad-title">' + esc(a.title) + '</b>' +
+        '<span class="ad-meta"><span class="ad-price">' + esc(money(a.price)) + '</span>' +
+          '<span class="ad-src">' + esc(a.sourceName || '') + '</span></span>' +
+        '<span class="ad-time">' + (fresh ? '<em class="new">جديد</em> ' : '') + esc(relTime(a.firstSeen)) + '</span>' +
+      '</span>' +
+    '</a>' +
+    '<div class="ad-actions">' +
+      '<button class="vbtn' + (verdict === 'match' ? ' on' : '') + '" data-verdict="match" data-ad="' + esc(a.id) + '">' + icon('i-check') + 'مطابق</button>' +
+      '<button class="vbtn' + (verdict === 'no' ? ' on' : '') + '" data-verdict="no" data-ad="' + esc(a.id) + '">مش مطابق</button>' +
+    '</div>' +
+  '</div>';
+}
+
+function watchEmpty(isError, scanned){
+  if(isError){
+    return '<div class="empty">' + icon('i-alert') +
+      '<b>مش قادر أجيب النتائج</b><p>' + esc(watchError) + '</p></div>';
+  }
+  return '<div class="empty">' + icon('i-search') +
+    '<b>مفيش إعلانات جديدة</b>' +
+    '<p>' + (scanned
+      ? 'اتقرأ ' + scanned + ' إعلان في قسم الموبايلات، ومفيش حاجة مطابقة للموديل ده في آخر تحديث.'
+      : 'آخر تحديث مالوش نتائج مطابقة للموديل ده.') + '</p>' +
+    '<p class="tiny">جرّب تكتب الموديل بشكل أبسط (مثال: «A32» بدل «Samsung Galaxy A32»)، أو غيّر المحافظة.</p>' +
+  '</div>';
+}
+
+function olxUrl(model){
+  return 'https://www.dubizzle.com.eg/en/items/q-' + encodeURIComponent((model || '').trim() || 'mobile');
+}
+function fbUrl(model, gov){
+  const city = gov === 'alexandria' ? 'alexandria' : (gov === 'giza' ? 'giza' : 'cairo');
+  return 'https://www.facebook.com/marketplace/' + city + '/search/?query=' + encodeURIComponent((model || '').trim() || 'mobile');
+}
 /* ---------- boot ---------- */
 window.addEventListener('hashchange', function(){ showInfo = false; render(); });
 (function boot(){
