@@ -6,10 +6,14 @@
  *
  * المصادر:
  *  - opensooq (السوق المفتوح): بنقرا قسم الموبايلات في كل محافظة على حدة (JSON-LD من الصفحة)،
- *    وبنحفظ كل إعلان مع اسم محافظته. المطابقة مع الموديل بتحصل بعدين في التطبيق،
- *    عشان أي موديل يكتبه المستخدم يتطابق مع اللي اتقرا فعلًا.
+ *    وبنحفظ كل إعلان مع اسم محافظته وحالته. المطابقة مع الموديل بتحصل بعدين في التطبيق.
  *  - dubizzle (أوليكس مصر بقت دوبيزل): محاولة قراءة صفحة البحث — بتتحجب بـ Cloudflare غالبًا.
  *  - facebook marketplace: محاولة قراءة صفحة بحث الزائر — بتطلب تسجيل دخول.
+ *
+ * الحالة:
+ *  - جديد (جديد / زيرو / لم يستخدم / new / sealed) → بيتستبعد خالص، مش بندوّره.
+ *  - مستعمل (مستعمل / استعمال / بحالة / بطارية بنسبة / خدوش…) → cond = used.
+ *  - مش مكتوب → cond = unknown (بيتعرض بس مع توضيح إن حالته مش مكتوبة).
  *
  * لو مصدر رجّع حجب أو صفحة تحقق، بنسجّله في اللوج وبنكمّل. مفيش أي محاولة لفّ على الحجب.
  */
@@ -20,6 +24,7 @@ import { existsSync } from 'node:fs';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 const OUT = 'ads.json';
 const CONFIG = 'watch.json';
+const VERSION = 3;
 
 const GOV = {
   cairo: 'القاهرة',
@@ -51,7 +56,6 @@ const GOV = {
   newvalley: 'الوادي الجديد'
 };
 
-// المحافظات اللي المراقبة بتغطيها فعليًا. الباقي التطبيق بيقول للمستخدم صريح إنه مش متغطي.
 const DEFAULT_COVERAGE = [
   'cairo', 'giza', 'alexandria', 'qalyubia', 'dakahlia', 'sharqia',
   'gharbia', 'monufia', 'beheira', 'portsaid', 'suez', 'ismailia',
@@ -110,6 +114,27 @@ function clean(s) {
   return String(s || '').replace(/\*+/g, '').replace(/\s+/g, ' ').trim();
 }
 
+function normAr(s) {
+  return String(s || '').toLowerCase().replace(/[\u064B-\u065F\u0640]/g, '').replace(/[^a-z0-9\u0621-\u064A]+/g, ' ').trim();
+}
+
+const USED_WORDS = /مستعمل|مستعمله|استعمال|استخدام|بحاله|بحالة|حاله|حالة|بطاري|بطاريه|كسر|خدش|خدوش|مخربش|مرمم|مغير شاشه/;
+const NEW_WORDS = /(^|\s)(ال)?جديد(\s|$)|جديده|زيرو|لم يستخدم|لم يتم استخدام|ما تفتحش|مفتوحش|مغلق|sealed|brand new|new sealed/;
+const LIKE_NEW = /بحاله الجديد|بحالة الجديد|حاله الجديد|حالة الجديد|زي الجديد|كانه جديد|كأنه جديد|شبه جديد|بحاله جديده|بحالة جديدة|حالة جديدة|الكرتونه زيرو|كرتونة زيرو/;
+
+// الحالة من نص الإعلان نفسه (العنوان + الوصف). حقل itemCondition في المصدر مش موثوق.
+function classifyCondition(title, description, itemCondition) {
+  const t = ' ' + normAr((title || '') + ' ' + (description || '')) + ' ';
+  const cond = String(itemCondition || '');
+  const likeNew = LIKE_NEW.test(t);
+  const saysNew = !likeNew && NEW_WORDS.test(t);
+  const saysUsed = USED_WORDS.test(t) || likeNew;
+  if (cond.includes('NewCondition') && !saysUsed) return 'new';
+  if (saysNew) return 'new';
+  if (saysUsed) return 'used';
+  return 'unknown'; // مفيش حالة مكتوبة
+}
+
 function parseLdJson(html) {
   const out = [];
   const re = /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
@@ -125,20 +150,19 @@ function parseLdJson(html) {
 
 function shortImage(u) {
   if (!u) return '';
-  // بنشيل معاملات الحجم لو موجودة، الصورة بتتظبط بالـCSS
   return String(u).split('?')[0];
 }
 
 /* ---------------- sources ---------------- */
 
-// قراءة قسم الموبايلات في محافظة واحدة: كل الإعلانات، مش بس المطابقة.
 async function sweepGovernorate(govSlug, pages) {
   const city = GOV[govSlug];
-  if (!city) return { status: 'error', note: 'محافظة غير معروفة', ads: [], scanned: 0 };
+  if (!city) return { status: 'error', note: 'محافظة غير معروفة', ads: [], counts: { scanned: 0, used: 0, unknown: 0, new: 0 }, pagesRead: 0 };
   const base = `/ar/${encodeURIComponent(city)}/${encodeURIComponent('موبايل-تابلت')}`;
 
   const ads = [];
   const seen = new Set();
+  const counts = { scanned: 0, used: 0, unknown: 0, new: 0 };
   let blockedNote = null;
   let pagesRead = 0;
 
@@ -149,7 +173,7 @@ async function sweepGovernorate(govSlug, pages) {
     const blocked = looksBlocked(r.status, r.body, r.url);
     if (blocked) { blockedNote = blocked; break; }
     if (r.status === 404 || r.status === 410) {
-      return { status: 'unsupported', note: 'قسم الموبايلات مش موجود للمحافظة دي في المصدر', ads, scanned: ads.length };
+      return { status: 'unsupported', note: 'قسم الموبايلات مش موجود للمحافظة دي في المصدر', ads, counts, pagesRead };
     }
     if (r.status !== 200) { blockedNote = blockedNote || `HTTP ${r.status}`; break; }
     pagesRead++;
@@ -163,31 +187,35 @@ async function sweepGovernorate(govSlug, pages) {
         if (!idMatch || seen.has(idMatch[1])) continue;
         seen.add(idMatch[1]);
         added++;
+        counts.scanned++;
+
+        const cond = classifyCondition(it.name, it.description, it.itemCondition);
+        if (cond === 'new') { counts.new++; continue; } // الجديد مش هدفنا
+        if (cond === 'used') counts.used++; else counts.unknown++;
+
         ads.push({
           id: `opensooq:${idMatch[1]}`,
           source: 'opensooq',
-          sourceName: 'السوق المفتوح',
-          title: clean(it.name).slice(0, 140),
+          title: clean(it.name).slice(0, 130),
           price: it.offers && it.offers.price ? Number(it.offers.price) : null,
-          currency: (it.offers && it.offers.priceCurrency) || 'EGP',
           url: it.url,
           image: shortImage(it.image && (it.image.url || it.image)),
-          gov: govSlug
+          gov: govSlug,
+          cond
         });
       }
     }
-    if (!added) break; // مفيش صفحة تانية
+    if (!added) break;
     await sleep(700);
   }
 
-  if (blockedNote) return { status: 'blocked', note: blockedNote, ads, scanned: ads.length };
-  if (!ads.length) return { status: 'empty', note: 'الصفحة اتقرأت بس مفيهاش إعلانات', ads: [], scanned: 0 };
-  return { status: 'ok', note: '', ads, scanned: ads.length, pagesRead };
+  if (blockedNote) return { status: 'blocked', note: blockedNote, ads, counts, pagesRead };
+  if (!counts.scanned) return { status: 'empty', note: 'الصفحة اتقرأت بس مفيهاش إعلانات', ads: [], counts, pagesRead };
+  return { status: 'ok', note: '', ads, counts, pagesRead };
 }
 
 async function sourceDubizzle() {
-  const url = 'https://www.dubizzle.com.eg/en/items/q-iphone';
-  const r = await get(url);
+  const r = await get('https://www.dubizzle.com.eg/en/items/q-iphone');
   const blocked = looksBlocked(r.status, r.body, r.url);
   if (blocked) return { status: 'blocked', note: blocked };
   if (r.status !== 200) return { status: 'error', note: `HTTP ${r.status}` };
@@ -195,8 +223,7 @@ async function sourceDubizzle() {
 }
 
 async function sourceFacebook() {
-  const url = 'https://www.facebook.com/marketplace/cairo/search/?query=iphone';
-  const r = await get(url);
+  const r = await get('https://www.facebook.com/marketplace/cairo/search/?query=iphone');
   const blocked = looksBlocked(r.status, r.body, r.url);
   if (blocked) return { status: 'blocked', note: blocked };
   if (r.status !== 200) return { status: 'error', note: `HTTP ${r.status}` };
@@ -212,47 +239,57 @@ async function loadPrev() {
   } catch { return { ads: [] }; }
 }
 
-function prevGovOf(ad) {
-  return ad.gov || ad.governorate || '';
-}
-
 async function main() {
   const cfg = existsSync(CONFIG) ? JSON.parse(await readFile(CONFIG, 'utf8')) : {};
   const coverage = (cfg.governorates && cfg.governorates.length) ? cfg.governorates : DEFAULT_COVERAGE;
-  const pages = Number(cfg.pagesPerGov) > 0 ? Number(cfg.pagesPerGov) : 2;
+  const pagesCfg = cfg.pagesPerGov;
+  const pagesFor = (slug) => {
+    if (pagesCfg && typeof pagesCfg === 'object') {
+      const v = Number(pagesCfg[slug] || pagesCfg.default);
+      return v > 0 ? v : 2;
+    }
+    const v = Number(pagesCfg);
+    return v > 0 ? v : 2;
+  };
 
-  const prev = await loadPrev();
-  const prevById = new Map((prev.ads || []).map(a => [a.id + '@' + prevGovOf(a), a]));
-  const prevByIdOnly = new Map((prev.ads || []).map(a => [a.id, a]));
+  const prevRaw = await loadPrev();
+  const prev = (prevRaw.version === VERSION && Array.isArray(prevRaw.ads)) ? prevRaw : { ads: [] };
+  const prevById = new Map((prev.ads || []).map(a => [a.id + '@' + a.gov, a]));
 
   const govs = {};
   const collected = [];
-  let okGovs = 0, blockedGovs = 0, scannedTotal = 0;
+  let okGovs = 0, blockedGovs = 0, scannedTotal = 0, usedTotal = 0, newTotal = 0, unknownTotal = 0;
 
   for (const slug of coverage) {
     log(`sweep ${slug} (${GOV[slug] || '?'})`);
     let res;
     try {
-      res = await sweepGovernorate(slug, pages);
+      res = await sweepGovernorate(slug, pagesFor(slug));
     } catch (e) {
-      res = { status: 'error', note: String(e.message).slice(0, 100), ads: [], scanned: 0 };
+      res = { status: 'error', note: String(e.message).slice(0, 100), ads: [], counts: { scanned: 0, used: 0, unknown: 0, new: 0 } };
     }
-    log(`  -> ${res.status} ${res.note || ''} (${res.ads.length})`);
+    const c = res.counts || { scanned: 0, used: 0, unknown: 0, new: 0 };
+    log(`  -> ${res.status} ${res.note || ''} scanned=${c.scanned} used=${c.used} unknown=${c.unknown} new=${c.new}`);
     govs[slug] = {
       name: GOV[slug] || slug,
       status: res.status,
       note: res.note || '',
-      scanned: res.scanned || 0,
+      scanned: c.scanned,
+      used: c.used,
+      unknown: c.unknown,
+      new: c.new,
       checkedAt: iso
     };
     if (res.status === 'ok') okGovs++;
     if (res.status === 'blocked') blockedGovs++;
-    scannedTotal += res.scanned || 0;
+    scannedTotal += c.scanned;
+    usedTotal += c.used;
+    newTotal += c.new;
+    unknownTotal += c.unknown;
     for (const ad of res.ads) collected.push(ad);
     await sleep(700);
   }
 
-  // المصادر المحجوبة/الاحتياطية — محاولة واحدة عشان نسجّل حالتها
   const extra = [];
   for (const [id, name, fn] of [
     ['dubizzle', 'دوبيزل / أوليكس', sourceDubizzle],
@@ -267,53 +304,58 @@ async function main() {
     }
   }
 
-  // دمج: نحافظ على أول ظهور
   const ads = [];
   const seen = new Set();
   for (const ad of collected) {
     const key = ad.id + '@' + ad.gov;
     if (seen.has(key)) continue;
     seen.add(key);
-    const old = prevById.get(key) || prevByIdOnly.get(ad.id);
+    const old = prevById.get(key);
     ads.push({ ...ad, firstSeen: old && old.firstSeen ? old.firstSeen : iso, lastSeen: iso });
   }
-  // إعلانات قديمة لسه في آخر ٣٠ يوم ومش ظهرت المرة دي (بنحتفظ بيها عشان نقدر نعرض تاريخ)
+  // إعلانات قديمة (مستعمل/غير مكتوب) لسه في آخر ٣٠ يوم ومش ظهرت المرة دي
   const cutoff = Date.now() - 30 * 24 * 3600 * 1000;
   for (const old of prev.ads || []) {
-    const key = old.id + '@' + prevGovOf(old);
+    if (old.cond === 'new') continue;
+    const key = old.id + '@' + old.gov;
     if (seen.has(key)) continue;
     if (new Date(old.lastSeen || old.firstSeen || 0).getTime() < cutoff) continue;
-    ads.push({ ...old, gov: prevGovOf(old) });
+    ads.push(old);
   }
-  ads.sort((a, b) => new Date(b.firstSeen) - new Date(a.firstSeen));
+  // المستعمل المكتوب الأول
+  ads.sort((a, b) => {
+    if (a.cond !== b.cond) return a.cond === 'used' ? -1 : 1;
+    return new Date(b.firstSeen) - new Date(a.firstSeen);
+  });
 
-  const opensooqNote = blockedGovs
-    ? `${blockedGovs} محافظة رجّعت حجب`
-    : '';
   const sources = [{
     id: 'opensooq',
     name: 'السوق المفتوح',
     status: okGovs ? 'ok' : (blockedGovs ? 'blocked' : 'empty'),
-    note: opensooqNote,
+    note: blockedGovs ? `${blockedGovs} محافظة رجّعت حجب` : '',
     count: ads.length,
     scanned: scannedTotal,
+    used: usedTotal,
+    unknown: unknownTotal,
+    newExcluded: newTotal,
     checkedAt: iso
   }, ...extra];
 
   const out = {
-    version: 2,
+    version: VERSION,
     updatedAt: iso,
     coverage,
     coverageNames: coverage.reduce((m, s) => { m[s] = GOV[s] || s; return m; }, {}),
-    pagesPerGov: pages,
+    pagesPerGov: pagesCfg || 2,
+    conditionRule: 'جديد بيتستبعد. مستعمل = الحالة مكتوبة في الإعلان. غير مكتوب = بيتعرض مع توضيح.',
     govs,
     sources,
     totalAds: ads.length,
-    ads: ads.slice(0, 1500)
+    ads: ads.slice(0, 1600)
   };
 
   await writeFile(OUT, JSON.stringify(out, null, 1) + '\n', 'utf8');
-  log(`wrote ${OUT}: ${out.ads.length} ads from ${okGovs} govs (${scannedTotal} scanned)`);
+  log(`wrote ${OUT}: ${out.ads.length} ads | scanned=${scannedTotal} used=${usedTotal} unknown=${unknownTotal} newExcluded=${newTotal}`);
 }
 
 main().catch(e => { console.error('[watch] fatal', e); process.exit(1); });
