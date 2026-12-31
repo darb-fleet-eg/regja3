@@ -6,7 +6,9 @@
  */
 import { readFile } from 'node:fs/promises';
 import crypto from 'node:crypto';
-import webpush from 'web-push';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const webpush = require('web-push');
 
 const PROJECT = 'regja3';
 const SA = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || '{}');
