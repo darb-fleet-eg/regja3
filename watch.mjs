@@ -162,7 +162,7 @@ async function sourceOpenSooq(query, govSlug) {
   }
 
   if (blockedNote) return { status: 'blocked', note: blockedNote, ads: [], scanned: ads.length };
-  const matched = ads.filter(a => matches(a.title, query));
+  const matched = ads.filter(a => modelMatch(a.title, query));
   const note = matched.length
     ? ''
     : `اتقرأ ${ads.length} إعلان في قسم الموبايلات ومفيش تطابق للموديل ده (التغطية جزئية)`;
@@ -208,27 +208,49 @@ function norm(s) {
   return String(s || '').toLowerCase().replace(/[\u064B-\u065F\u0640]/g, '').replace(/[^a-z0-9\u0621-\u064A]+/g, ' ').trim();
 }
 
-const GENERIC = new Set(['samsung','galaxy','iphone','apple','xiaomi','redmi','poco','oppo','realme','huawei','honor','infinix','tecno','nokia','vivo','note','pro','max','plus','ultra','mini','lite','mobile','phone','smartphone','سامسونج','ايفون','شاومي','موبايل','هاتف','جالكسي']);
+const BRAND_GROUPS = [
+  ['iphone','apple','ايفون','أيفون'],
+  ['samsung','galaxy','سامسونج','جالكسي','جلاكسى'],
+  ['redmi','ريدمي'],
+  ['xiaomi','شاومي'],
+  ['oppo','اوبو','أوبو'],
+  ['realme','ريلمي'],
+  ['huawei','هواوي'],
+  ['honor','هونر'],
+  ['infinix','انفينكس'],
+  ['tecno','تكنو'],
+  ['nokia','نوكيا'],
+  ['vivo','فيفو'],
+  ['oneplus','ون']
+];
+const SUFFIXES = ['pro','max','plus','ultra','mini','lite','se','fe','note','prime','neo'];
 
-function modelTokens(model) {
-  const words = norm(model).split(' ').filter(w => w.length > 1);
-  const strong = words.filter(w => !GENERIC.has(w));
-  return strong.length ? strong : words;
+function normTxt(s) {
+  return String(s || '').toLowerCase().replace(/[\u064B-\u065F\u0640]/g, '').replace(/[^a-z0-9\u0621-\u064A]+/g, ' ').trim();
 }
 
-function matches(title, model) {
-  const t = norm(title);
-  if (!t) return false;
-  const words = t.split(' ');
-  const tokens = modelTokens(model);
-  if (!tokens.length) return false;
-  return tokens.every(tok => {
-    // الأرقام لازم تكون كلمة لوحدها (13 مش جوه 128)
-    if (/^\d+$/.test(tok)) {
-      return words.some(w => w === tok || (w.startsWith(tok) && !/^\d/.test(w.charAt(tok.length))));
-    }
-    return t.includes(tok);
-  });
+function brandGroupOf(tokens) {
+  for (const g of BRAND_GROUPS) if (tokens.some(t => g.includes(t))) return g;
+  return null;
+}
+
+// مطابقة دقيقة: نفس البراند + نفس كود/رقم الموديل + نفس اللواحق.
+// iPhone 13 لا يطابق iPhone 13 Pro Max، و iPhone 13 لا يطابق Redmi 13C.
+function modelMatch(title, query) {
+  const t = normTxt(title).split(' ').filter(Boolean);
+  const q = normTxt(query).split(' ').filter(w => w.length > 1);
+  if (!q.length || !t.length) return false;
+
+  const group = brandGroupOf(q);
+  if (group && !t.some(tok => group.includes(tok))) return false;
+
+  const qSuffix = q.filter(w => SUFFIXES.includes(w));
+  const tSuffix = t.filter(w => SUFFIXES.includes(w));
+  if (tSuffix.some(s => !qSuffix.includes(s))) return false;
+
+  const modelTokens = q.filter(w => !SUFFIXES.includes(w) && !(group || []).includes(w));
+  if (!modelTokens.length) return true;
+  return modelTokens.every(m => t.includes(m));
 }
 
 async function main() {
@@ -267,7 +289,7 @@ async function main() {
           });
         }
         for (const ad of res.ads) {
-          if (!matches(ad.title || '', model)) continue;
+          if (!modelMatch(ad.title || '', model)) continue;
           collected.push({ ...ad, model, governorate: gov });
         }
       } catch (e) {
