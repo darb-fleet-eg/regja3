@@ -1,0 +1,90 @@
+{
+ "updatedAt": "2026-12-31T10:01:09.817Z",
+ "queries": [
+  {
+   "model": "iPhone 13",
+   "governorate": "cairo"
+  },
+  {
+   "model": "Samsung Galaxy A32",
+   "governorate": "cairo"
+  }
+ ],
+ "sources": [
+  {
+   "id": "opensooq",
+   "name": "السوق المفتوح",
+   "status": "ok",
+   "note": "اتقرأ 90 إعلان في قسم الموبايلات ومفيش تطابق للموديل ده (التغطية جزئية)",
+   "count": 3,
+   "scanned": 90,
+   "checkedAt": "2026-12-31T10:01:09.817Z"
+  },
+  {
+   "id": "dubizzle",
+   "name": "دوبيزل / أوليكس",
+   "status": "blocked",
+   "note": "HTTP 403",
+   "count": 0,
+   "scanned": 0,
+   "checkedAt": "2026-12-31T10:01:09.817Z"
+  },
+  {
+   "id": "facebook",
+   "name": "فيسبوك ماركت",
+   "status": "blocked",
+   "note": "تحويل لتسجيل الدخول",
+   "count": 0,
+   "scanned": 0,
+   "checkedAt": "2026-12-31T10:01:09.817Z"
+  }
+ ],
+ "totalAds": 3,
+ "ads": [
+  {
+   "id": "opensooq:292101668",
+   "source": "opensooq",
+   "sourceName": "السوق المفتوح",
+   "title": "iPhone 13 128 جيجا بحالة الجديد",
+   "price": 35000,
+   "currency": "EGP",
+   "url": "https://eg.opensooq.com/ar/search/292101668",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/cd/dd/cddd3ac371bbde507f18f5618a08ad652d47e4f348c3fac8a07a5130011ec0d5.jpg.webp",
+   "query": "iPhone 13",
+   "model": "iPhone 13",
+   "governorate": "cairo",
+   "firstSeen": "2026-12-31T10:01:09.817Z",
+   "lastSeen": "2026-12-31T10:01:09.817Z"
+  },
+  {
+   "id": "opensooq:292139114",
+   "source": "opensooq",
+   "sourceName": "السوق المفتوح",
+   "title": ":iPhone 13 Pro Max",
+   "price": 27,
+   "currency": "EGP",
+   "url": "https://eg.opensooq.com/ar/search/292139114",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/04/c4/04c41a5be05f8fc63eb93e9d5d39e93ef728f12953759d73177b7e80be20be6b.jpg.webp",
+   "query": "iPhone 13",
+   "model": "iPhone 13",
+   "governorate": "cairo",
+   "firstSeen": "2026-12-31T10:01:09.817Z",
+   "lastSeen": "2026-12-31T10:01:09.817Z"
+  },
+  {
+   "id": "opensooq:292036690",
+   "source": "opensooq",
+   "sourceName": "السوق المفتوح",
+   "title": "هاتف Redmi 13C (أسود) - كاميرا 50 ميجابكسل - حالة ممتازة",
+   "price": 7000,
+   "currency": "EGP",
+   "url": "https://eg.opensooq.com/ar/search/292036690",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/fd/f3/fdf39af064b62072f236370a7d928ea0ec97f5e4076a404db60fa368b121588b.jpg.webp",
+   "query": "iPhone 13",
+   "model": "iPhone 13",
+   "governorate": "cairo",
+   "firstSeen": "2026-12-31T10:01:09.817Z",
+   "lastSeen": "2026-12-31T10:01:09.817Z"
+  }
+ ]
+}
