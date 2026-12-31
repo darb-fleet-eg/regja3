@@ -102,6 +102,22 @@ async function main() {
   const data = JSON.parse(await readFile('ads.json', 'utf8'));
   const ads = data.ads || [];
   const token = await accessToken();
+
+  // إعلانات ماركت محفوظة في Firestore (مجموعة fbads) — بنضمها عشان التنبيهات تشملها
+  try {
+    const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/fbads?pageSize=300`, { headers: { authorization: 'Bearer ' + token } });
+    const j = await r.json();
+    for (const d of j.documents || []) {
+      const f = d.fields || {};
+      const gs = k => (f[k] && f[k].stringValue) || '';
+      let pr = null;
+      if (f.price) { if (f.price.integerValue != null) pr = Number(f.price.integerValue); else if (f.price.doubleValue != null) pr = Number(f.price.doubleValue); }
+      ads.push({ id: gs('id') || d.name.split('/').pop(), title: gs('title'), price: pr, gov: gs('gov'), url: gs('url'), source: 'facebook', firstSeen: gs('ts') });
+    }
+    console.log('[notify] marketplace ads:', ads.filter(a => a.source === 'facebook').length);
+  } catch (e) {
+    console.log('[notify] fbads fetch failed:', e.message);
+  }
   const watches = await listWatches(token);
   console.log('[notify] watches:', watches.length);
 
@@ -116,7 +132,7 @@ async function main() {
     const sent = (w.fields.sent && w.fields.sent.arrayValue && w.fields.sent.arrayValue.values || []).map(v => v.stringValue);
     if (!model || !endpoint || !p256dh || !auth) continue;
 
-    const matches = ads.filter(a => (a.gov || a.governorate) === gov && matchInfo(a.title, model) && sent.indexOf(a.id) === -1);
+    const matches = ads.filter(a => (gov === 'all' || (a.gov || a.governorate) === gov) && matchInfo(a.title, model) && sent.indexOf(a.id) === -1);
     if (!matches.length) continue;
 
     const ad = matches[0];
