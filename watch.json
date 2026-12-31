@@ -1,7 +1,9 @@
 {
-  "queries": [
-    { "model": "iPhone 13", "governorate": "cairo" },
-    { "model": "Samsung Galaxy A32", "governorate": "cairo" }
+  "governorates": [
+    "cairo", "giza", "alexandria", "qalyubia", "dakahlia", "sharqia",
+    "gharbia", "monufia", "beheira", "portsaid", "suez", "ismailia",
+    "minya", "asyut", "sohag"
   ],
-  "notes": "الموديلات اللي المراقبة بتشتغل عليها. التطبيق بيعرض نتائج الموديل اللي المستخدم بيكتبه، والباقي بيقول له إنه مش متغطي."
+  "pagesPerGov": 2,
+  "notes": "المحافظات اللي المراقبة بتغطيها. التطبيق بيقول للمستخدم صريح إن أي محافظة برّا القايمة دي مش متغطية، وبيديله بحث يدوي بدلها."
 }

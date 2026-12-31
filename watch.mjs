@@ -5,14 +5,16 @@
  * من غير أي حساب مستخدم، ومن غير أي كوكيز، ومن غير أي API مدفوع.
  *
  * المصادر:
- *  - opensooq (السوق المفتوح): بحث في قسم الموبايلات داخل المحافظة، بيانات JSON-LD من الصفحة.
+ *  - opensooq (السوق المفتوح): بنقرا قسم الموبايلات في كل محافظة على حدة (JSON-LD من الصفحة)،
+ *    وبنحفظ كل إعلان مع اسم محافظته. المطابقة مع الموديل بتحصل بعدين في التطبيق،
+ *    عشان أي موديل يكتبه المستخدم يتطابق مع اللي اتقرا فعلًا.
  *  - dubizzle (أوليكس مصر بقت دوبيزل): محاولة قراءة صفحة البحث — بتتحجب بـ Cloudflare غالبًا.
  *  - facebook marketplace: محاولة قراءة صفحة بحث الزائر — بتطلب تسجيل دخول.
  *
  * لو مصدر رجّع حجب أو صفحة تحقق، بنسجّله في اللوج وبنكمّل. مفيش أي محاولة لفّ على الحجب.
  */
 
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
@@ -29,6 +31,13 @@ const GOV = {
   gharbia: 'الغربية',
   monufia: 'المنوفية',
   beheira: 'البحيرة',
+  portsaid: 'بورسعيد',
+  suez: 'السويس',
+  ismailia: 'الإسماعيلية',
+  damietta: 'دمياط',
+  kafrelsheikh: 'كفر الشيخ',
+  faiyum: 'الفيوم',
+  benisuef: 'بني سويف',
   minya: 'المنيا',
   asyut: 'أسيوط',
   sohag: 'سوهاج',
@@ -36,18 +45,18 @@ const GOV = {
   luxor: 'الأقصر',
   aswan: 'أسوان',
   redsea: 'البحر الأحمر',
-  portsaid: 'بورسعيد',
-  suez: 'السويس',
-  ismailia: 'الإسماعيلية',
-  faiyum: 'الفيوم',
-  benisuef: 'بني سويف',
-  damietta: 'دمياط',
-  kafrelsheikh: 'كفر الشيخ',
   matrouh: 'مطروح',
   northsinai: 'شمال سيناء',
   southsinai: 'جنوب سيناء',
   newvalley: 'الوادي الجديد'
 };
+
+// المحافظات اللي المراقبة بتغطيها فعليًا. الباقي التطبيق بيقول للمستخدم صريح إنه مش متغطي.
+const DEFAULT_COVERAGE = [
+  'cairo', 'giza', 'alexandria', 'qalyubia', 'dakahlia', 'sharqia',
+  'gharbia', 'monufia', 'beheira', 'portsaid', 'suez', 'ismailia',
+  'minya', 'asyut', 'sohag'
+];
 
 const BLOCK_MARKERS = [
   'just a moment', 'security check', 'attention required', 'cf-challenge',
@@ -55,12 +64,12 @@ const BLOCK_MARKERS = [
   'log in to facebook', 'login to facebook', 'تسجيل الدخول إلى فيسبوك'
 ];
 
-const now = new Date();
-const iso = now.toISOString();
+const iso = new Date().toISOString();
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function log(...a) { console.log('[watch]', ...a); }
 
-async function get(url, { timeout = 25000 } = {}) {
+async function get(url, { timeout = 20000 } = {}) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), timeout);
   try {
@@ -114,30 +123,39 @@ function parseLdJson(html) {
   return out;
 }
 
+function shortImage(u) {
+  if (!u) return '';
+  // بنشيل معاملات الحجم لو موجودة، الصورة بتتظبط بالـCSS
+  return String(u).split('?')[0];
+}
+
 /* ---------------- sources ---------------- */
 
-async function sourceOpenSooq(query, govSlug) {
-  const city = GOV[govSlug] || '';
-  const path = city
-    ? `/ar/${encodeURIComponent(city)}/${encodeURIComponent('موبايل-تابلت')}`
-    : `/ar/${encodeURIComponent('موبايل-تابلت')}`;
+// قراءة قسم الموبايلات في محافظة واحدة: كل الإعلانات، مش بس المطابقة.
+async function sweepGovernorate(govSlug, pages) {
+  const city = GOV[govSlug];
+  if (!city) return { status: 'error', note: 'محافظة غير معروفة', ads: [], scanned: 0 };
+  const base = `/ar/${encodeURIComponent(city)}/${encodeURIComponent('موبايل-تابلت')}`;
 
   const ads = [];
   const seen = new Set();
   let blockedNote = null;
   let pagesRead = 0;
 
-  for (let page = 1; page <= 3; page++) {
-    const url = `https://eg.opensooq.com${path}?searchTerm=${encodeURIComponent(query)}&search=true${page > 1 ? '&page=' + page : ''}`;
+  for (let page = 1; page <= pages; page++) {
+    const url = `https://eg.opensooq.com${base}${page > 1 ? '?page=' + page : ''}`;
     let r;
-    try { r = await get(url); } catch (e) { break; }
+    try { r = await get(url); } catch (e) { blockedNote = blockedNote || `تعذّر الاتصال (${e.message.slice(0, 60)})`; break; }
     const blocked = looksBlocked(r.status, r.body, r.url);
     if (blocked) { blockedNote = blocked; break; }
-    if (r.status !== 200) break;
+    if (r.status === 404 || r.status === 410) {
+      return { status: 'unsupported', note: 'قسم الموبايلات مش موجود للمحافظة دي في المصدر', ads, scanned: ads.length };
+    }
+    if (r.status !== 200) { blockedNote = blockedNote || `HTTP ${r.status}`; break; }
     pagesRead++;
-    const lists = parseLdJson(r.body);
+
     let added = 0;
-    for (const list of lists) {
+    for (const list of parseLdJson(r.body)) {
       for (const el of list.itemListElement) {
         const it = el && (el.item || el);
         if (!it || !it.url || !it.name) continue;
@@ -149,50 +167,40 @@ async function sourceOpenSooq(query, govSlug) {
           id: `opensooq:${idMatch[1]}`,
           source: 'opensooq',
           sourceName: 'السوق المفتوح',
-          title: clean(it.name),
+          title: clean(it.name).slice(0, 140),
           price: it.offers && it.offers.price ? Number(it.offers.price) : null,
           currency: (it.offers && it.offers.priceCurrency) || 'EGP',
           url: it.url,
-          image: (it.image && it.image.url) || '',
-          query
+          image: shortImage(it.image && (it.image.url || it.image)),
+          gov: govSlug
         });
       }
     }
     if (!added) break; // مفيش صفحة تانية
+    await sleep(700);
   }
 
-  if (blockedNote) return { status: 'blocked', note: blockedNote, ads: [], scanned: ads.length };
-  const matched = ads.filter(a => modelMatch(a.title, query));
-  const note = matched.length
-    ? ''
-    : `اتقرأ ${ads.length} إعلان في قسم الموبايلات ومفيش تطابق للموديل ده (التغطية جزئية)`;
-  return { status: matched.length ? 'ok' : 'empty', note, ads: matched, scanned: ads.length };
+  if (blockedNote) return { status: 'blocked', note: blockedNote, ads, scanned: ads.length };
+  if (!ads.length) return { status: 'empty', note: 'الصفحة اتقرأت بس مفيهاش إعلانات', ads: [], scanned: 0 };
+  return { status: 'ok', note: '', ads, scanned: ads.length, pagesRead };
 }
 
-async function sourceDubizzle(query) {
-  const url = `https://www.dubizzle.com.eg/en/items/q-${encodeURIComponent(query)}`;
+async function sourceDubizzle() {
+  const url = 'https://www.dubizzle.com.eg/en/items/q-iphone';
   const r = await get(url);
   const blocked = looksBlocked(r.status, r.body, r.url);
-  if (blocked) return { status: 'blocked', note: blocked, ads: [] };
-  if (r.status !== 200) return { status: 'error', note: `HTTP ${r.status}`, ads: [] };
-  // لو الصفحة اتقرأت فعلًا، بنحاول نطلّع الإعلانات من روابطها
-  const ads = [];
-  const re = /href="(\/en\/[^"]*?-(\d{6,})[^"]*)"/g;
-  let m;
-  while ((m = re.exec(r.body))) {
-    ads.push({ id: `dubizzle:${m[2]}`, source: 'dubizzle', sourceName: 'دوبيزل / أوليكس', title: '', price: null, currency: 'EGP', url: 'https://www.dubizzle.com.eg' + m[1], image: '', query });
-  }
-  return { status: ads.length ? 'ok' : 'empty', note: ads.length ? '' : 'الصفحة اتقرأت بس مفيهاش إعلانات', ads };
+  if (blocked) return { status: 'blocked', note: blocked };
+  if (r.status !== 200) return { status: 'error', note: `HTTP ${r.status}` };
+  return { status: 'blocked', note: 'الصفحة بترجّع حجب للقراءة الآلية' };
 }
 
-async function sourceFacebook(query, govSlug) {
-  const city = govSlug === 'alexandria' ? 'alexandria' : (govSlug === 'giza' ? 'giza' : 'cairo');
-  const url = `https://www.facebook.com/marketplace/${city}/search/?query=${encodeURIComponent(query)}`;
+async function sourceFacebook() {
+  const url = 'https://www.facebook.com/marketplace/cairo/search/?query=iphone';
   const r = await get(url);
   const blocked = looksBlocked(r.status, r.body, r.url);
-  if (blocked) return { status: 'blocked', note: blocked, ads: [] };
-  if (r.status !== 200) return { status: 'error', note: `HTTP ${r.status}`, ads: [] };
-  return { status: 'blocked', note: 'ماركت بيعرض نتائج محدودة للزوار', ads: [] };
+  if (blocked) return { status: 'blocked', note: blocked };
+  if (r.status !== 200) return { status: 'error', note: `HTTP ${r.status}` };
+  return { status: 'blocked', note: 'ماركت بيعرض نتائج محدودة للزوار' };
 }
 
 /* ---------------- merge ---------------- */
@@ -204,98 +212,58 @@ async function loadPrev() {
   } catch { return { ads: [] }; }
 }
 
-function norm(s) {
-  return String(s || '').toLowerCase().replace(/[\u064B-\u065F\u0640]/g, '').replace(/[^a-z0-9\u0621-\u064A]+/g, ' ').trim();
-}
-
-const BRAND_GROUPS = [
-  ['iphone','apple','ايفون','أيفون'],
-  ['samsung','galaxy','سامسونج','جالكسي','جلاكسى'],
-  ['redmi','ريدمي'],
-  ['xiaomi','شاومي'],
-  ['oppo','اوبو','أوبو'],
-  ['realme','ريلمي'],
-  ['huawei','هواوي'],
-  ['honor','هونر'],
-  ['infinix','انفينكس'],
-  ['tecno','تكنو'],
-  ['nokia','نوكيا'],
-  ['vivo','فيفو'],
-  ['oneplus','ون']
-];
-const SUFFIXES = ['pro','max','plus','ultra','mini','lite','se','fe','note','prime','neo'];
-
-function normTxt(s) {
-  return String(s || '').toLowerCase().replace(/[\u064B-\u065F\u0640]/g, '').replace(/[^a-z0-9\u0621-\u064A]+/g, ' ').trim();
-}
-
-function brandGroupOf(tokens) {
-  for (const g of BRAND_GROUPS) if (tokens.some(t => g.includes(t))) return g;
-  return null;
-}
-
-// مطابقة دقيقة: نفس البراند + نفس كود/رقم الموديل + نفس اللواحق.
-// iPhone 13 لا يطابق iPhone 13 Pro Max، و iPhone 13 لا يطابق Redmi 13C.
-function modelMatch(title, query) {
-  const t = normTxt(title).split(' ').filter(Boolean);
-  const q = normTxt(query).split(' ').filter(w => w.length > 1);
-  if (!q.length || !t.length) return false;
-
-  const group = brandGroupOf(q);
-  if (group && !t.some(tok => group.includes(tok))) return false;
-
-  const qSuffix = q.filter(w => SUFFIXES.includes(w));
-  const tSuffix = t.filter(w => SUFFIXES.includes(w));
-  if (tSuffix.some(s => !qSuffix.includes(s))) return false;
-
-  const modelTokens = q.filter(w => !SUFFIXES.includes(w) && !(group || []).includes(w));
-  if (!modelTokens.length) return true;
-  return modelTokens.every(m => t.includes(m));
+function prevGovOf(ad) {
+  return ad.gov || ad.governorate || '';
 }
 
 async function main() {
-  const cfg = JSON.parse(await readFile(CONFIG, 'utf8'));
-  const queries = cfg.queries || [];
+  const cfg = existsSync(CONFIG) ? JSON.parse(await readFile(CONFIG, 'utf8')) : {};
+  const coverage = (cfg.governorates && cfg.governorates.length) ? cfg.governorates : DEFAULT_COVERAGE;
+  const pages = Number(cfg.pagesPerGov) > 0 ? Number(cfg.pagesPerGov) : 2;
+
   const prev = await loadPrev();
-  const prevById = new Map((prev.ads || []).map(a => [a.id, a]));
+  const prevById = new Map((prev.ads || []).map(a => [a.id + '@' + prevGovOf(a), a]));
+  const prevByIdOnly = new Map((prev.ads || []).map(a => [a.id, a]));
 
-  const sources = [];
-  const sourceAgg = new Map();
+  const govs = {};
   const collected = [];
+  let okGovs = 0, blockedGovs = 0, scannedTotal = 0;
 
-  for (const q of queries) {
-    const model = q.model;
-    const gov = q.governorate || 'cairo';
-    log(`query: ${model} / ${gov}`);
+  for (const slug of coverage) {
+    log(`sweep ${slug} (${GOV[slug] || '?'})`);
+    let res;
+    try {
+      res = await sweepGovernorate(slug, pages);
+    } catch (e) {
+      res = { status: 'error', note: String(e.message).slice(0, 100), ads: [], scanned: 0 };
+    }
+    log(`  -> ${res.status} ${res.note || ''} (${res.ads.length})`);
+    govs[slug] = {
+      name: GOV[slug] || slug,
+      status: res.status,
+      note: res.note || '',
+      scanned: res.scanned || 0,
+      checkedAt: iso
+    };
+    if (res.status === 'ok') okGovs++;
+    if (res.status === 'blocked') blockedGovs++;
+    scannedTotal += res.scanned || 0;
+    for (const ad of res.ads) collected.push(ad);
+    await sleep(700);
+  }
 
-    for (const [id, fn] of [['opensooq', () => sourceOpenSooq(model, gov)], ['dubizzle', () => sourceDubizzle(model)], ['facebook', () => sourceFacebook(model, gov)]]) {
-      try {
-        const res = await fn();
-        log(`  ${id}: ${res.status} ${res.note || ''} (${res.ads.length})`);
-        {
-          const name = id === 'opensooq' ? 'السوق المفتوح' : id === 'dubizzle' ? 'دوبيزل / أوليكس' : 'فيسبوك ماركت';
-          const prevAgg = sourceAgg.get(id) || { id, name, status: null, note: '', count: 0, scanned: 0, checkedAt: iso };
-          const order = ['ok', 'blocked', 'error', 'empty'];
-          const rank = s => { const i = order.indexOf(s); return i === -1 ? -1 : order.length - i; };
-          const status = rank(res.status) > rank(prevAgg.status) ? res.status : prevAgg.status;
-          const notes = new Set([prevAgg.note, res.note || ''].filter(Boolean));
-          sourceAgg.set(id, {
-            ...prevAgg,
-            status,
-            note: [...notes].join(' · ').slice(0, 160),
-            count: prevAgg.count + res.ads.length,
-            scanned: Math.max(prevAgg.scanned, res.scanned || 0),
-            checkedAt: iso
-          });
-        }
-        for (const ad of res.ads) {
-          if (!modelMatch(ad.title || '', model)) continue;
-          collected.push({ ...ad, model, governorate: gov });
-        }
-      } catch (e) {
-        log(`  ${id}: error ${e.message}`);
-        sources.push({ id, name: id, status: 'error', note: String(e.message).slice(0, 120), count: 0, checkedAt: iso });
-      }
+  // المصادر المحجوبة/الاحتياطية — محاولة واحدة عشان نسجّل حالتها
+  const extra = [];
+  for (const [id, name, fn] of [
+    ['dubizzle', 'دوبيزل / أوليكس', sourceDubizzle],
+    ['facebook', 'فيسبوك ماركت', sourceFacebook]
+  ]) {
+    try {
+      const r = await fn();
+      extra.push({ id, name, status: r.status, note: r.note || '', count: 0, scanned: 0, checkedAt: iso });
+      log(`  ${id}: ${r.status} ${r.note || ''}`);
+    } catch (e) {
+      extra.push({ id, name, status: 'error', note: String(e.message).slice(0, 100), count: 0, scanned: 0, checkedAt: iso });
     }
   }
 
@@ -303,35 +271,49 @@ async function main() {
   const ads = [];
   const seen = new Set();
   for (const ad of collected) {
-    if (seen.has(ad.id)) continue;
-    seen.add(ad.id);
-    const old = prevById.get(ad.id);
-    ads.push({
-      ...ad,
-      firstSeen: old && old.firstSeen ? old.firstSeen : iso,
-      lastSeen: iso
-    });
+    const key = ad.id + '@' + ad.gov;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const old = prevById.get(key) || prevByIdOnly.get(ad.id);
+    ads.push({ ...ad, firstSeen: old && old.firstSeen ? old.firstSeen : iso, lastSeen: iso });
   }
-  // إعلانات قديمة لسه في آخر ٣٠ يوم ومش ظهرت المرة دي
+  // إعلانات قديمة لسه في آخر ٣٠ يوم ومش ظهرت المرة دي (بنحتفظ بيها عشان نقدر نعرض تاريخ)
   const cutoff = Date.now() - 30 * 24 * 3600 * 1000;
   for (const old of prev.ads || []) {
-    if (seen.has(old.id)) continue;
+    const key = old.id + '@' + prevGovOf(old);
+    if (seen.has(key)) continue;
     if (new Date(old.lastSeen || old.firstSeen || 0).getTime() < cutoff) continue;
-    ads.push(old);
+    ads.push({ ...old, gov: prevGovOf(old) });
   }
   ads.sort((a, b) => new Date(b.firstSeen) - new Date(a.firstSeen));
 
+  const opensooqNote = blockedGovs
+    ? `${blockedGovs} محافظة رجّعت حجب`
+    : '';
+  const sources = [{
+    id: 'opensooq',
+    name: 'السوق المفتوح',
+    status: okGovs ? 'ok' : (blockedGovs ? 'blocked' : 'empty'),
+    note: opensooqNote,
+    count: ads.length,
+    scanned: scannedTotal,
+    checkedAt: iso
+  }, ...extra];
+
   const out = {
+    version: 2,
     updatedAt: iso,
-    queries: queries.map(q => ({ model: q.model, governorate: q.governorate || 'cairo' })),
-    sources: [...sourceAgg.values()],
+    coverage,
+    coverageNames: coverage.reduce((m, s) => { m[s] = GOV[s] || s; return m; }, {}),
+    pagesPerGov: pages,
+    govs,
+    sources,
     totalAds: ads.length,
-    ads: ads.slice(0, 300)
+    ads: ads.slice(0, 1500)
   };
 
-  
   await writeFile(OUT, JSON.stringify(out, null, 1) + '\n', 'utf8');
-  log(`wrote ${OUT}: ${out.ads.length} ads, sources=${sources.map(s => s.id + ':' + s.status).join(', ')}`);
+  log(`wrote ${OUT}: ${out.ads.length} ads from ${okGovs} govs (${scannedTotal} scanned)`);
 }
 
 main().catch(e => { console.error('[watch] fatal', e); process.exit(1); });
