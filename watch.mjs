@@ -230,6 +230,97 @@ async function sourceFacebook() {
   return { status: 'blocked', note: 'ماركت بيعرض نتائج محدودة للزوار' };
 }
 
+
+/* ---------------- 4sw.app (فورسواب) ---------------- */
+
+// أسماء المدن في 4sw → مفتاح المحافظة عندنا
+const CITY_GOV = [
+  [/القاهره الجديده|القاهرة الجديدة|مدينه نصر|مدينة نصر|المعادي|مصر الجديده|مصر الجديدة|حلوان|شبرا|الزمالك|وسط البلد|العبور|الشروق|بدر|التجمع|مدينتي|الرحاب|المقطم|عين شمس|المرج|السلام|الخصوص|الشرابية|السيدة زينب|المعصرة|دار السلام|طرة|المنيل|جاردن سيتي|حدائق القبة|الوايلي|الزيتون|روض الفرج|بولاق|عابدين|موسكي|الجمالية|الحسين|الأزبكية|باب الشعرية|شبرا الخيمة/, 'cairo'],
+  [/اكتوبر|أكتوبر|الشيخ زايد|الهرم|فيصل|الدقي|المهندسين|الجيزه|الجيزة|العجوزة|امبابة|إمبابة|بولاق الدكرور|الحوامدية|البدرشين|الصف|اطفيح|أطفيح|الواحات|6 اكتوبر/, 'giza'],
+  [/الاسكندريه|الإسكندرية|سموحه|سموحة|سيدي بشر|سيدى بشر|العجمي|المندره|المنتزه|العصافرة|العصافره|محرم بك|الابراهيمية|الابراهيميه|كرموز|الدخيلة|الدخيله|ابو قير|أبو قير|برج العرب|العامرية|العامريه/, 'alexandria'],
+  [/القليوبيه|القليوبية|بنها|قليوب|القناطر|كفر شكر|طوخ|شبين القناطر/, 'qalyubia'],
+  [/الدقهليه|الدقهلية|المنصوره|المنصورة|طلخا|ميت غمر|دكرنس|بلقاس|منيه النصر|منية النصر|السنبلاوين|شربين|المنزله|المنزلة|اجا|أجا|بني عبيد/, 'dakahlia'],
+  [/الشرقيه|الشرقية|الزقازيق|بلبيس|العاشر من رمضان|ابو حماد|أبو حماد|ديرب نجم|ههيا|ابو كبير|أبو كبير|كفر صقر|منيا القمح|فاقوس|الابراهيمية الشرقية/, 'sharqia'],
+  [/الغربيه|الغربية|طنطا|المحله|المحلة|كفر الزيات|زفتى|زفتي|بسيون|قطور|السنطه|السنطة|سمنود/, 'gharbia'],
+  [/المنوفيه|المنوفية|شبين الكوم|منوف|قويسنا|بركه السبع|بركة السبع|تلا|الشهداء|الباجور|اشمون|أشمون|سرس الليان/, 'monufia'],
+  [/البحيره|البحيرة|دمنهور|كفر الدوار|كفرالدوار|رشيد|ايتاي البارود|إيتاي البارود|ابو المطامير|أبو المطامير|حوش عيسى|الدلنجات|المحمودية|ايدكو|إدكو|كوم حماده|كوم حمادة/, 'beheira'],
+  [/بورسعيد|بور سعيد/, 'portsaid'],
+  [/السويس/, 'suez'],
+  [/الاسماعيليه|الإسماعيلية|فايد|القنطره|القنطرة/, 'ismailia'],
+  [/دمياط/, 'damietta'],
+  [/كفر الشيخ|كفرالشيخ|دسوق|فوه|مطوبس/, 'kafrelsheikh'],
+  [/الفيوم|الفيوم|سنورس|اطسا|أطسا/, 'faiyum'],
+  [/بني سويف|بنى سويف|الواسطى|ناصر|ببا|الفشن/, 'benisuef'],
+  [/المنيا|المنيا|ملوي|ملوى|بني مزار|سمالوط|مغاغه|مغاغة|ابو قرقاص|أبو قرقاص/, 'minya'],
+  [/اسيوط|أسيوط|ديروط|القوصيه|القوصية|ابنوب|أبنوب|منفلوط|ابوتيج|أبوتيج|صدفا/, 'asyut'],
+  [/سوهاج|سوهاج|طهطا|جرجا|البلينا|اخميم|أخميم|المنشاه|المنشأة|ساقلته|ساقلتة/, 'sohag'],
+  [/قنا|قنا|نجع حمادي|دشنا|قفط|ابو تشت|أبو تشت/, 'qena'],
+  [/الاقصر|الأقصر|ارمنت|أرمنت|اسنا|إسنا|الطود/, 'luxor'],
+  [/اسوان|أسوان|كوم امبو|كوم أمبو|ادفو|إدفو|دراو/, 'aswan'],
+  [/البحر الاحمر|البحر الأحمر|الغردقه|الغردقة|سفاجا|مرسي علم|مرسى علم/, 'redsea'],
+  [/مرسي مطروح|مرسى مطروح|مطروح|سيوه|سيوة|الضبعه|الضبعة/, 'matrouh'],
+];
+
+function cityToGov(city) {
+  const c = String(city || '').replace(/[\u064B-\u065F]/g, '').trim();
+  if (!c) return 'other';
+  for (const [re, slug] of CITY_GOV) if (re.test(c)) return slug;
+  return 'other';
+}
+
+function decodeEnt(s) {
+  return String(s || '')
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ');
+}
+
+async function source4sw() {
+  const counts = { scanned: 0, used: 0, unknown: 0, new: 0 };
+  const r = await get('https://4sw.app/category/3/23/mobile-phones', { timeout: 25000 });
+  const blocked = looksBlocked(r.status, r.body, r.url);
+  if (blocked) return { status: 'blocked', note: blocked, ads: [], counts };
+  if (r.status !== 200) return { status: 'error', note: `HTTP ${r.status}`, ads: [], counts };
+
+  const ads = [];
+  const seen = new Set();
+  const chunks = r.body.split(/<app-item-card-row/).slice(1);
+  for (const c of chunks) {
+    const link = c.match(/class="innerLink text-reset"[^>]*title="([^"]*)"[^>]*href="([^"]*)"/);
+    if (!link) continue;
+    const idm = link[2].match(/advertisement\/(\d+)/);
+    if (!idm || seen.has(idm[1])) continue;
+    seen.add(idm[1]);
+    counts.scanned++;
+
+    const title = decodeEnt(link[1]).trim();
+    const desc = decodeEnt((c.match(/class="item_description"[^>]*>([\s\S]*?)<\/span>/) || [])[1] || '').trim();
+    const priceRaw = (c.match(/class="item_price"[\s\S]*?<b>([\d,]+)<\/b>/) || [])[1] || '';
+    const price = priceRaw ? Number(priceRaw.replace(/,/g, '')) : null;
+    const city = decodeEnt((c.match(/name="map-marker"[\s\S]{0,500}?<\/app-svg-icon>\s*([^<]{2,40})</) || [])[1] || '').trim();
+    const img = (c.match(/<img[^>]+src="(https:\/\/images\.4sw\.app[^"]+)"/) || [])[1] || '';
+
+    const cond = classifyCondition(title, desc, '');
+    if (cond === 'new') { counts.new++; continue; }
+    if (cond === 'used') counts.used++; else counts.unknown++;
+
+    ads.push({
+      id: `4sw:${idm[1]}`,
+      source: '4sw',
+      sourceName: 'فورسواب',
+      title: title.slice(0, 130),
+      price,
+      url: 'https://4sw.app' + link[2],
+      image: img,
+      gov: cityToGov(city),
+      city: city.slice(0, 30),
+      cond
+    });
+  }
+
+  if (!counts.scanned) return { status: 'empty', note: 'الصفحة اتقرأت بس مفيهاش إعلانات', ads: [], counts };
+  return { status: 'ok', note: '', ads, counts };
+}
+
 /* ---------------- merge ---------------- */
 
 async function loadPrev() {
@@ -290,6 +381,17 @@ async function main() {
     await sleep(700);
   }
 
+  // المصدر التاني: 4sw.app
+  let s4 = { status: 'error', note: '', ads: [], counts: { scanned: 0, used: 0, unknown: 0, new: 0 } };
+  try {
+    s4 = await source4sw();
+    log(`  4sw: ${s4.status} ${s4.note || ''} scanned=${s4.counts.scanned} used=${s4.counts.used} unknown=${s4.counts.unknown} new=${s4.counts.new}`);
+  } catch (e) {
+    s4 = { status: 'error', note: String(e.message).slice(0, 100), ads: [], counts: { scanned: 0, used: 0, unknown: 0, new: 0 } };
+  }
+  for (const ad of s4.ads) collected.push(ad);
+  scannedTotal += s4.counts.scanned; usedTotal += s4.counts.used; unknownTotal += s4.counts.unknown; newTotal += s4.counts.new;
+
   const extra = [];
   for (const [id, name, fn] of [
     ['dubizzle', 'دوبيزل / أوليكس', sourceDubizzle],
@@ -338,6 +440,17 @@ async function main() {
     used: usedTotal,
     unknown: unknownTotal,
     newExcluded: newTotal,
+    checkedAt: iso
+  }, {
+    id: '4sw',
+    name: 'فورسواب',
+    status: s4.status,
+    note: s4.note || '',
+    count: s4.ads.length,
+    scanned: s4.counts.scanned,
+    used: s4.counts.used,
+    unknown: s4.counts.unknown,
+    newExcluded: s4.counts.new,
     checkedAt: iso
   }, ...extra];
 
