@@ -435,11 +435,11 @@ async function main() {
     name: 'السوق المفتوح',
     status: okGovs ? 'ok' : (blockedGovs ? 'blocked' : 'empty'),
     note: blockedGovs ? `${blockedGovs} محافظة رجّعت حجب` : '',
-    count: ads.length,
-    scanned: scannedTotal,
-    used: usedTotal,
-    unknown: unknownTotal,
-    newExcluded: newTotal,
+    count: ads.length - s4.ads.length,
+    scanned: scannedTotal - s4.counts.scanned,
+    used: usedTotal - s4.counts.used,
+    unknown: unknownTotal - s4.counts.unknown,
+    newExcluded: newTotal - s4.counts.new,
     checkedAt: iso
   }, {
     id: '4sw',
