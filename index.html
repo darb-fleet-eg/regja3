@@ -425,9 +425,15 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(
 .ad{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
 .ad.matched{border-color:#BFDCD4;box-shadow:0 0 0 2px rgba(13,92,82,.09)}
 .ad-main{display:flex;gap:12px;padding:12px 12px 10px;align-items:flex-start}
-.ad-thumb{width:64px;height:64px;border-radius:12px;background:#F1F5F6;flex:none;overflow:hidden;display:grid;place-items:center;color:#9BABB2}
+.ad-thumb{width:96px;height:96px;border-radius:14px;background:#F1F5F6;flex:none;overflow:hidden;display:grid;place-items:center;color:#9BABB2;position:relative;cursor:zoom-in}
 .ad-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.ad-thumb svg{width:24px;height:24px}
+.ad-thumb svg{width:30px;height:30px}
+.ad-thumb .zoom-hint{position:absolute;inset-inline-end:5px;bottom:5px;width:22px;height:22px;border-radius:99px;background:rgba(12,32,38,.62);display:grid;place-items:center;color:#fff}
+.ad-thumb .zoom-hint svg{width:12px;height:12px}
+@media (min-width:520px){.ad-thumb{width:112px;height:112px}}
+.zoom-overlay{position:fixed;inset:0;background:rgba(8,20,24,.85);display:grid;place-items:center;z-index:9999;padding:18px;cursor:zoom-out}
+.zoom-overlay img{max-width:100%;max-height:84vh;border-radius:14px;background:#fff;box-shadow:0 22px 60px rgba(0,0,0,.55)}
+.zoom-overlay .zoom-x{position:absolute;top:16px;inset-inline-end:16px;width:38px;height:38px;border-radius:99px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;line-height:1}
 .ad-txt{flex:1;min-width:0;display:block}
 .ad-title{display:block;font-size:14px;font-weight:600;line-height:1.5;color:var(--ink);margin-bottom:5px}
 .ad-meta{display:flex;align-items:center;gap:8px;font-size:13px}
@@ -460,6 +466,20 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(
 .watch-stats span{flex:1;text-align:center;font-size:11.5px;color:var(--muted);border-inline-start:1px solid var(--line-2)}
 .watch-stats span:first-child{border-inline-start:0}
 .watch-stats b{display:block;font-size:17px;font-weight:700;color:var(--ink);line-height:1.4;font-variant-numeric:tabular-nums}
+
+/* --- watch list + badge + notif --- */
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:#b3261e;color:#fff;font-size:12px;font-weight:700;margin-inline-start:8px}
+.wl-head{font-size:13px;color:#5b6472;font-weight:600;margin:0 2px 8px}
+.wl-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip-model{display:inline-flex;align-items:center;gap:6px;background:#e8f1ef;color:#0f6b5c;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:600}
+.chip-model button{border:0;background:transparent;color:#0f6b5c;font-size:16px;line-height:1;cursor:pointer;padding:0 2px}
+.wl-add{display:flex;gap:8px;align-items:center}
+.wl-add input{flex:1;border:1px solid #d7dbe0;border-radius:12px;padding:10px 12px;font:inherit;background:#fff}
+.wl-govs{display:flex;flex-wrap:wrap;gap:6px;max-height:190px;overflow:auto}
+.chip-gov{border:1px solid #d7dbe0;background:#fff;color:#39424e;border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer}
+.chip-gov.on{background:#0f6b5c;border-color:#0f6b5c;color:#fff;font-weight:600}
+.notif-cta{border:1px solid #f0d9a8;background:#fff8e8}
+.notif-cta b{display:block;margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -647,6 +667,7 @@ function parseHash(){
   if(p[0] === 'stolen') return { name:'stolen', step:Math.min(4, Math.max(1, parseInt(p[1] || '1', 10) || 1)) };
   if(p[0] === 'report') return { name:'report' };
   if(p[0] === 'watch') return { name:'watch' };
+  if(p[0] === 'subs') return { name:'subs' };
   if(p[0] === 'ready') return { name:'ready' };
   return { name:'home' };
 }
@@ -662,6 +683,7 @@ function render(){
   else if(r.name === 'stolen') html = screenStolen(r.step);
   else if(r.name === 'report') html = screenReport();
   else if(r.name === 'watch') html = screenWatch();
+  else if(r.name === 'subs') html = screenSubs();
   else if(r.name === 'ready') html = screenReady();
   else html = screenHome();
   const app = document.getElementById('app');
@@ -733,6 +755,7 @@ function screenHome(){
     '<button class="card-cta" data-action="go" data-to="#/watch">' +
       '<span class="ic">' + icon('i-radar') + '</span>' +
       '<span class="t"><b>راقب الإعلانات</b><span>بنشوف لو موبايلك معروض للبيع</span></span>' +
+      '<span class="badge" id="watchBadge" style="display:none"></span>' +
       '<span class="chev">' + icon('i-chev-left') + '</span>' +
     '</button>' +
 
@@ -1069,6 +1092,9 @@ function infoSheet(){
    الأحداث
    ========================================================= */
 document.addEventListener('click', function(e){
+  const z = e.target.closest('[data-zoom]');
+  if(z){ e.preventDefault(); e.stopPropagation(); openZoom(z.getAttribute('data-zoom')); return; }
+  if(e.target.closest('.zoom-overlay')){ const o = e.target.closest('.zoom-overlay'); o.remove(); return; }
   const v = e.target.closest('[data-verdict]');
   if(v){
     const id = v.getAttribute('data-ad');
@@ -1096,14 +1122,45 @@ document.addEventListener('click', function(e){
     return;
   }
   if(act === 'watch-start'){
-    const m = document.getElementById('wModel');
-    const g = document.getElementById('wGov');
-    D.watch = { model: (m ? m.value.trim() : ''), gov: (g ? g.value : 'cairo'), started: true, startedAt: Date.now() };
+    D.watch = { started: true, startedAt: Date.now() };
     saveData();
     render();
     toast('المراقبة اشتغلت');
     return;
   }
+  if(act === 'wl-add'){
+    const el = document.getElementById('wlModel');
+    const v = (el ? el.value : '').trim();
+    if(!v){ toast('اكتب الموديل الأول'); return; }
+    const wl = watchList();
+    if(wl.models.some(function(m){ return m.toLowerCase() === v.toLowerCase(); })){ toast('الموديل ده موجود بالفعل'); return; }
+    wl.models.push(v);
+    saveWatchList(wl);
+    render();
+    return;
+  }
+  if(act === 'wl-rm'){
+    const m = t.getAttribute('data-model');
+    const wl = watchList();
+    wl.models = wl.models.filter(function(x){ return x !== m; });
+    saveWatchList(wl);
+    render();
+    return;
+  }
+  if(act === 'wl-gov'){
+    const g = t.getAttribute('data-gov');
+    const wl = watchList();
+    const i = wl.govs.indexOf(g);
+    if(i === -1) wl.govs.push(g); else wl.govs.splice(i, 1);
+    saveWatchList(wl);
+    render();
+    return;
+  }
+  if(act === 'notif-allow'){ subscribeAll(); return; }
+  if(act === 'notif-dismiss'){ try{ localStorage.setItem('regja3_notif_dismissed', '1'); }catch(e){} render(); return; }
+  if(act === 'unsub-all'){ unsubscribeAll(); return; }
+  if(act === 'subscribe'){ subscribeWatch(t.getAttribute('data-model'), t.getAttribute('data-gov')); return; }
+  if(act === 'unsub'){ unsubscribeWatch(t.getAttribute('data-key')); return; }
   if(act === 'copy-lock'){ copyText(lockMessage(), 'الرسالة اتنسخت'); return; }
   if(act === 'copy-report'){ copyText(reportText(), 'بيانات الجهاز اتنسخت'); return; }
   if(act === 'print'){ window.print(); return; }
@@ -1174,8 +1231,11 @@ function readPhoto(file){
 }
 /* =========================================================
    مراقبة الإعلانات
-   بتقرا data/ads.json اللي GitHub Actions بيحدّثه كل ٣ ساعات.
+   بتقرا ads.json اللي GitHub Actions بيحدّثه كل ٣ ساعات.
+   البيانات بقت لكل محافظة على حدة، والفلتر بيشتغل على اللي اتجمع فعلًا.
    ========================================================= */
+
+const ADS_URL = 'https://raw.githubusercontent.com/darb-fleet-eg/regja3/main/ads.json';
 
 const GOVS = [
   ['cairo','القاهرة'], ['giza','الجيزة'], ['alexandria','الإسكندرية'], ['qalyubia','القليوبية'],
@@ -1188,6 +1248,29 @@ const GOVS = [
 ];
 let watchData = null;
 let watchError = '';
+const WL_KEY = 'regja3_watchlist_v1';
+function watchList(){
+  try{
+    const j = JSON.parse(localStorage.getItem(WL_KEY) || 'null');
+    if(j && Array.isArray(j.models) && Array.isArray(j.govs)){
+      return { models: j.models.filter(Boolean).slice(0, 20), govs: j.govs.filter(Boolean).slice(0, 27) };
+    }
+  }catch(e){}
+  return { models: ['Samsung A20s'], govs: ['cairo', 'alexandria'] };
+}
+function saveWatchList(wl){ try{ localStorage.setItem(WL_KEY, JSON.stringify(wl)); }catch(e){} }
+const BADGE_KEY = 'regja3_badge_v1';
+function badgeCount(){ try{ return Number(localStorage.getItem(BADGE_KEY) || 0) || 0; }catch(e){ return 0; } }
+function paintBadge(n){
+  try{ localStorage.setItem(BADGE_KEY, String(n || 0)); }catch(e){}
+  const el = document.getElementById('watchBadge');
+  if(el){ el.textContent = n > 0 ? String(n) : ''; el.style.display = n > 0 ? 'inline-flex' : 'none'; }
+}
+function notifDismissed(){ try{ return localStorage.getItem('regja3_notif_dismissed') === '1'; }catch(e){ return false; } }
+function notifState(){
+  if(typeof Notification === 'undefined') return 'unsupported';
+  return Notification.permission || 'default';
+}
 
 function govName(slug){
   const g = GOVS.find(function(x){ return x[0] === slug; });
@@ -1215,7 +1298,13 @@ function money(n){
   catch(e){ return n + ' جنيه'; }
 }
 function normTxt(s){
-  return String(s || '').toLowerCase().replace(/[\u064B-\u065F\u0640]/g, '').replace(/[^a-z0-9\u0621-\u064A]+/g, ' ').trim();
+  return String(s || '')
+    .replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); })
+    .replace(/[\u06F0-\u06F9]/g, function(d){ return String(d.charCodeAt(0) - 0x06F0); })
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0640]/g, '')
+    .replace(/[^a-z0-9\u0621-\u064A]+/g, ' ')
+    .trim();
 }
 const BRAND_GROUPS = [
   ['iphone','apple','ايفون','أيفون'],
@@ -1232,7 +1321,7 @@ const BRAND_GROUPS = [
   ['vivo','فيفو'],
   ['oneplus','ون']
 ];
-const SUFFIXES = ['pro','max','plus','ultra','mini','lite','se','fe','note','prime','neo'];
+const SUFFIXES = ['pro','max','plus','ultra','mini','lite','se','fe','note','prime','neo','برو','ماكس','بلس','الترا','لايت','ميني','نوت','برايم','بريم'];
 
 function brandGroupOf(tokens) {
   for (const g of BRAND_GROUPS) {
@@ -1241,49 +1330,122 @@ function brandGroupOf(tokens) {
   return null;
 }
 
+const STOP_WORDS = ['mobile','phone','موبايل','هاتف','جوال','للبيع','مستعمل','استعمال'];
+// اللواحق جزء من هوية الموديل: A20 مالهاش علاقة بـ A20s أو A20e أو A2 Core
+const ID_SUFFIX = ['pro','max','plus','ultra','mini','lite','se','fe','prime','neo','s','e','core','fan','edition','5g','4g','lte','برو','ماكس','بلس','الترا','لايت','ميني','نوت','برايم','بريم'];
+
+function modelParts(query){
+  const toks = normTxt(query).split(' ').filter(Boolean);
+  const group = brandGroupOf(toks);
+  const model = toks.filter(function(t){ return !(group || []).includes(t) && STOP_WORDS.indexOf(t) === -1; });
+  return { group: group, model: model };
+}
+
 /**
- * مطابقة دقيقة: نفس البراند + نفس رقم/كود الموديل + نفس اللواحق.
- * iPhone 13  لا يطابق  iPhone 13 Pro Max
- * iPhone 13  لا يطابق  Redmi 13C
+ * مطابقة على الموديل بالظبط:
+ *  - البراند لازم يكون موجود.
+ *  - رقم/كود الموديل لازم يكون نفس التوكن بالظبط (a20 ≠ a20s).
+ *  - أي لاحقة في العنوان مش موجودة في البحث (pro/max/plus/5g/core/s/e…) بتخلي الإعلان مش مطابق.
+ *  - إعلان مفيهوش رقم موديل خالص → «مفيش موديل»، مش مطابق.
+ * بيرجّع { ok, reason } و reason: match | model | nomodel
  */
-function modelMatch(title, query) {
+function matchInfo(title, query){
   const t = normTxt(title).split(' ').filter(Boolean);
-  const q = normTxt(query).split(' ').filter(w => w.length > 1);
-  if (!q.length || !t.length) return false;
+  const parts = modelParts(query);
+  if(!t.length) return { ok:false, reason:'nomodel' };
+  if(parts.group && !t.some(function(tok){ return parts.group.indexOf(tok) !== -1; })) return { ok:false, reason:'model' };
 
-  const group = brandGroupOf(q);
-  if (group && !t.some(tok => group.includes(tok))) return false;
+  const titleHasDigit = t.some(function(tok){ return /[0-9]/.test(tok); });
+  if(!parts.model.length){
+    // المستخدم كتب البراند بس
+    return titleHasDigit ? { ok:true, reason:'match' } : { ok:false, reason:'nomodel' };
+  }
 
-  const qSuffix = q.filter(w => SUFFIXES.includes(w));
-  const tSuffix = t.filter(w => SUFFIXES.includes(w));
-  if (tSuffix.some(s => !qSuffix.includes(s))) return false;
+  const qSuffix = parts.model.filter(function(w){ return ID_SUFFIX.indexOf(w) !== -1; });
+  const tSuffix = t.filter(function(w){ return ID_SUFFIX.indexOf(w) !== -1; });
+  if(tSuffix.some(function(x){ return qSuffix.indexOf(x) === -1; })) return { ok:false, reason:'model' };
 
-  const modelTokens = q.filter(w => !SUFFIXES.includes(w) && !(group || []).includes(w));
-  if (!modelTokens.length) return true;
-  return modelTokens.every(m => t.includes(m));
+  const need = parts.model.filter(function(w){ return ID_SUFFIX.indexOf(w) === -1; });
+  if(!need.length) return { ok:true, reason:'match' };
+  if(need.every(function(w){ return t.indexOf(w) !== -1; })) return { ok:true, reason:'match' };
+  return { ok:false, reason: titleHasDigit ? 'model' : 'nomodel' };
+}
+
+function modelMatch(title, query){ return matchInfo(title, query).ok; }
+
+function openZoom(src){
+  if(!src) return;
+  const old = document.querySelector('.zoom-overlay');
+  if(old) old.remove();
+  const d = document.createElement('div');
+  d.className = 'zoom-overlay';
+  d.innerHTML = '<button class="zoom-x" aria-label="قفل">×</button><img src="' + src.replace(/"/g, '&quot;') + '" alt="">';
+  document.body.appendChild(d);
 }
 
 function screenWatch(){
-  const w = D.watch || {};
+  const wl = watchList();
   return flowBar('راقب الإعلانات', '#/') +
   '<main class="screen">' +
     '<h1>راقب الإعلانات</h1>' +
     '<p class="lead">بندوّر على موديل موبايلك في إعلانات البيع المستعمل. لو حد عرضه للبيع، هتلاقيه هنا.</p>' +
+    notifCard() +
     '<div class="card">' +
-      '<label class="field"><span>الموديل</span>' +
-        '<input id="wModel" data-watch="model" value="' + esc(w.model || D.device.model || '') + '" placeholder="مثال: iPhone 13" autocomplete="off">' +
-      '</label>' +
-      '<label class="field" style="margin-bottom:14px"><span>المحافظة</span>' +
-        '<select id="wGov" data-watch="gov">' + govOptions(w.gov || 'cairo') + '</select>' +
-      '</label>' +
+      '<div class="wl-head">الموديلات اللي بندوّر عليها</div>' +
+      '<div class="wl-chips">' + (wl.models.length ? wl.models.map(function(m){
+          return '<span class="chip-model">' + esc(m) + '<button type="button" data-action="wl-rm" data-model="' + esc(m) + '" aria-label="شيل الموديل">×</button></span>';
+        }).join('') : '<span class="tiny">مفيش موديل — ضيف واحد</span>') + '</div>' +
+      '<div class="wl-add"><input id="wlModel" placeholder="مثال: Samsung A20s" autocomplete="off">' +
+        '<button type="button" class="btn btn-ghost" data-action="wl-add">أضف</button></div>' +
+      '<div class="wl-head" style="margin-top:14px">المحافظات</div>' +
+      '<div class="wl-govs">' + GOVS.map(function(g){
+          const on = wl.govs.indexOf(g[0]) !== -1;
+          return '<button type="button" class="chip-gov' + (on ? ' on' : '') + '" data-action="wl-gov" data-gov="' + g[0] + '">' + esc(g[1]) + '</button>';
+        }).join('') + '</div>' +
+      '<p id="watchCoverage" class="tiny" style="margin:10px 0 14px"></p>' +
       '<button class="btn btn-primary" data-action="watch-start">' + icon('i-radar') + 'ابدأ المراقبة</button>' +
     '</div>' +
     '<div id="watchBody"></div>' +
+    '<p class="tiny" style="text-align:center;margin-top:16px"><a href="#/subs">اشتراكاتي والإشعارات</a></p>' +
   '</main>';
 }
 
 function watchShell(){
   return '<div class="watch-loading">بنجيب آخر النتائج…</div>';
+}
+
+function coverageLine(data){
+  const names = Object.keys((data && data.coverageNames) || {}).map(function(k){ return data.coverageNames[k]; });
+  const govs = (data && data.coverage) || [];
+  const ok = govs.filter(function(s){
+    const g = (data.govs || {})[s];
+    return g && g.status === 'ok';
+  }).map(function(s){ return govName(s); });
+  if(!ok.length) return '';
+  return 'المراقبة دلوقتي بتغطي ' + ok.length + ' محافظة: ' + ok.join('، ') + '. أي محافظة تانية بنقولك صريح إنها مش متغطية.';
+}
+
+function paintCoverage(data){
+  const host = document.getElementById('watchCoverage');
+  if(!host) return;
+  const txt = coverageLine(data);
+  host.textContent = txt || '';
+  host.style.display = txt ? '' : 'none';
+
+  // نعلّم المحافظات اللي مش متغطية في القايمة نفسها
+  const sel = document.getElementById('wGov');
+  if(!sel || !data) return;
+  const cur = sel.value;
+  const okSet = {};
+  ((data.coverage) || []).forEach(function(s){
+    const g = (data.govs || {})[s];
+    if(g && g.status === 'ok') okSet[s] = true;
+  });
+  Array.prototype.forEach.call(sel.options, function(opt){
+    const base = govName(opt.value);
+    opt.textContent = okSet[opt.value] ? base : base + ' (مش مغطاة)';
+  });
+  sel.value = cur;
 }
 
 async function fillWatch(){
@@ -1293,12 +1455,17 @@ async function fillWatch(){
   if(!w.started){
     host.innerHTML = '<div class="watch-hint">' + icon('i-radar') +
       '<div><b>لسه مبدأتش المراقبة</b><span>اكتب الموديل والمحافظة، ودوس «ابدأ المراقبة».</span></div></div>';
+    // بنجيب التغطية عشان نوريها من الأول
+    try{
+      const res = await fetch(ADS_URL + '?t=' + Date.now(), { cache: 'no-store' });
+      if(res.ok){ const d = await res.json(); paintCoverage(d); }
+    }catch(e){}
     return;
   }
   host.innerHTML = watchShell();
   let data = null;
   try{
-    const res = await fetch('ads.json?t=' + Date.now(), { cache: 'no-store' });
+    const res = await fetch(ADS_URL + '?t=' + Date.now(), { cache: 'no-store' });
     if(!res.ok) throw new Error('HTTP ' + res.status);
     data = await res.json();
   }catch(e){
@@ -1307,38 +1474,119 @@ async function fillWatch(){
     host.innerHTML = watchEmpty(true);
     return;
   }
+  data.ads = data.ads || [];
+  try{
+    const fbr = await fetch('https://firestore.googleapis.com/v1/projects/' + FB.projectId + '/databases/(default)/documents/fbads?pageSize=300&key=' + FB.apiKey, { cache: 'no-store' });
+    if(fbr.ok){
+      const fbj = await fbr.json();
+      (fbj.documents || []).forEach(function(d){
+        const f = d.fields || {};
+        const gs = function(k){ return f[k] && f[k].stringValue ? f[k].stringValue : ''; };
+        let pr = null;
+        if(f.price){ if(f.price.integerValue != null) pr = Number(f.price.integerValue); else if(f.price.doubleValue != null) pr = Number(f.price.doubleValue); }
+        data.ads.push({ id: gs('id') || d.name.split('/').pop(), title: gs('title'), price: pr, gov: gs('gov'), url: gs('url'), cond: 'unknown', firstSeen: gs('ts'), source: 'facebook' });
+      });
+    }
+  }catch(e){}
   watchData = data;
   watchError = '';
-  host.innerHTML = watchResults(data, w);
+  paintCoverage(data);
+  try{ host.innerHTML = watchResults(data, w); }
+  catch(err){ host.innerHTML = '<div class="empty"><b>خطأ في العرض</b><p class="tiny">' + esc(String(err && err.message || err)) + '</p></div>'; }
 }
 
 function watchResults(data, w){
   const verdicts = D.verdicts || {};
-  const model = (w.model || '').trim();
-  const all = (data.ads || []).filter(function(a){ return modelMatch(a.title, model); });
-  const ads = all.filter(function(a){ return verdicts[a.id] !== 'no'; });
+  const wl = watchList();
+  const models = wl.models.length ? wl.models : ['Samsung A20s'];
+  const govs = wl.govs.length ? wl.govs : ['cairo'];
+  const model = models[0];
+  const gov = govs[0];
+  const gname = govs.map(govName).join('، ');
+  const govInfo = (data.govs || {})[gov] || null;
+  const covered = govs.some(function(g){ const gi = (data.govs || {})[g]; return gi && gi.status === 'ok'; });
+  const govAds = (data.ads || []).filter(function(a){ return govs.indexOf(a.gov || a.governorate) !== -1; });
+  const info = [];
+  govAds.forEach(function(a){
+    let hit = null;
+    for(let i = 0; i < models.length; i++){
+      const r = matchInfo(a.title, models[i]);
+      if(r.ok){ hit = { ad: a, r: r, model: models[i] }; break; }
+      if(!hit) hit = { ad: a, r: r };
+    }
+    if(hit) info.push(hit);
+  });
+  const matched = info.filter(function(x){ return x.r.ok; }).map(function(x){ return x.ad; });
+  const byModel = info.filter(function(x){ return x.r.reason === 'model'; }).length;
+  const noModel = info.filter(function(x){ return x.r.reason === 'nomodel'; }).length;
+  const usedMatches = matched.filter(function(a){ return a.cond === 'used'; });
+  const unknownMatches = matched.filter(function(a){ return a.cond !== 'used'; });
+  const shown = matched.filter(function(a){ return verdicts[a.id] !== 'no'; });
+  const shownUsed = shown.filter(function(a){ return a.cond === 'used'; });
+  const shownUnknown = shown.filter(function(a){ return a.cond !== 'used'; });
   const blocked = (data.sources || []).filter(function(s){ return s.status === 'blocked'; });
-  const scanned = (data.sources || []).reduce(function(m, s){ return Math.max(m, s.scanned || 0); }, 0);
 
-  const excluded = Math.max(0, (scanned || 0) - all.length);
-  let head = '<div class="watch-meta">' +
+  let scanned = 0, usedCount = 0, newCount = 0, unknownCount = 0;
+  govs.forEach(function(g){
+    const gi = (data.govs || {})[g];
+    if(!gi) return;
+    scanned += gi.scanned || 0; usedCount += gi.used || 0; newCount += gi.new || 0; unknownCount += gi.unknown || 0;
+  });
+  const excluded = Math.max(0, scanned - matched.length);
+
+  const head = '<div class="watch-meta">' +
       '<span class="wm-item">' + icon('i-clock') + 'آخر تحديث: ' + esc(relTime(data.updatedAt)) + '</span>' +
       '<span class="wm-item">بيتحدّث كل ٣ ساعات</span>' +
-    '</div>' +
-    '<div class="watch-stats">' +
-      '<span><b>' + (scanned || 0) + '</b> إعلان اتقرأ</span>' +
-      '<span><b>' + all.length + '</b> مطابق</span>' +
-      '<span><b>' + excluded + '</b> اتستبعدوا</span>' +
     '</div>';
 
-  let list = '';
-  if(ads.length){
-    list = '<div class="ads">' + ads.map(function(a){ return adCard(a, verdicts[a.id]); }).join('') + '</div>';
-  }else{
-    list = watchEmpty(false, scanned);
+  const manual = '<div class="link-list">' +
+    '<a class="link-row" href="' + olxUrl(model) + '" target="_blank" rel="noopener">' +
+      '<span class="ic">' + icon('i-external') + '</span>' +
+      '<span class="t"><b>افتح البحث على أوليكس / دوبيزل</b><span>بحث يدوي بالموديل</span></span>' +
+      '<span class="ext">' + icon('i-chev-left') + '</span></a>' +
+    '<a class="link-row" href="' + fbUrl(model, gov) + '" target="_blank" rel="noopener">' +
+      '<span class="ic">' + icon('i-search') + '</span>' +
+      '<span class="t"><b>افتح فيسبوك ماركت</b><span>بحث يدوي — بيسأل تسجيل دخول</span></span>' +
+      '<span class="ext">' + icon('i-chev-left') + '</span></a>' +
+  '</div>';
+
+  if(!covered){
+    const reason = !govInfo
+      ? 'المحافظة دي مش ضمن المحافظات اللي بنقراها دلوقتي.'
+      : (govInfo.status === 'blocked'
+        ? 'السوق المفتوح رجّع حجب/صفحة تحقق للمحافظة دي في آخر محاولة.'
+        : 'قسم الموبايلات في المحافظة دي مش متاح في المصدر.');
+    return head +
+      '<div class="empty">' + icon('i-alert') +
+        '<b>' + esc(gname) + ' مش مغطاة في المراقبة</b>' +
+        '<p>' + esc(reason) + '</p>' +
+        '<p class="tiny">' + esc(coverageLine(data) || 'المراقبة بتشتغل على محافظات محددة بس.') + '</p>' +
+      '</div>' + manual;
   }
 
-  let sources = '<div class="chips">' + (data.sources || []).map(function(s){
+  const stats = '<div class="watch-stats">' +
+      '<span><b>' + scanned + '</b> إعلان اتقرأ في ' + esc(gname) + '</span>' +
+      '<span><b>' + usedCount + '</b> مستعمل</span>' +
+      '<span><b>' + matched.length + '</b> مطابق</span>' +
+    '</div>' +
+    '<p class="tiny" style="margin:6px 2px 0">اتستبعد: <b>' + newCount + '</b> مكتوب عليه «جديد» · ' +
+      '<b>' + byModel + '</b> موديل مختلف · <b>' + noModel + '</b> مفيش موديل في العنوان.' +
+      (unknownMatches.length ? ' · <b>' + unknownMatches.length + '</b> مطابق بس حالته مش مكتوبة.' : '') + '</p>';
+
+  let list = '';
+  if(shownUsed.length){
+    list += '<div class="ads">' + shownUsed.map(function(a){ return adCard(a, verdicts[a.id]); }).join('') + '</div>';
+  }
+  if(shownUnknown.length){
+    list += '<div class="watch-meta" style="margin-top:14px"><span class="wm-item">' + icon('i-info') +
+      'إعلانات حالتها مش مكتوبة (مش متأكدين إنها مستعملة)</span></div>' +
+      '<div class="ads">' + shownUnknown.map(function(a){ return adCard(a, verdicts[a.id]); }).join('') + '</div>';
+  }
+  if(!shown.length){
+    list = watchEmpty(false, usedCount, model, gname);
+  }
+
+  const sources = '<div class="chips">' + (data.sources || []).map(function(s){
     const ok = s.status === 'ok';
     const cls = ok ? 'ok' : (s.status === 'blocked' ? 'bad' : 'warn');
     const label = ok ? 'شغّال' : (s.status === 'blocked' ? 'محجوب' : 'مفيش نتائج');
@@ -1346,33 +1594,28 @@ function watchResults(data, w){
   }).join('') + '</div>';
 
   const note = '<div class="note" style="margin-top:14px">' + icon('i-alert') +
-    '<div>المراقبة دي بتغطي <b>جزء من الإعلانات بس</b>. أوليكس (بقت دوبيزل) بتحجب القراءة الآلية، وفيسبوك ماركت بيعرض عدد محدود للزوار من غير تسجيل دخول. ' +
-    (blocked.length ? 'المصادر المحجوبة متسجلة فوق.' : '') + '</div></div>';
+    '<div>بندوّر على <b>المستعمل بس</b>: أي إعلان مكتوب عليه «جديد» أو «زيرو» بيتستبعد خالص. ' +
+    'المراقبة بتقرا أول صفحات من قسم الموبايلات في كل محافظة، يعني جزء من الإعلانات مش كلها. ' +
+    'أوليكس (بقت دوبيزل) بتحجب القراءة الآلية، وفيسبوك ماركت بيعرض عدد محدود للزوار من غير تسجيل دخول.' +
+    (blocked.length ? ' المصادر المحجوبة متسجلة فوق.' : '') + '</div></div>';
 
-  const manual = '<div class="link-list">' +
-    '<a class="link-row" href="' + olxUrl(model) + '" target="_blank" rel="noopener">' +
-      '<span class="ic">' + icon('i-external') + '</span>' +
-      '<span class="t"><b>افتح البحث على أوليكس / دوبيزل</b><span>بحث يدوي بالموديل</span></span>' +
-      '<span class="ext">' + icon('i-chev-left') + '</span></a>' +
-    '<a class="link-row" href="' + fbUrl(model, w.gov) + '" target="_blank" rel="noopener">' +
-      '<span class="ic">' + icon('i-search') + '</span>' +
-      '<span class="t"><b>افتح فيسبوك ماركت</b><span>بحث يدوي — بيسأل تسجيل دخول</span></span>' +
-      '<span class="ext">' + icon('i-chev-left') + '</span></a>' +
-  '</div>';
-
-  return head + list + '<div style="height:6px"></div>' + sources + note + manual +
+  return head + lastVisitSection(gov, model) + stats + list + notifCard() + '<div style="height:6px"></div>' + sources + note + manual +
     '<p class="tiny" style="text-align:center;margin-top:14px">المراقبة بتشتغل من غير أي حساب ومن غير أي كوكيز. لو مصدر حجب، بنسجّله وبنكمّل.</p>';
 }
 
 function adCard(a, verdict){
   const fresh = (Date.now() - new Date(a.firstSeen).getTime()) < 6 * 3600 * 1000;
+  const unknown = a.cond && a.cond !== 'used';
   return '<div class="ad' + (verdict === 'match' ? ' matched' : '') + '">' +
     '<a class="ad-main" href="' + esc(a.url) + '" target="_blank" rel="noopener">' +
-      '<span class="ad-thumb">' + (a.image ? '<img src="' + esc(a.image) + '" alt="" loading="lazy">' : icon('i-phone')) + '</span>' +
+      '<span class="ad-thumb"' + (a.image ? ' data-zoom="' + esc(a.image) + '" role="button" tabindex="0" aria-label="تكبير صورة الإعلان"' : '') + '>' +
+        (a.image ? '<img src="' + esc(a.image) + '" alt="" loading="lazy">' : icon('i-phone')) +
+        (a.image ? '<span class="zoom-hint">' + icon('i-search') + '</span>' : '') +
+      '</span>' +
       '<span class="ad-txt">' +
         '<b class="ad-title">' + esc(a.title) + '</b>' +
         '<span class="ad-meta"><span class="ad-price">' + esc(money(a.price)) + '</span>' +
-          '<span class="ad-src">' + esc(a.sourceName || '') + '</span></span>' +
+          '<span class="ad-src">' + (unknown ? 'حالة مش مكتوبة' : 'مستعمل') + '</span></span>' +
         '<span class="ad-time">' + (fresh ? '<em class="new">جديد</em> ' : '') + esc(relTime(a.firstSeen)) + '</span>' +
       '</span>' +
     '</a>' +
@@ -1383,17 +1626,18 @@ function adCard(a, verdict){
   '</div>';
 }
 
-function watchEmpty(isError, scanned){
+function watchEmpty(isError, scanned, model, gname){
   if(isError){
     return '<div class="empty">' + icon('i-alert') +
       '<b>مش قادر أجيب النتائج</b><p>' + esc(watchError) + '</p></div>';
   }
+  const m = model ? '«' + esc(model) + '»' : 'الموديل ده';
   return '<div class="empty">' + icon('i-search') +
-    '<b>مفيش إعلانات جديدة</b>' +
+    '<b>مفيش إعلان مستعمل مطابق دلوقتي</b>' +
     '<p>' + (scanned
-      ? 'اتقرأ ' + scanned + ' إعلان في قسم الموبايلات، ومفيش حاجة مطابقة للموديل ده في آخر تحديث.'
-      : 'آخر تحديث مالوش نتائج مطابقة للموديل ده.') + '</p>' +
-    '<p class="tiny">جرّب تكتب الموديل بشكل أبسط (مثال: «A32» بدل «Samsung Galaxy A32»)، أو غيّر المحافظة.</p>' +
+      ? 'اتقرأ ' + scanned + ' إعلان مستعمل في ' + esc(gname || '') + ' في آخر تحديث، ومفيش حاجة مطابقة لـ' + m + '.'
+      : 'آخر تحديث مالوش نتائج مطابقة لـ' + m + '.') + '</p>' +
+    '<p class="tiny">الإعلانات المكتوب عليها «جديد» بتتستبعد. جرّب تكتب الموديل بشكل أبسط (مثال: «A32» بدل «Samsung Galaxy A32»)، أو غيّر المحافظة.</p>' +
   '</div>';
 }
 
@@ -1404,6 +1648,250 @@ function fbUrl(model, gov){
   const city = gov === 'alexandria' ? 'alexandria' : (gov === 'giza' ? 'giza' : 'cairo');
   return 'https://www.facebook.com/marketplace/' + city + '/search/?query=' + encodeURIComponent((model || '').trim() || 'mobile');
 }
+
+/* =========================================================
+   الإشعارات (Web Push) — watch محفوظ + إشعار لما ينزل إعلان مطابق
+   ========================================================= */
+const FB = { apiKey: 'AIzaSyDvS9OWm15fPnUDKlCz8BXNjiBn-EFAkeA', projectId: 'regja3' };
+const VAPID_PUBLIC = 'BAFcYlcw-E-BpXJnYMrYzZMp2m1cCJg7b2V7BpR82u8gUqBAH6d7lwDsz7QLubZc200qOdt8oS748wtsPW7jiA';
+const SUBS_KEY = 'regja3_subs_v1';
+const LASTVISIT_KEY = 'regja3_lastvisit_v1';
+
+function b64ToU8(s){
+  const pad = '='.repeat((4 - s.length % 4) % 4);
+  const b = atob((s + pad).replace(/-/g, '+').replace(/_/g, '/'));
+  const out = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) out[i] = b.charCodeAt(i);
+  return out;
+}
+function u8ToB64(buf){
+  let s = '';
+  const bytes = new Uint8Array(buf);
+  for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function randId(){
+  const a = new Uint8Array(16);
+  (crypto.getRandomValues ? crypto : { getRandomValues: function(x){ for (let i=0;i<x.length;i++) x[i]=Math.floor(Math.random()*256); return x; } }).getRandomValues(a);
+  return Array.prototype.map.call(a, function(x){ return ('0' + x.toString(16)).slice(-2); }).join('');
+}
+function fsDocUrl(id){
+  return 'https://firestore.googleapis.com/v1/projects/' + FB.projectId + '/databases/(default)/documents/watches/' + id + '?key=' + FB.apiKey;
+}
+function loadSubs(){
+  try { return JSON.parse(localStorage.getItem(SUBS_KEY) || '[]'); } catch(e){ return []; }
+}
+function saveSubs(list){
+  try { localStorage.setItem(SUBS_KEY, JSON.stringify(list)); } catch(e){}
+}
+function pushSupported(){
+  return ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window);
+}
+function subFor(model, gov){
+  const key = (model || '').trim().toLowerCase() + '|' + gov;
+  return loadSubs().find(function(s){ return s.key === key; });
+}
+
+async function subscribeWatch(model, gov){
+  model = (model || '').trim();
+  if(!model){ toast('اكتب الموديل الأول'); return; }
+  if(!pushSupported()){
+    toast('المتصفح ده مش بيدعم الإشعارات — هتشوف الجديد في «جديد من آخر زيارة»');
+    return;
+  }
+  let perm = Notification.permission;
+  if(perm === 'default') perm = await Notification.requestPermission();
+  if(perm !== 'granted'){
+    toast('من غير إذن الإشعارات مفيش تنبيه — هتشوف الجديد في «جديد من آخر زيارة»');
+    return;
+  }
+  try{
+    const reg = await navigator.serviceWorker.register('sw.js');
+    await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if(!sub){
+      sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(VAPID_PUBLIC) });
+    }
+    const json = sub.toJSON();
+    const id = randId();
+    const body = { fields: {
+      model: { stringValue: model },
+      gov: { stringValue: gov || 'cairo' },
+      endpoint: { stringValue: sub.endpoint },
+      p256dh: { stringValue: (json.keys && json.keys.p256dh) || '' },
+      auth: { stringValue: (json.keys && json.keys.auth) || '' },
+      createdAt: { timestampValue: new Date().toISOString() },
+      active: { booleanValue: true }
+    } };
+    const res = await fetch(fsDocUrl(id), { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const list = loadSubs();
+    const key = model.toLowerCase() + '|' + (gov || 'cairo');
+    const next = list.filter(function(s){ return s.key !== key; });
+    next.push({ id: id, key: key, model: model, gov: gov || 'cairo', endpoint: sub.endpoint, createdAt: Date.now() });
+    saveSubs(next);
+    toast('تم — هنبعتلك إشعار أول ما ينزل إعلان مطابق');
+    render();
+  }catch(e){
+    toast('مش قادر أفعّل الإشعارات دلوقتي (' + (e.message || e) + ')');
+  }
+}
+
+async function unsubscribeWatch(key){
+  const list = loadSubs();
+  const item = list.find(function(s){ return s.key === key; });
+  if(item){
+    try { await fetch(fsDocUrl(item.id), { method: 'DELETE' }); } catch(e){}
+  }
+  saveSubs(list.filter(function(s){ return s.key !== key; }));
+  toast('اتلغى');
+  render();
+}
+
+function notifCard(){
+  const perm = notifState();
+  const anySub = loadSubs().length > 0;
+  if(perm === 'granted' && anySub){
+    return '<div class="card notif-cta"><b>الإشعارات مفعّلة</b>' +
+      '<p class="tiny">هنبعتلك إشعار أول ما ينزل إعلان مطابق لأي موديل في قائمتك.' +
+      '<br><button class="btn btn-ghost" style="margin-top:8px" data-action="unsub-all">إلغاء كل الإشعارات</button></p></div>';
+  }
+  if(perm === 'granted'){
+    return '<div class="card notif-cta"><b>الإذن متاح — ناقص التفعيل</b>' +
+      '<p class="tiny">دوس تفعيل وهنبعتلك إشعار أول ما ينزل إعلان مطابق.</p>' +
+      '<button class="btn btn-primary" data-action="notif-allow">' + icon('i-alert') + 'فعّل الإشعارات</button></div>';
+  }
+  if(perm === 'unsupported'){
+    return '<div class="card notif-cta"><b>المتصفح ده مش بيدعم الإشعارات</b>' +
+      '<p class="tiny">مش مشكلة — هتلاقي عدد الإعلانات الجديدة على زرار «راقب الإعلانات» كل ما تفتح التطبيق.</p></div>';
+  }
+  if(notifDismissed()) return '';
+  return '<div class="card notif-cta">' +
+    '<b>خلي التطبيق يبلّغك أول ما ينزل إعلان</b>' +
+    '<p class="tiny">دوس «شغّل الإشعارات» ووافق على الإذن. ولو مش عايز، مش هتخسر حاجة: عدد الجديد هيظهر على زرار «راقب الإعلانات» كل ما تفتح التطبيق.</p>' +
+    '<button class="btn btn-primary" data-action="notif-allow">' + icon('i-alert') + 'شغّل الإشعارات</button>' +
+    '<button class="btn btn-ghost" data-action="notif-dismiss">مش دلوقتي</button>' +
+  '</div>';
+}
+
+async function subscribeAll(){
+  const wl = watchList();
+  const models = wl.models.length ? wl.models : ['Samsung A20s'];
+  if(!pushSupported()){ toast('المتصفح ده مش بيدعم الإشعارات — هتشوف عدد الجديد على «راقب الإعلانات»'); return; }
+  let perm = Notification.permission;
+  if(perm === 'default') perm = await Notification.requestPermission();
+  if(perm !== 'granted'){ toast('من غير إذن الإشعارات مفيش تنبيه — هتشوف عدد الجديد على «راقب الإعلانات»'); render(); return; }
+  try{
+    const reg = await navigator.serviceWorker.register('sw.js');
+    await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if(!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(VAPID_PUBLIC) });
+    const json = sub.toJSON();
+    const list = loadSubs();
+    for(const model of models){
+      const id = randId();
+      const body = { fields: {
+        model: { stringValue: model },
+        gov: { stringValue: 'all' },
+        endpoint: { stringValue: sub.endpoint },
+        p256dh: { stringValue: (json.keys && json.keys.p256dh) || '' },
+        auth: { stringValue: (json.keys && json.keys.auth) || '' },
+        createdAt: { timestampValue: new Date().toISOString() },
+        active: { booleanValue: true }
+      } };
+      const res = await fetch(fsDocUrl(id), { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      const key = model.toLowerCase() + '|all';
+      const next = list.filter(function(s){ return s.key !== key; });
+      next.push({ id: id, key: key, model: model, gov: 'all', endpoint: sub.endpoint, createdAt: Date.now() });
+      list.length = 0; Array.prototype.push.apply(list, next);
+    }
+    saveSubs(list);
+    toast('تم — هنبعتلك إشعار أول ما ينزل إعلان مطابق');
+    render();
+  }catch(e){
+    toast('مش قادر أفعّل الإشعارات دلوقتي (' + (e.message || e) + ')');
+  }
+}
+
+async function unsubscribeAll(){
+  const list = loadSubs();
+  for(const item of list){ try{ await fetch(fsDocUrl(item.id), { method: 'DELETE' }); }catch(e){} }
+  saveSubs([]);
+  toast('اتلغت الإشعارات');
+  render();
+}
+
+async function refreshBadge(){
+  try{
+    const wl = watchList();
+    const models = wl.models.length ? wl.models : ['Samsung A20s'];
+    const govs = wl.govs.length ? wl.govs : ['cairo'];
+    const res = await fetch(ADS_URL + '?t=' + Date.now(), { cache: 'no-store' });
+    if(!res.ok) return;
+    const data = await res.json();
+    data.ads = data.ads || [];
+    try{
+      const fbr = await fetch('https://firestore.googleapis.com/v1/projects/' + FB.projectId + '/databases/(default)/documents/fbads?pageSize=300&key=' + FB.apiKey, { cache: 'no-store' });
+      if(fbr.ok){
+        const fbj = await fbr.json();
+        (fbj.documents || []).forEach(function(d){
+          const f = d.fields || {};
+          const gs = function(k){ return f[k] && f[k].stringValue ? f[k].stringValue : ''; };
+          let pr = null;
+          if(f.price){ if(f.price.integerValue != null) pr = Number(f.price.integerValue); else if(f.price.doubleValue != null) pr = Number(f.price.doubleValue); }
+          data.ads.push({ id: gs('id') || d.name.split('/').pop(), title: gs('title'), price: pr, gov: gs('gov'), url: gs('url'), cond: 'unknown', firstSeen: gs('ts'), source: 'facebook' });
+        });
+      }
+    }catch(e){}
+    let last = 0;
+    try{ last = Number(localStorage.getItem(LASTVISIT_KEY) || 0); }catch(e){}
+    const n = data.ads.filter(function(a){
+      if(govs.indexOf(a.gov || a.governorate) === -1) return false;
+      if(last && new Date(a.firstSeen).getTime() <= last) return false;
+      return models.some(function(m){ return matchInfo(a.title, m).ok; });
+    }).length;
+    paintBadge(last ? n : 0);
+  }catch(e){}
+}
+
+function lastVisitSection(gov, model){
+  const wl = watchList();
+  const models = wl.models.length ? wl.models : [model];
+  const govs = wl.govs.length ? wl.govs : [gov];
+  let last = 0;
+  try{ last = Number(localStorage.getItem(LASTVISIT_KEY) || 0); }catch(e){}
+  try{ localStorage.setItem(LASTVISIT_KEY, String(Date.now())); }catch(e){}
+  if(!last || !watchData) return '';
+  const fresh = (watchData.ads || []).filter(function(a){
+    if(govs.indexOf(a.gov || a.governorate) === -1) return false;
+    if(new Date(a.firstSeen).getTime() <= last) return false;
+    return models.some(function(m){ return matchInfo(a.title, m).ok; });
+  }).slice(0, 5);
+  if(!fresh.length) return '';
+  return '<div class="watch-meta" style="margin-top:14px"><span class="wm-item">' + icon('i-clock') +
+    'جديد من آخر زيارة (' + fresh.length + ')</span></div>' +
+    '<div class="ads">' + fresh.map(function(a){ return adCard(a, (D.verdicts || {})[a.id]); }).join('') + '</div>';
+}
+
+function screenSubs(){
+  const list = loadSubs();
+  return flowBar('اشتراكاتي', '#/watch') +
+    '<main class="screen">' +
+      '<h1>اشتراكاتي</h1>' +
+      '<p class="lead">الإشعارات اللي مفعّلة على الجهاز ده.</p>' +
+      (list.length
+        ? '<div class="link-list">' + list.map(function(s){
+            return '<div class="link-row" style="cursor:default">' +
+              '<span class="ic">' + icon('i-alert') + '</span>' +
+              '<span class="t"><b>' + esc(s.model) + '</b><span>' + esc(govName(s.gov)) + '</span></span>' +
+              '<button class="btn btn-ghost" data-action="unsub" data-key="' + esc(s.key) + '">إلغاء</button>' +
+            '</div>';
+          }).join('') + '</div>'
+        : '<div class="empty">' + icon('i-alert') + '<b>مفيش اشتراكات</b><p>افتح «راقب الإعلانات»، اكتب موديلك ودوس «بلّغني».</p></div>') +
+    '</main>';
+}
+
 /* ---------- boot ---------- */
 window.addEventListener('hashchange', function(){ showInfo = false; render(); });
 (function boot(){
@@ -1417,5 +1905,6 @@ window.addEventListener('hashchange', function(){ showInfo = false; render(); })
   }catch(e){}
   if(!location.hash) location.hash = '#/';
   render();
+  try{ refreshBadge(); }catch(e){}
 })();
 </script></body></html>
