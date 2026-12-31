@@ -1,0 +1,134 @@
+{
+ "version": 1,
+ "updatedAt": "2026-12-31T19:47:42.990817Z",
+ "query": "موبايل",
+ "budgetPerRun": 10,
+ "runsPerDay": 2,
+ "models": [
+  "Samsung A20s",
+  "iPhone 13"
+ ],
+ "governorates": [
+  {
+   "slug": "cairo",
+   "name": "القاهرة",
+   "verified": true
+  },
+  {
+   "slug": "giza",
+   "name": "الجيزة",
+   "verified": true
+  },
+  {
+   "slug": "alexandria",
+   "name": "الإسكندرية",
+   "verified": true
+  },
+  {
+   "slug": "tanta",
+   "name": "الغربية (طنطا)",
+   "verified": true
+  },
+  {
+   "slug": "mansoura",
+   "name": "الدقهلية (المنصورة)",
+   "verified": true
+  },
+  {
+   "slug": "zagazig",
+   "name": "الشرقية (الزقازيق)",
+   "verified": true
+  },
+  {
+   "slug": "portsaid",
+   "name": "بورسعيد",
+   "verified": true
+  },
+  {
+   "slug": "banha",
+   "name": "القليوبية (بنها)",
+   "verified": false
+  },
+  {
+   "slug": "shebin",
+   "name": "المنوفية (شبين الكوم)",
+   "verified": false
+  },
+  {
+   "slug": "kafrelsheikh",
+   "name": "كفر الشيخ",
+   "verified": false
+  },
+  {
+   "slug": "damanhour",
+   "name": "البحيرة (دمنهور)",
+   "verified": false
+  },
+  {
+   "slug": "ismailia",
+   "name": "الإسماعيلية",
+   "verified": false
+  },
+  {
+   "slug": "suez",
+   "name": "السويس",
+   "verified": false
+  },
+  {
+   "slug": "fayoum",
+   "name": "الفيوم",
+   "verified": false
+  },
+  {
+   "slug": "banisuef",
+   "name": "بني سويف",
+   "verified": false
+  },
+  {
+   "slug": "minya",
+   "name": "المنيا",
+   "verified": false
+  },
+  {
+   "slug": "assiut",
+   "name": "أسيوط",
+   "verified": false
+  },
+  {
+   "slug": "sohag",
+   "name": "سوهاج",
+   "verified": false
+  },
+  {
+   "slug": "qena",
+   "name": "قنا",
+   "verified": false
+  },
+  {
+   "slug": "luxor",
+   "name": "الأقصر",
+   "verified": false
+  },
+  {
+   "slug": "aswan",
+   "name": "أسوان",
+   "verified": false
+  },
+  {
+   "slug": "hurghada",
+   "name": "البحر الأحمر (الغردقة)",
+   "verified": false
+  },
+  {
+   "slug": "marsa-matrouh",
+   "name": "مطروح",
+   "verified": false
+  },
+  {
+   "slug": "arish",
+   "name": "شمال سيناء (العريش)",
+   "verified": false
+  }
+ ],
+ "notes": "المطابقة بتحصل في التطبيق محليًا على أي موديل، فقائمة models للعلم فقط. verified=true معناها إن الـslug رجّع إعلانات فعليًا. budgetPerRun=10 يعني 10 صفحات بحث في اللفة، والتناوب: اللفة الصبح أول 10، ولفة بالليل اللي بعدهم، فالمحافظات الـ24 بتتغطى كل يوم مرة. أي slug مش verified بيتجرب ويتشال من القائمة لو رجّع صفر إعلانات."
+}
