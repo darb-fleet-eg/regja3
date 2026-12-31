@@ -1,9 +1,21 @@
 {
   "governorates": [
-    "cairo", "giza", "alexandria", "qalyubia", "dakahlia", "sharqia",
-    "gharbia", "monufia", "beheira", "portsaid", "suez", "ismailia",
-    "minya", "asyut", "sohag"
+    "cairo",
+    "giza",
+    "alexandria",
+    "qalyubia",
+    "dakahlia",
+    "sharqia",
+    "gharbia",
+    "monufia",
+    "beheira",
+    "portsaid",
+    "suez",
+    "ismailia",
+    "minya",
+    "asyut",
+    "sohag"
   ],
-  "pagesPerGov": { "default": 2, "cairo": 4, "giza": 4, "alexandria": 4, "dakahlia": 3, "sharqia": 3, "asyut": 3 },
+  "pagesPerGov": 5,
   "notes": "المحافظات اللي المراقبة بتغطيها. بنحفظ المستعمل بس (اللي حالته مكتوبة في الإعلان). أي محافظة برّا القايمة دي التطبيق بيقول للمستخدم صريح إنها مش متغطية."
 }

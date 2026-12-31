@@ -1,6 +1,6 @@
 {
  "version": 3,
- "updatedAt": "2026-12-31T11:38:08.656Z",
+ "updatedAt": "2026-12-31T12:09:59.276Z",
  "coverage": [
   "cairo",
   "giza",
@@ -35,46 +35,38 @@
   "asyut": "أسيوط",
   "sohag": "سوهاج"
  },
- "pagesPerGov": {
-  "default": 2,
-  "cairo": 4,
-  "giza": 4,
-  "alexandria": 4,
-  "dakahlia": 3,
-  "sharqia": 3,
-  "asyut": 3
- },
+ "pagesPerGov": 5,
  "conditionRule": "جديد بيتستبعد. مستعمل = الحالة مكتوبة في الإعلان. غير مكتوب = بيتعرض مع توضيح.",
  "govs": {
   "cairo": {
    "name": "القاهرة",
    "status": "ok",
    "note": "",
-   "scanned": 120,
-   "used": 47,
-   "unknown": 42,
-   "new": 31,
-   "checkedAt": "2026-12-31T11:38:08.656Z"
+   "scanned": 150,
+   "used": 56,
+   "unknown": 59,
+   "new": 35,
+   "checkedAt": "2026-12-31T12:09:59.276Z"
   },
   "giza": {
    "name": "الجيزة",
    "status": "ok",
    "note": "",
-   "scanned": 120,
-   "used": 54,
-   "unknown": 36,
-   "new": 30,
-   "checkedAt": "2026-12-31T11:38:08.656Z"
+   "scanned": 150,
+   "used": 68,
+   "unknown": 42,
+   "new": 40,
+   "checkedAt": "2026-12-31T12:09:59.276Z"
   },
   "alexandria": {
    "name": "الإسكندرية",
    "status": "ok",
    "note": "",
-   "scanned": 120,
-   "used": 41,
-   "unknown": 44,
-   "new": 35,
-   "checkedAt": "2026-12-31T11:38:08.656Z"
+   "scanned": 150,
+   "used": 49,
+   "unknown": 54,
+   "new": 47,
+   "checkedAt": "2026-12-31T12:09:59.276Z"
   },
   "qalyubia": {
    "name": "القليوبية",
@@ -84,7 +76,7 @@
    "used": 27,
    "unknown": 14,
    "new": 11,
-   "checkedAt": "2026-12-31T11:38:08.656Z"
+   "checkedAt": "2026-12-31T12:09:59.276Z"
   },
   "dakahlia": {
    "name": "الدقهلية",
@@ -94,7 +86,7 @@
    "used": 7,
    "unknown": 8,
    "new": 4,
-   "checkedAt": "2026-12-31T11:38:08.656Z"
+   "checkedAt": "2026-12-31T12:09:59.276Z"
   },
   "sharqia": {
    "name": "الشرقية",
@@ -104,7 +96,7 @@
    "used": 19,
    "unknown": 8,
    "new": 12,
-   "checkedAt": "2026-12-31T11:38:08.656Z"
+   "checkedAt": "2026-12-31T12:09:59.276Z"
   },
   "gharbia": {
    "name": "الغربية",
@@ -114,7 +106,7 @@
    "used": 11,
    "unknown": 2,
    "new": 3,
-   "checkedAt": "2026-12-31T11:38:08.656Z"
+   "checkedAt": "2026-12-31T12:09:59.276Z"
   },
   "monufia": {
    "name": "المنوفية",
@@ -124,7 +116,7 @@
    "used": 22,
    "unknown": 8,
    "new": 4,
-   "checkedAt": "2026-12-31T11:38:08.656Z"
+   "checkedAt": "2026-12-31T12:09:59.276Z"
   },
   "beheira": {
    "name": "البحيرة",
@@ -134,7 +126,7 @@
    "used": 7,
    "unknown": 4,
    "new": 3,
-   "checkedAt": "2026-12-31T11:38:08.656Z"
+   "checkedAt": "2026-12-31T12:09:59.276Z"
   },
   "portsaid": {
    "name": "بورسعيد",
@@ -144,7 +136,7 @@
    "used": 0,
    "unknown": 0,
    "new": 0,
-   "checkedAt": "2026-12-31T11:38:08.656Z"
+   "checkedAt": "2026-12-31T12:09:59.276Z"
   },
   "suez": {
    "name": "السويس",
@@ -154,7 +146,7 @@
    "used": 3,
    "unknown": 3,
    "new": 2,
-   "checkedAt": "2026-12-31T11:38:08.656Z"
+   "checkedAt": "2026-12-31T12:09:59.276Z"
   },
   "ismailia": {
    "name": "الإسماعيلية",
@@ -164,7 +156,7 @@
    "used": 9,
    "unknown": 8,
    "new": 0,
-   "checkedAt": "2026-12-31T11:38:08.656Z"
+   "checkedAt": "2026-12-31T12:09:59.276Z"
   },
   "minya": {
    "name": "المنيا",
@@ -174,7 +166,7 @@
    "used": 11,
    "unknown": 6,
    "new": 5,
-   "checkedAt": "2026-12-31T11:38:08.656Z"
+   "checkedAt": "2026-12-31T12:09:59.276Z"
   },
   "asyut": {
    "name": "أسيوط",
@@ -184,7 +176,7 @@
    "used": 9,
    "unknown": 10,
    "new": 10,
-   "checkedAt": "2026-12-31T11:38:08.656Z"
+   "checkedAt": "2026-12-31T12:09:59.276Z"
   },
   "sohag": {
    "name": "سوهاج",
@@ -194,7 +186,7 @@
    "used": 7,
    "unknown": 10,
    "new": 4,
-   "checkedAt": "2026-12-31T11:38:08.656Z"
+   "checkedAt": "2026-12-31T12:09:59.276Z"
   }
  },
  "sources": [
@@ -203,12 +195,12 @@
    "name": "السوق المفتوح",
    "status": "ok",
    "note": "",
-   "count": 477,
-   "scanned": 631,
-   "used": 274,
-   "unknown": 203,
-   "newExcluded": 154,
-   "checkedAt": "2026-12-31T11:38:08.656Z"
+   "count": 541,
+   "scanned": 721,
+   "used": 305,
+   "unknown": 236,
+   "newExcluded": 180,
+   "checkedAt": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "dubizzle",
@@ -217,7 +209,7 @@
    "note": "HTTP 403",
    "count": 0,
    "scanned": 0,
-   "checkedAt": "2026-12-31T11:38:08.656Z"
+   "checkedAt": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "facebook",
@@ -226,166 +218,382 @@
    "note": "تحويل لتسجيل الدخول",
    "count": 0,
    "scanned": 0,
-   "checkedAt": "2026-12-31T11:38:08.656Z"
+   "checkedAt": "2026-12-31T12:09:59.276Z"
   }
  ],
- "totalAds": 477,
+ "totalAds": 541,
  "ads": [
   {
-   "id": "opensooq:292134762",
+   "id": "opensooq:292180910",
    "source": "opensooq",
-   "title": "Iphone Xs 64G IOS version 18.7.12 Battery 72% الاصليه",
-   "price": 6400,
-   "url": "https://eg.opensooq.com/ar/search/292134762",
-   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/71/b6/71b6735d6c02e59d0b643090c861c01949c036bf541561fca058da5bd197f77e.jpg.webp",
+   "title": "أزرار كبيرة وشاشة محمية",
+   "price": 1900,
+   "url": "https://eg.opensooq.com/ar/search/292180910",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/31/fe/31fe8bfd4b10e3253c4e791a6c4b5322769f6a7ae9dc3beaa50663c69b067681.png.webp",
    "gov": "cairo",
    "cond": "used",
-   "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
-   "id": "opensooq:292174990",
+   "id": "opensooq:291894136",
    "source": "opensooq",
-   "title": "samsung a25 5g",
-   "price": 7000,
-   "url": "https://eg.opensooq.com/ar/search/292174990",
-   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/8b/65/8b6574e67cd148d6398a379eee7010836c5a68c08bd1b524816c6e3aa2d8ba97.jpg.webp",
+   "title": "موبيل اي فون شاشه الموبيل الخارجيه فقط فيها كسر بسيط لم يتم فتحه من قبل الموبيل بحاله جيده جدا",
+   "price": 13000,
+   "url": "https://eg.opensooq.com/ar/search/291894136",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/d8/92/d892e89c8f5339fb650690f6b5141d3b98ed671f4b377be1c2ac20d7e5498048.jpg.webp",
    "gov": "cairo",
    "cond": "used",
-   "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
-   "id": "opensooq:292126756",
+   "id": "opensooq:291892144",
    "source": "opensooq",
-   "title": "iphone 11 pro Max 256 giga",
-   "price": 13500,
-   "url": "https://eg.opensooq.com/ar/search/292126756",
-   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/46/05/4605d83a17a8fa767902e4d4cabfe3a62a1177da960c9376ec87bc5ed772c172.jpg.webp",
+   "title": "للبيع تاب هواوي موديل HUAWEI MediaPad T3 7",
+   "price": 1500,
+   "url": "https://eg.opensooq.com/ar/search/291892144",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/17/e1/17e106133d146b8cf6b097014da2118dc44680cc4712f7cfcdf60b82e738740f.jpg.webp",
    "gov": "cairo",
    "cond": "used",
-   "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
-   "id": "opensooq:292123802",
+   "id": "opensooq:291890616",
    "source": "opensooq",
-   "title": "iPhone 15 Black 128GB",
-   "price": 28999,
-   "url": "https://eg.opensooq.com/ar/search/292123802",
-   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/26/85/2685f0d7b16c266c1a497b3c8c707e407bad9a096d9311f5d11411e3e847edd5.jpg.webp",
+   "title": "Iphone 16 for sale",
+   "price": 45000,
+   "url": "https://eg.opensooq.com/ar/search/291890616",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/af/5b/af5b76b1d9b20c0956db03b37ff87e9948be088f8b5b75e129e2c4b38aa682df.jpg.webp",
    "gov": "cairo",
    "cond": "used",
-   "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
-   "id": "opensooq:292166204",
+   "id": "opensooq:291849262",
    "source": "opensooq",
-   "title": "للبيع Infinix Smart 10 اللون جولد مساحة 128 جيجا - رام 4 شاشة 120Hz وبطارية 5000 ماتفتحش ولا اتصلح ق",
+   "title": "عاديiPhone 13",
+   "price": 16000,
+   "url": "https://eg.opensooq.com/ar/search/291849262",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/52/09/520907a9845ade5a396f99bdc6348b626fad147327844783db403cfb666207e1.jpg.webp",
+   "gov": "cairo",
+   "cond": "used",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291864474",
+   "source": "opensooq",
+   "title": "iPhone 18 pro Max",
+   "price": 95000,
+   "url": "https://eg.opensooq.com/ar/search/291864474",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/04/8d/048d386de3568ca8794985c7b1dc0e6f90f92966d71fd683cb6206e9bcfa043e.jpg.webp",
+   "gov": "cairo",
+   "cond": "used",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291861848",
+   "source": "opensooq",
+   "title": "Apple iPad mini 5 (256GB)ايباد ميني 5",
+   "price": 13000,
+   "url": "https://eg.opensooq.com/ar/search/291861848",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/06/19/06196b7efe509d73001d808b2063f310bbcaabcbd063ac22cf0467b728ae6d8f.jpg.webp",
+   "gov": "cairo",
+   "cond": "used",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291817154",
+   "source": "opensooq",
+   "title": "iPhone11عادي",
+   "price": 8000,
+   "url": "https://eg.opensooq.com/ar/search/291817154",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/d2/2b/d22b3fb040915a86e7efd2e08aff84c5ee6b222f0fad2d2a6d4c2721a5b08b7c.jpg.webp",
+   "gov": "cairo",
+   "cond": "used",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291814658",
+   "source": "opensooq",
+   "title": "Samsung Galaxy S25 Ultra 512GB للبيع – حالة ممتازة جداً استعمال شهرين فقط",
+   "price": 68000,
+   "url": "https://eg.opensooq.com/ar/search/291814658",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/8e/1e/8e1eaf8ecc77c7561a0607c4e4b8133b7dd54f2eb9ffebb6c1b9d0e1dfbd2e6f.jpg.webp",
+   "gov": "cairo",
+   "cond": "used",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291358868",
+   "source": "opensooq",
+   "title": "آيفون اكس إس ماكس",
+   "price": 11500,
+   "url": "https://eg.opensooq.com/ar/search/291358868",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/4c/e2/4ce2315e44a4ca31134c5a2976890aee9263b52ceded8e34451bd39bd74c50e0.jpg.webp",
+   "gov": "giza",
+   "cond": "used",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291376496",
+   "source": "opensooq",
+   "title": "سامسونج جالكسي الترا S25",
+   "price": 66000,
+   "url": "https://eg.opensooq.com/ar/search/291376496",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/0a/6b/0a6bf4e110b47e03907c20dc09cfdf09adff12b764a15706d8703736057a4580.jpg.webp",
+   "gov": "giza",
+   "cond": "used",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291324236",
+   "source": "opensooq",
+   "title": "ايفون 16 للبيع",
+   "price": 42000,
+   "url": "https://eg.opensooq.com/ar/search/291324236",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/2a/78/2a786b74124e4bacba3c365059a7313455ded5a35427a2c2d894a7e73ba5716e.jpg.webp",
+   "gov": "giza",
+   "cond": "used",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291335520",
+   "source": "opensooq",
+   "title": "للبيع ابل واتش الترا",
+   "price": 18580,
+   "url": "https://eg.opensooq.com/ar/search/291335520",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/f2/79/f2790eb37c5bdd55dc56beef08a5d87bfb4b6d0fd9aaf456845657da34bd7947.jpg.webp",
+   "gov": "giza",
+   "cond": "used",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291324664",
+   "source": "opensooq",
+   "title": "ايفون 16 للبيع",
+   "price": 38000,
+   "url": "https://eg.opensooq.com/ar/search/291324664",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/cc/51/cc51c377051990a1b9ad8ff3cd2872b5d5268e8d5511436e93216c4c3f3945f0.jpg.webp",
+   "gov": "giza",
+   "cond": "used",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291324454",
+   "source": "opensooq",
+   "title": "16 برو ماكس مفيهوش خربوش",
+   "price": 62000,
+   "url": "https://eg.opensooq.com/ar/search/291324454",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/88/07/8807f19179ee3fd82be07805d512680c038b4f23d8cb9e7f5a9be5704614e369.jpg.webp",
+   "gov": "giza",
+   "cond": "used",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291324338",
+   "source": "opensooq",
+   "title": "16 pro max للبيع مفيهوش خربوش",
+   "price": 62000,
+   "url": "https://eg.opensooq.com/ar/search/291324338",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/e6/a7/e6a74d4ca7dca95eeb3ff397ceacf00d5ffb0d9917a30a9c7e742bf57f686370.jpg.webp",
+   "gov": "giza",
+   "cond": "used",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291281482",
+   "source": "opensooq",
+   "title": "موبيل سامسونج A32 حالة جيدة يحتاج شاشة بصمة. به شاشة بدون بصمة",
+   "price": 4000,
+   "url": "https://eg.opensooq.com/ar/search/291281482",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/a9/48/a9484d605ab5a58d71864ebf8fdf4068437a45a11d78c420aa6dff961d4a08e9.jpg.webp",
+   "gov": "giza",
+   "cond": "used",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291320396",
+   "source": "opensooq",
+   "title": "بحاله الجديد iPhone 17",
+   "price": 42000,
+   "url": "https://eg.opensooq.com/ar/search/291320396",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/26/6d/266d4d9f82e8c294f7ffc6589d01736ece8bfa2fa28be819990711c98c320478.jpg.webp",
+   "gov": "giza",
+   "cond": "used",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291289536",
+   "source": "opensooq",
+   "title": "تليفون لاسلكي منزلي ومكتبي بحالة ممتازة وصوت نقي للبيع",
+   "price": 1200,
+   "url": "https://eg.opensooq.com/ar/search/291289536",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/a3/3f/a33ff099af56e3f04d6e4e0c159da838afbff5c3b1130cdf031cf749c8687681.jpg.webp",
+   "gov": "giza",
+   "cond": "used",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291278172",
+   "source": "opensooq",
+   "title": "ايفون 13 بروماكس",
+   "price": 38000,
+   "url": "https://eg.opensooq.com/ar/search/291278172",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/dc/6c/dc6cd68ebb70be767b5afa9085c96293c7c31d48bbb33a8bef47573b1c539d05.jpg.webp",
+   "gov": "giza",
+   "cond": "used",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291253992",
+   "source": "opensooq",
+   "title": "iPhone 12 mini",
+   "price": 0,
+   "url": "https://eg.opensooq.com/ar/search/291253992",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/cc/f3/ccf350ffd0e352f82a2451e7f53995a3085d8ea3bbd9a0e9fd780ba067261114.jpg.webp",
+   "gov": "giza",
+   "cond": "used",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291209414",
+   "source": "opensooq",
+   "title": "كوسبيت تانك تى3 ألترا إستعمال أقل من شهر اللون الأسود",
    "price": 5000,
-   "url": "https://eg.opensooq.com/ar/search/292166204",
-   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/ac/ad/acadab1e10f9a2b59591cc67a61a3fccd02d0795fc465bda120248149e1b1d57.jpg.webp",
-   "gov": "cairo",
+   "url": "https://eg.opensooq.com/ar/search/291209414",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/8d/be/8dbe33934be1454986ad3069c77bace455e42ff0833f2ca7a0dc7cf99aa33fb4.jpg.webp",
+   "gov": "giza",
    "cond": "used",
-   "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
-   "id": "opensooq:292164270",
+   "id": "opensooq:291208802",
    "source": "opensooq",
-   "title": "iPhone 12 Pro Max",
-   "price": 18000,
-   "url": "https://eg.opensooq.com/ar/search/292164270",
-   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/b8/1c/b81c9743f019d52781b336090acae2b8c7b6a4592eb96f8d7fda8687e3e3bd9f.jpg.webp",
-   "gov": "cairo",
+   "title": "موبايل itel P65 للبيع بحالة ممتازة، استخدام شخصي وحريص، ومفيهوش أي خدوش.",
+   "price": 5000,
+   "url": "https://eg.opensooq.com/ar/search/291208802",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/87/ca/87caac7a7d3cec8249e43ce8d076f7676e3b4e93fc179ad36e8f5b7104d36a1f.jpg.webp",
+   "gov": "giza",
    "cond": "used",
-   "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
-   "id": "opensooq:292164224",
+   "id": "opensooq:290824574",
    "source": "opensooq",
-   "title": "Apple Watch Series 6",
-   "price": 6000,
-   "url": "https://eg.opensooq.com/ar/search/292164224",
-   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/87/fd/87fd0b6c00a952b214b37386ce974eba5cfb1607689b17dd445a82b2b7ffa99d.jpg.webp",
-   "gov": "cairo",
+   "title": "تليفون المانى مستعمل",
+   "price": 500,
+   "url": "https://eg.opensooq.com/ar/search/290824574",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/1b/c2/1bc2883b0670a6bd9fa4b588608ea88634ac07e5e807a77df5da046cda0f1f4b.jpg.webp",
+   "gov": "alexandria",
    "cond": "used",
-   "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
-   "id": "opensooq:292159686",
+   "id": "opensooq:290822934",
    "source": "opensooq",
-   "title": "iPhone 12pro",
-   "price": 16500,
-   "url": "https://eg.opensooq.com/ar/search/292159686",
-   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/1b/07/1b07d140bdaa81d1488ef9447a2e8f299add3f5e0816f503e8bf2f297196eed0.jpg.webp",
-   "gov": "cairo",
+   "title": "15 pro max 512",
+   "price": 47000,
+   "url": "https://eg.opensooq.com/ar/search/290822934",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/5e/be/5ebe91dcfe0ceb56c1ee4c2ec678e01e4ececbeee6d35a0f5a51d963b5bf7519.jpg.webp",
+   "gov": "alexandria",
    "cond": "used",
-   "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
-   "id": "opensooq:292152288",
+   "id": "opensooq:290809904",
    "source": "opensooq",
-   "title": "موبايل ريلمي للبيع",
-   "price": 9500,
-   "url": "https://eg.opensooq.com/ar/search/292152288",
-   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/e8/b5/e8b512c8716082c08f355f976ef1cf2224966046af28453a072d6b9c471c20e5.jpg.webp",
-   "gov": "cairo",
+   "title": "تليفون ارضي مستعمل",
+   "price": 600,
+   "url": "https://eg.opensooq.com/ar/search/290809904",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/6a/65/6a65dbea7c3d369463a7229ab1fc7ae6de4ad88c429b3c569e251c5b532bf180.jpg.webp",
+   "gov": "alexandria",
    "cond": "used",
-   "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
-   "id": "opensooq:292151802",
+   "id": "opensooq:290761466",
    "source": "opensooq",
-   "title": "-هونر 600 -مساحة 256 -رامات 12 -استخدام خفيف جدا معاه كل حاجته والشاحن و3 جرابات واسكرينة جديدة راكب",
-   "price": 30000,
-   "url": "https://eg.opensooq.com/ar/search/292151802",
-   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/51/78/51782eefc66212a78740a00e54acc0c15e5e6fec15598dd72ae4890c515e9655.jpg.webp",
-   "gov": "cairo",
+   "title": "Apple I pad mini 6 ايباد ميني 6",
+   "price": 18500,
+   "url": "https://eg.opensooq.com/ar/search/290761466",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/f9/c1/f9c15a840d5974ecc9b18fedc0691a67f0aa5cae6a3cb7dfa2ea1633b2f64d2f.jpg.webp",
+   "gov": "alexandria",
    "cond": "used",
-   "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
-   "id": "opensooq:292148426",
+   "id": "opensooq:290771998",
    "source": "opensooq",
-   "title": "Samsung Galaxy A15 4G - 128GB / 4GB RAM",
-   "price": 6000,
-   "url": "https://eg.opensooq.com/ar/search/292148426",
-   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/2a/a5/2aa54ac4ec45735b81de8b92290934af3595243c0114086e458cea0e9ea3b7cd.jpg.webp",
-   "gov": "cairo",
+   "title": "iphone xr 128 للبيع او البدل باعلي",
+   "price": 7500,
+   "url": "https://eg.opensooq.com/ar/search/290771998",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/87/90/87906659d0e11e24f799a2b985c0c96f43bbe62921fcc376b1a549fbfe540316.jpg.webp",
+   "gov": "alexandria",
    "cond": "used",
-   "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
-   "id": "opensooq:292146856",
+   "id": "opensooq:290630566",
    "source": "opensooq",
-   "title": "للبيع iPhone 7plus المساحه128GB الشاشه والبطارية متغيرين البصمه شغاله iCloud مفتوح الجهاز شغل كويس",
-   "price": 2850,
-   "url": "https://eg.opensooq.com/ar/search/292146856",
-   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/89/7f/897f32d390e9dfab499dffd529b59c9cc12184e7250017bd3d00e686da5f367f.jpg.webp",
-   "gov": "cairo",
+   "title": "سامسونج جلاكسي a7",
+   "price": 4000,
+   "url": "https://eg.opensooq.com/ar/search/290630566",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/7c/cd/7ccda8b6a52442a4977df1e6627e2f488d1d62ba9c4d2651f68a144f976bf63b.jpg.webp",
+   "gov": "alexandria",
    "cond": "used",
-   "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
-   "id": "opensooq:292101668",
+   "id": "opensooq:290557976",
    "source": "opensooq",
-   "title": "iPhone 13 128 جيجا بحالة الجديد",
-   "price": 35000,
-   "url": "https://eg.opensooq.com/ar/search/292101668",
-   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/cd/dd/cddd3ac371bbde507f18f5618a08ad652d47e4f348c3fac8a07a5130011ec0d5.jpg.webp",
-   "gov": "cairo",
+   "title": "ساعة هواوي جي تي 2حالة جيدة جميع مشتملات العلبة",
+   "price": 4500,
+   "url": "https://eg.opensooq.com/ar/search/290557976",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/63/b6/63b68b73d07deddef5c5bf1c8be2cf04b45332c3fcac63277e2ec733ca2482c4.jpg.webp",
+   "gov": "alexandria",
    "cond": "used",
-   "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:290576306",
+   "source": "opensooq",
+   "title": "سماعة ابل الجيل الرابع مع خاصية عزل الضوضاء",
+   "price": 3500,
+   "url": "https://eg.opensooq.com/ar/search/290576306",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/fc/4f/fc4f3a2b929413e34ba0a9f7d20f4899e041a8ac1f5049397e0017fc83b12c70.jpg.webp",
+   "gov": "alexandria",
+   "cond": "used",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292139114",
@@ -397,7 +605,163 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:292134762",
+   "source": "opensooq",
+   "title": "Iphone Xs 64G IOS version 18.7.12 Battery 72% الاصليه",
+   "price": 6400,
+   "url": "https://eg.opensooq.com/ar/search/292134762",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/71/b6/71b6735d6c02e59d0b643090c861c01949c036bf541561fca058da5bd197f77e.jpg.webp",
+   "gov": "cairo",
+   "cond": "used",
+   "firstSeen": "2026-12-31T11:27:57.782Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:292174990",
+   "source": "opensooq",
+   "title": "samsung a25 5g",
+   "price": 7000,
+   "url": "https://eg.opensooq.com/ar/search/292174990",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/8b/65/8b6574e67cd148d6398a379eee7010836c5a68c08bd1b524816c6e3aa2d8ba97.jpg.webp",
+   "gov": "cairo",
+   "cond": "used",
+   "firstSeen": "2026-12-31T11:27:57.782Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:292126756",
+   "source": "opensooq",
+   "title": "iphone 11 pro Max 256 giga",
+   "price": 13500,
+   "url": "https://eg.opensooq.com/ar/search/292126756",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/46/05/4605d83a17a8fa767902e4d4cabfe3a62a1177da960c9376ec87bc5ed772c172.jpg.webp",
+   "gov": "cairo",
+   "cond": "used",
+   "firstSeen": "2026-12-31T11:27:57.782Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:292123802",
+   "source": "opensooq",
+   "title": "iPhone 15 Black 128GB",
+   "price": 28999,
+   "url": "https://eg.opensooq.com/ar/search/292123802",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/26/85/2685f0d7b16c266c1a497b3c8c707e407bad9a096d9311f5d11411e3e847edd5.jpg.webp",
+   "gov": "cairo",
+   "cond": "used",
+   "firstSeen": "2026-12-31T11:27:57.782Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:292166204",
+   "source": "opensooq",
+   "title": "للبيع Infinix Smart 10 اللون جولد مساحة 128 جيجا - رام 4 شاشة 120Hz وبطارية 5000 ماتفتحش ولا اتصلح ق",
+   "price": 5000,
+   "url": "https://eg.opensooq.com/ar/search/292166204",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/ac/ad/acadab1e10f9a2b59591cc67a61a3fccd02d0795fc465bda120248149e1b1d57.jpg.webp",
+   "gov": "cairo",
+   "cond": "used",
+   "firstSeen": "2026-12-31T11:27:57.782Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:292164270",
+   "source": "opensooq",
+   "title": "iPhone 12 Pro Max",
+   "price": 18000,
+   "url": "https://eg.opensooq.com/ar/search/292164270",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/b8/1c/b81c9743f019d52781b336090acae2b8c7b6a4592eb96f8d7fda8687e3e3bd9f.jpg.webp",
+   "gov": "cairo",
+   "cond": "used",
+   "firstSeen": "2026-12-31T11:27:57.782Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:292164224",
+   "source": "opensooq",
+   "title": "Apple Watch Series 6",
+   "price": 6000,
+   "url": "https://eg.opensooq.com/ar/search/292164224",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/87/fd/87fd0b6c00a952b214b37386ce974eba5cfb1607689b17dd445a82b2b7ffa99d.jpg.webp",
+   "gov": "cairo",
+   "cond": "used",
+   "firstSeen": "2026-12-31T11:27:57.782Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:292159686",
+   "source": "opensooq",
+   "title": "iPhone 12pro",
+   "price": 16500,
+   "url": "https://eg.opensooq.com/ar/search/292159686",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/1b/07/1b07d140bdaa81d1488ef9447a2e8f299add3f5e0816f503e8bf2f297196eed0.jpg.webp",
+   "gov": "cairo",
+   "cond": "used",
+   "firstSeen": "2026-12-31T11:27:57.782Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:292152288",
+   "source": "opensooq",
+   "title": "موبايل ريلمي للبيع",
+   "price": 9500,
+   "url": "https://eg.opensooq.com/ar/search/292152288",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/e8/b5/e8b512c8716082c08f355f976ef1cf2224966046af28453a072d6b9c471c20e5.jpg.webp",
+   "gov": "cairo",
+   "cond": "used",
+   "firstSeen": "2026-12-31T11:27:57.782Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:292151802",
+   "source": "opensooq",
+   "title": "-هونر 600 -مساحة 256 -رامات 12 -استخدام خفيف جدا معاه كل حاجته والشاحن و3 جرابات واسكرينة جديدة راكب",
+   "price": 30000,
+   "url": "https://eg.opensooq.com/ar/search/292151802",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/51/78/51782eefc66212a78740a00e54acc0c15e5e6fec15598dd72ae4890c515e9655.jpg.webp",
+   "gov": "cairo",
+   "cond": "used",
+   "firstSeen": "2026-12-31T11:27:57.782Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:292148426",
+   "source": "opensooq",
+   "title": "Samsung Galaxy A15 4G - 128GB / 4GB RAM",
+   "price": 6000,
+   "url": "https://eg.opensooq.com/ar/search/292148426",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/2a/a5/2aa54ac4ec45735b81de8b92290934af3595243c0114086e458cea0e9ea3b7cd.jpg.webp",
+   "gov": "cairo",
+   "cond": "used",
+   "firstSeen": "2026-12-31T11:27:57.782Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:292146856",
+   "source": "opensooq",
+   "title": "للبيع iPhone 7plus المساحه128GB الشاشه والبطارية متغيرين البصمه شغاله iCloud مفتوح الجهاز شغل كويس",
+   "price": 2850,
+   "url": "https://eg.opensooq.com/ar/search/292146856",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/89/7f/897f32d390e9dfab499dffd529b59c9cc12184e7250017bd3d00e686da5f367f.jpg.webp",
+   "gov": "cairo",
+   "cond": "used",
+   "firstSeen": "2026-12-31T11:27:57.782Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:292101668",
+   "source": "opensooq",
+   "title": "iPhone 13 128 جيجا بحالة الجديد",
+   "price": 35000,
+   "url": "https://eg.opensooq.com/ar/search/292101668",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/cd/dd/cddd3ac371bbde507f18f5618a08ad652d47e4f348c3fac8a07a5130011ec0d5.jpg.webp",
+   "gov": "cairo",
+   "cond": "used",
+   "firstSeen": "2026-12-31T11:27:57.782Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292079452",
@@ -409,7 +773,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292124056",
@@ -421,7 +785,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292122740",
@@ -433,7 +797,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292121850",
@@ -445,7 +809,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292071724",
@@ -457,7 +821,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292097544",
@@ -469,7 +833,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292087238",
@@ -481,7 +845,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292036690",
@@ -493,7 +857,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292079526",
@@ -505,7 +869,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292059134",
@@ -517,7 +881,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292058030",
@@ -529,7 +893,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292057264",
@@ -541,7 +905,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292047664",
@@ -553,7 +917,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292023454",
@@ -565,7 +929,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292023282",
@@ -577,7 +941,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291966572",
@@ -589,7 +953,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292004160",
@@ -601,7 +965,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291945598",
@@ -613,7 +977,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291944088",
@@ -625,7 +989,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291985020",
@@ -637,7 +1001,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291984942",
@@ -649,7 +1013,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291920744",
@@ -661,7 +1025,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291963670",
@@ -673,7 +1037,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291910146",
@@ -685,7 +1049,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291906966",
@@ -697,7 +1061,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291946248",
@@ -709,7 +1073,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291944384",
@@ -721,7 +1085,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291936978",
@@ -733,7 +1097,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291934238",
@@ -745,7 +1109,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291883972",
@@ -757,7 +1121,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291913406",
@@ -769,7 +1133,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291911774",
@@ -781,7 +1145,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291906396",
@@ -793,7 +1157,7 @@
    "gov": "cairo",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292120030",
@@ -805,7 +1169,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292157528",
@@ -817,7 +1181,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292106868",
@@ -829,7 +1193,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292146998",
@@ -841,7 +1205,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292122790",
@@ -853,7 +1217,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292105344",
@@ -865,7 +1229,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292092720",
@@ -877,7 +1241,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292086390",
@@ -889,7 +1253,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292086110",
@@ -901,7 +1265,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292055338",
@@ -913,7 +1277,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292036392",
@@ -925,7 +1289,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291993272",
@@ -937,7 +1301,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292025890",
@@ -949,7 +1313,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292011326",
@@ -961,7 +1325,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291992102",
@@ -973,7 +1337,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291936764",
@@ -985,7 +1349,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291967100",
@@ -997,7 +1361,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291917450",
@@ -1009,7 +1373,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291958720",
@@ -1021,7 +1385,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291924106",
@@ -1033,7 +1397,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291921560",
@@ -1045,7 +1409,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291919070",
@@ -1057,7 +1421,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291866792",
@@ -1069,7 +1433,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291904414",
@@ -1081,7 +1445,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291854264",
@@ -1093,7 +1457,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291894056",
@@ -1105,7 +1469,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291878974",
@@ -1117,7 +1481,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291828426",
@@ -1129,7 +1493,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291842966",
@@ -1141,7 +1505,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291783992",
@@ -1153,7 +1517,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291770480",
@@ -1165,7 +1529,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291747874",
@@ -1177,7 +1541,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291698376",
@@ -1189,7 +1553,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291691718",
@@ -1201,7 +1565,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291634810",
@@ -1213,7 +1577,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291665304",
@@ -1225,7 +1589,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291636716",
@@ -1237,7 +1601,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291591180",
@@ -1249,7 +1613,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291623244",
@@ -1261,7 +1625,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291608724",
@@ -1273,7 +1637,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291565220",
@@ -1285,7 +1649,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291510400",
@@ -1297,7 +1661,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291492932",
@@ -1309,7 +1673,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291538608",
@@ -1321,7 +1685,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291487126",
@@ -1333,7 +1697,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291519036",
@@ -1345,7 +1709,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291486214",
@@ -1357,7 +1721,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291434528",
@@ -1369,7 +1733,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291454168",
@@ -1381,7 +1745,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291395924",
@@ -1393,7 +1757,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291374636",
@@ -1405,7 +1769,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291412488",
@@ -1417,7 +1781,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291408866",
@@ -1429,7 +1793,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291408532",
@@ -1441,7 +1805,7 @@
    "gov": "giza",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292179194",
@@ -1453,7 +1817,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292160806",
@@ -1465,7 +1829,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292114540",
@@ -1477,7 +1841,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292108232",
@@ -1489,7 +1853,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292061834",
@@ -1501,7 +1865,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291992984",
@@ -1513,7 +1877,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292020584",
@@ -1525,7 +1889,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291991404",
@@ -1537,7 +1901,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291858384",
@@ -1549,7 +1913,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291846170",
@@ -1561,7 +1925,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291832680",
@@ -1573,7 +1937,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291739792",
@@ -1585,7 +1949,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291774524",
@@ -1597,7 +1961,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291656238",
@@ -1609,7 +1973,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291697040",
@@ -1621,7 +1985,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291618574",
@@ -1633,7 +1997,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291661996",
@@ -1645,7 +2009,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291579530",
@@ -1657,7 +2021,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291477238",
@@ -1669,7 +2033,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291456302",
@@ -1681,7 +2045,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291370794",
@@ -1693,7 +2057,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291409310",
@@ -1705,7 +2069,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291349498",
@@ -1717,7 +2081,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291335458",
@@ -1729,7 +2093,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291254924",
@@ -1741,7 +2105,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291246988",
@@ -1753,7 +2117,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291218424",
@@ -1765,7 +2129,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291152378",
@@ -1777,7 +2141,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291148666",
@@ -1789,7 +2153,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291089974",
@@ -1801,7 +2165,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291114788",
@@ -1813,7 +2177,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291089382",
@@ -1825,7 +2189,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291070624",
@@ -1837,7 +2201,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291070288",
@@ -1849,7 +2213,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290999482",
@@ -1861,7 +2225,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290926734",
@@ -1873,7 +2237,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290905770",
@@ -1885,7 +2249,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290895214",
@@ -1897,7 +2261,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290848800",
@@ -1909,7 +2273,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290885078",
@@ -1921,7 +2285,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290832124",
@@ -1933,7 +2297,7 @@
    "gov": "alexandria",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291965854",
@@ -1945,7 +2309,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291982568",
@@ -1957,7 +2321,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291875020",
@@ -1969,7 +2333,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291783514",
@@ -1981,7 +2345,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291783162",
@@ -1993,7 +2357,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291731716",
@@ -2005,7 +2369,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291686514",
@@ -2017,7 +2381,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291590812",
@@ -2029,7 +2393,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291605192",
@@ -2041,7 +2405,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291484072",
@@ -2053,7 +2417,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291376422",
@@ -2065,7 +2429,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291382196",
@@ -2077,7 +2441,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291284792",
@@ -2089,7 +2453,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291248534",
@@ -2101,7 +2465,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291156508",
@@ -2113,7 +2477,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290707358",
@@ -2125,7 +2489,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290638956",
@@ -2137,7 +2501,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290614356",
@@ -2149,7 +2513,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290535636",
@@ -2161,7 +2525,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290321818",
@@ -2173,7 +2537,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290244434",
@@ -2185,7 +2549,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290123196",
@@ -2197,7 +2561,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290146444",
@@ -2209,7 +2573,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289734162",
@@ -2221,7 +2585,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289734258",
@@ -2233,7 +2597,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289663998",
@@ -2245,7 +2609,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289610080",
@@ -2257,7 +2621,7 @@
    "gov": "qalyubia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291992024",
@@ -2269,7 +2633,7 @@
    "gov": "dakahlia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291058232",
@@ -2281,7 +2645,7 @@
    "gov": "dakahlia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290531296",
@@ -2293,7 +2657,7 @@
    "gov": "dakahlia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289950248",
@@ -2305,7 +2669,7 @@
    "gov": "dakahlia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289865830",
@@ -2317,7 +2681,7 @@
    "gov": "dakahlia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289779738",
@@ -2329,7 +2693,7 @@
    "gov": "dakahlia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289623522",
@@ -2341,7 +2705,7 @@
    "gov": "dakahlia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292167648",
@@ -2353,7 +2717,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291964616",
@@ -2365,7 +2729,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291704560",
@@ -2377,7 +2741,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291700038",
@@ -2389,7 +2753,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291595298",
@@ -2401,7 +2765,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291327374",
@@ -2413,7 +2777,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291259538",
@@ -2425,7 +2789,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291194268",
@@ -2437,7 +2801,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290929110",
@@ -2449,7 +2813,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290853880",
@@ -2461,7 +2825,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290736510",
@@ -2473,7 +2837,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290507894",
@@ -2485,7 +2849,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290455274",
@@ -2497,7 +2861,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290473298",
@@ -2509,7 +2873,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290439810",
@@ -2521,7 +2885,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290403450",
@@ -2533,7 +2897,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290292346",
@@ -2545,7 +2909,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290233562",
@@ -2557,7 +2921,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289992214",
@@ -2569,7 +2933,7 @@
    "gov": "sharqia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291675902",
@@ -2581,7 +2945,7 @@
    "gov": "gharbia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291197726",
@@ -2593,7 +2957,7 @@
    "gov": "gharbia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291144770",
@@ -2605,7 +2969,7 @@
    "gov": "gharbia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291171004",
@@ -2617,7 +2981,7 @@
    "gov": "gharbia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291170890",
@@ -2629,7 +2993,7 @@
    "gov": "gharbia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291056066",
@@ -2641,7 +3005,7 @@
    "gov": "gharbia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290754858",
@@ -2653,7 +3017,7 @@
    "gov": "gharbia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290616800",
@@ -2665,7 +3029,7 @@
    "gov": "gharbia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290123762",
@@ -2677,7 +3041,7 @@
    "gov": "gharbia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290027228",
@@ -2689,7 +3053,7 @@
    "gov": "gharbia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290055438",
@@ -2701,7 +3065,7 @@
    "gov": "gharbia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291885916",
@@ -2713,7 +3077,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291841902",
@@ -2725,7 +3089,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291838594",
@@ -2737,7 +3101,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291794764",
@@ -2749,7 +3113,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291832538",
@@ -2761,7 +3125,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291800150",
@@ -2773,7 +3137,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291671224",
@@ -2785,7 +3149,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291695858",
@@ -2797,7 +3161,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291643494",
@@ -2809,7 +3173,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291668084",
@@ -2821,7 +3185,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291643664",
@@ -2833,7 +3197,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291624524",
@@ -2845,7 +3209,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291253970",
@@ -2857,7 +3221,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291066452",
@@ -2869,7 +3233,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290850784",
@@ -2881,7 +3245,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290337542",
@@ -2893,7 +3257,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290276652",
@@ -2905,7 +3269,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290211090",
@@ -2917,7 +3281,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290137620",
@@ -2929,7 +3293,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289886424",
@@ -2941,7 +3305,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289781726",
@@ -2953,7 +3317,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289582560",
@@ -2965,7 +3329,7 @@
    "gov": "monufia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292123648",
@@ -2977,7 +3341,7 @@
    "gov": "beheira",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291825604",
@@ -2989,7 +3353,7 @@
    "gov": "beheira",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291756574",
@@ -3001,7 +3365,7 @@
    "gov": "beheira",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291681916",
@@ -3013,7 +3377,7 @@
    "gov": "beheira",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291274764",
@@ -3025,7 +3389,7 @@
    "gov": "beheira",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291085254",
@@ -3037,7 +3401,7 @@
    "gov": "beheira",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290136648",
@@ -3049,7 +3413,7 @@
    "gov": "beheira",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291493952",
@@ -3061,7 +3425,7 @@
    "gov": "suez",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290940000",
@@ -3073,7 +3437,7 @@
    "gov": "suez",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290239496",
@@ -3085,7 +3449,7 @@
    "gov": "suez",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292160156",
@@ -3097,7 +3461,7 @@
    "gov": "ismailia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292074346",
@@ -3109,7 +3473,7 @@
    "gov": "ismailia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291321974",
@@ -3121,7 +3485,7 @@
    "gov": "ismailia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291359446",
@@ -3133,7 +3497,7 @@
    "gov": "ismailia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291299936",
@@ -3145,7 +3509,7 @@
    "gov": "ismailia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290367932",
@@ -3157,7 +3521,7 @@
    "gov": "ismailia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290317420",
@@ -3169,7 +3533,7 @@
    "gov": "ismailia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290287772",
@@ -3181,7 +3545,7 @@
    "gov": "ismailia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289717264",
@@ -3193,7 +3557,7 @@
    "gov": "ismailia",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292038550",
@@ -3205,7 +3569,7 @@
    "gov": "minya",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291718988",
@@ -3217,7 +3581,7 @@
    "gov": "minya",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291472122",
@@ -3229,7 +3593,7 @@
    "gov": "minya",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290940306",
@@ -3241,7 +3605,7 @@
    "gov": "minya",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290843694",
@@ -3253,7 +3617,7 @@
    "gov": "minya",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290748286",
@@ -3265,7 +3629,7 @@
    "gov": "minya",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290795782",
@@ -3277,7 +3641,7 @@
    "gov": "minya",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290440178",
@@ -3289,7 +3653,7 @@
    "gov": "minya",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290481242",
@@ -3301,7 +3665,7 @@
    "gov": "minya",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290238262",
@@ -3313,7 +3677,7 @@
    "gov": "minya",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289516638",
@@ -3325,7 +3689,7 @@
    "gov": "minya",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291654460",
@@ -3337,7 +3701,7 @@
    "gov": "asyut",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291499604",
@@ -3349,7 +3713,7 @@
    "gov": "asyut",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290745062",
@@ -3361,7 +3725,7 @@
    "gov": "asyut",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290424776",
@@ -3373,7 +3737,7 @@
    "gov": "asyut",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290156858",
@@ -3385,7 +3749,7 @@
    "gov": "asyut",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290083206",
@@ -3397,7 +3761,7 @@
    "gov": "asyut",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289948906",
@@ -3409,7 +3773,7 @@
    "gov": "asyut",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289759978",
@@ -3421,7 +3785,7 @@
    "gov": "asyut",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289730930",
@@ -3433,7 +3797,7 @@
    "gov": "asyut",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291823118",
@@ -3445,7 +3809,7 @@
    "gov": "sohag",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291812718",
@@ -3457,7 +3821,7 @@
    "gov": "sohag",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291236468",
@@ -3469,7 +3833,7 @@
    "gov": "sohag",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290392698",
@@ -3481,7 +3845,7 @@
    "gov": "sohag",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290338422",
@@ -3493,7 +3857,7 @@
    "gov": "sohag",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290291042",
@@ -3505,7 +3869,7 @@
    "gov": "sohag",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290117260",
@@ -3517,7 +3881,403 @@
    "gov": "sohag",
    "cond": "used",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:292180670",
+   "source": "opensooq",
+   "title": "تليفون 4000",
+   "price": 4000,
+   "url": "https://eg.opensooq.com/ar/search/292180670",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/8c/3a/8c3abe2fdedbc29e4d9ed0fc359e8e7aa030108360baee3e8f2ffde2c40747b2.jpg.webp",
+   "gov": "cairo",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291900996",
+   "source": "opensooq",
+   "title": "مش هنودع السنة غير لما نفرحك بأقوي سعر ع آيفوووووون 18 برووو ماااااكس",
+   "price": 2500,
+   "url": "https://eg.opensooq.com/ar/search/291900996",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/3e/e5/3ee5a7d6d1ff6e13a3ea9315a1c784ef3edaaa08c75455a1bc60d1c98615757e.jpg.webp",
+   "gov": "cairo",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291885150",
+   "source": "opensooq",
+   "title": "iPhone XS Max",
+   "price": 17000,
+   "url": "https://eg.opensooq.com/ar/search/291885150",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/8e/0a/8e0a6e199037c0833701ce46835446b8f5c12da3ed867feb40f1358ea4cdf926.jpg.webp",
+   "gov": "cairo",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291884950",
+   "source": "opensooq",
+   "title": "iPhone 12.",
+   "price": 25000,
+   "url": "https://eg.opensooq.com/ar/search/291884950",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/fe/62/fe62d451e281b74e68a7a8609b12a94c02e787de77b21e8aea937a083315bd0d.jpg.webp",
+   "gov": "cairo",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291869146",
+   "source": "opensooq",
+   "title": "iPhone 11 pro",
+   "price": 90,
+   "url": "https://eg.opensooq.com/ar/search/291869146",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/01/4f/014f71a9ae6cff8923d9c8c7c67d6e11da11cc775cc457fefa117cd8daf6d4a8.jpg.webp",
+   "gov": "cairo",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291869080",
+   "source": "opensooq",
+   "title": "Iphone 14 pro max",
+   "price": 125,
+   "url": "https://eg.opensooq.com/ar/search/291869080",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/6d/46/6d46c339651e310cadd24693112a75bde8a7c5fdbb97be1b8d458490faeaf211.jpg.webp",
+   "gov": "cairo",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291869074",
+   "source": "opensooq",
+   "title": "Iphone 13/14",
+   "price": 100,
+   "url": "https://eg.opensooq.com/ar/search/291869074",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/4b/4a/4b4a6f367a6a9868c00893e4c9454ae993d48fdeb3af554095b0adb91b0a088c.jpg.webp",
+   "gov": "cairo",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291869060",
+   "source": "opensooq",
+   "title": "Iphone 14 pro",
+   "price": 125,
+   "url": "https://eg.opensooq.com/ar/search/291869060",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/ae/a9/aea97d79727e7203f88fb27c9862bee132f3b124bbcec0c7c1bb6a9c308f9768.jpg.webp",
+   "gov": "cairo",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291869050",
+   "source": "opensooq",
+   "title": "Iphone 14/15 plus",
+   "price": 125,
+   "url": "https://eg.opensooq.com/ar/search/291869050",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/f1/a2/f1a2b9bcc74c7923d5c75af8c2a73818c0cb6792989d00bb0cd3482bb627cd23.jpg.webp",
+   "gov": "cairo",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291869042",
+   "source": "opensooq",
+   "title": "Iphone 13 pro",
+   "price": 100,
+   "url": "https://eg.opensooq.com/ar/search/291869042",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/80/e2/80e28bedd4b26757a78e1aadb0afa922a4f00effe5c70a27cf5f735cea15b272.jpg.webp",
+   "gov": "cairo",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291869020",
+   "source": "opensooq",
+   "title": "Iphone 15 pro",
+   "price": 125,
+   "url": "https://eg.opensooq.com/ar/search/291869020",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/a2/80/a280f25e923f5af86553bbae396c7ee768ae4adfaf93d096b29243ff855d5b52.jpg.webp",
+   "gov": "cairo",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291869006",
+   "source": "opensooq",
+   "title": "Iphone 15 pro max",
+   "price": 125,
+   "url": "https://eg.opensooq.com/ar/search/291869006",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/ff/9d/ff9d9a6f1b5e5ffbe6630ffa5540e809f64b4a6771ae7a3a9741e76a0e55faa7.jpg.webp",
+   "gov": "cairo",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291869000",
+   "source": "opensooq",
+   "title": "Iphone 16 pro max",
+   "price": 150,
+   "url": "https://eg.opensooq.com/ar/search/291869000",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/30/6e/306ef6dad6526ed959f8841a8205a37a005a4f01e611ff0870b7921483e21d4e.jpg.webp",
+   "gov": "cairo",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291868736",
+   "source": "opensooq",
+   "title": "ايفون 16 بلس مع الكرتونه و الشاحن منغير خربوش واحد ذاكره 256",
+   "price": 53000,
+   "url": "https://eg.opensooq.com/ar/search/291868736",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/db/3f/db3f8e71b4f698098b1713efd8425ae699a6fc322c9d5d587d3dd20119b2d13c.jpg.webp",
+   "gov": "cairo",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291867742",
+   "source": "opensooq",
+   "title": "رقم مميز اتصالات رقم مميز و سهل يصلح لاعلانات الطريق و رجال الاعمال و لهواة التميز",
+   "price": 2400,
+   "url": "https://eg.opensooq.com/ar/search/291867742",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/8b/97/8b97fe2587494f2c7637f8db561d6fde393069a40f341d319d0bd6ecf2147158.jpg.webp",
+   "gov": "cairo",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291822564",
+   "source": "opensooq",
+   "title": "Samsung a71",
+   "price": 1880,
+   "url": "https://eg.opensooq.com/ar/search/291822564",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/fd/2d/fd2de84b133c07415782adc1e8cec06476c1ce8e52a1b51d53251cb4b6f46eee.jpg.webp",
+   "gov": "cairo",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291820114",
+   "source": "opensooq",
+   "title": "ساعة Apple Watch SE مقاس 44mm – أصلية – Space Gray",
+   "price": 4800,
+   "url": "https://eg.opensooq.com/ar/search/291820114",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/f9/79/f9791e2a12fcf27b3c4b092e88466008fe0a4f832c34fe426a1154f46bc6911a.jpg.webp",
+   "gov": "cairo",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291357396",
+   "source": "opensooq",
+   "title": "apple iPad pro 12.9",
+   "price": 18000,
+   "url": "https://eg.opensooq.com/ar/search/291357396",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/22/c6/22c6511f9839ad310321adc7050a1ec1732e4af823bb3b183680cc856e9b9c59.jpg.webp",
+   "gov": "giza",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291387830",
+   "source": "opensooq",
+   "title": "سماعة بلوتوثSoundcore Liberty 4 NC",
+   "price": 3000,
+   "url": "https://eg.opensooq.com/ar/search/291387830",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/34/06/3406266c4c71ff6e5394c1ee5d7a2d445a32822d666431e4bd9bbeb7d7da4652.png.webp",
+   "gov": "giza",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291335546",
+   "source": "opensooq",
+   "title": "ابل واتش 3",
+   "price": 3000,
+   "url": "https://eg.opensooq.com/ar/search/291335546",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/31/2b/312b7799a85f3a73d58dfdd7c48f55ca5aa0e99ffaafbd642e3f85b0ff717797.jpg.webp",
+   "gov": "giza",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291288476",
+   "source": "opensooq",
+   "title": "iPhone 12 ProMax",
+   "price": 25000,
+   "url": "https://eg.opensooq.com/ar/search/291288476",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/8b/0a/8b0ade4bb091c3aca6968a9050a5bdb0872ec0f7d376b50da79b6ab56204e911.jpg.webp",
+   "gov": "giza",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291276880",
+   "source": "opensooq",
+   "title": "Apple pencil pro",
+   "price": 5500,
+   "url": "https://eg.opensooq.com/ar/search/291276880",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/70/93/7093921e319bb41033e912026b1864a9a0947aec8d616490260824830811a2b4.jpg.webp",
+   "gov": "giza",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:291202128",
+   "source": "opensooq",
+   "title": "iPhone 15 pro max",
+   "price": 51000,
+   "url": "https://eg.opensooq.com/ar/search/291202128",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/8a/60/8a6082d5a52bc26237383e3307e6e07b6fa09a79ccd6159cf9763e5335ba6957.jpg.webp",
+   "gov": "giza",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:290770492",
+   "source": "opensooq",
+   "title": "باور بانك Anker أصلي 20000",
+   "price": 1100,
+   "url": "https://eg.opensooq.com/ar/search/290770492",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/eb/e4/ebe414496146cfe9705b681147e90924aba150fc879acc7fa13eedfcb232ad7f.jpg.webp",
+   "gov": "alexandria",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:290795038",
+   "source": "opensooq",
+   "title": "Iphone 15 pro max",
+   "price": 50000,
+   "url": "https://eg.opensooq.com/ar/search/290795038",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/17/bc/17bcadf810c400d952cd3409f3d7d3146b906b3367398115b100f90d5f22f4b3.jpg.webp",
+   "gov": "alexandria",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:290714186",
+   "source": "opensooq",
+   "title": "سماعة Anker Soundcore Liberty 5 Pro فردة شمال + علبة شحن",
+   "price": 4000,
+   "url": "https://eg.opensooq.com/ar/search/290714186",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/9f/7e/9f7e4e4fc167dcb225803213d1d66fc175510bb34a3db48e60b3183256e42973.jpg.webp",
+   "gov": "alexandria",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:290697544",
+   "source": "opensooq",
+   "title": "أيفون 7 بلس",
+   "price": 5000,
+   "url": "https://eg.opensooq.com/ar/search/290697544",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/15/d9/15d9eb8d4c70f67383b01ad8cb55123d97fc2c352e1a4719f780966a32495a10.jpg.webp",
+   "gov": "alexandria",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:290684308",
+   "source": "opensooq",
+   "title": "ساعة ذكية T900 Ultra3 Plus جديدة",
+   "price": 275,
+   "url": "https://eg.opensooq.com/ar/search/290684308",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/c3/dc/c3dc8f5c9f854db237fc47ee25b3a86c1cbbc3e85383a7aea2ceac51bfd23e94.jpg.webp",
+   "gov": "alexandria",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:290706132",
+   "source": "opensooq",
+   "title": "هاتف ايفون 6 plus",
+   "price": 1500,
+   "url": "https://eg.opensooq.com/ar/search/290706132",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/09/d4/09d4a76c0fd60f91ee716193ddc974241908a937d3fe4e00b221e49dbd1ad181.jpg.webp",
+   "gov": "alexandria",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:290688466",
+   "source": "opensooq",
+   "title": "ايباد ابل الجيل الثامن",
+   "price": 9000,
+   "url": "https://eg.opensooq.com/ar/search/290688466",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/ac/da/acda20d27674bd55e7496f6a37b8e02311c64fc2c0adcc4c62ab39a82b654d0b.jpg.webp",
+   "gov": "alexandria",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:290684886",
+   "source": "opensooq",
+   "title": "هاند فري XO سلكية جديدة",
+   "price": 50,
+   "url": "https://eg.opensooq.com/ar/search/290684886",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/bf/06/bf06d6abd00300e94d8041ffe7c9967ec861ab866086a20aca02c87f1db87191.jpg.webp",
+   "gov": "alexandria",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:290615116",
+   "source": "opensooq",
+   "title": "iPhone 7pls",
+   "price": 3000,
+   "url": "https://eg.opensooq.com/ar/search/290615116",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/ef/12/ef12b5e74b2a67bd8fe1bdcc3a98c97662f781e4b25f2f9594d94904c2552ffb.jpg.webp",
+   "gov": "alexandria",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
+  },
+  {
+   "id": "opensooq:290596384",
+   "source": "opensooq",
+   "title": "iPhone 7pls",
+   "price": 3000,
+   "url": "https://eg.opensooq.com/ar/search/290596384",
+   "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/ef/12/ef12b5e74b2a67bd8fe1bdcc3a98c97662f781e4b25f2f9594d94904c2552ffb.jpg.webp",
+   "gov": "alexandria",
+   "cond": "unknown",
+   "firstSeen": "2026-12-31T12:09:59.276Z",
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292175406",
@@ -3529,7 +4289,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292166244",
@@ -3541,7 +4301,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292166162",
@@ -3553,7 +4313,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292123028",
@@ -3565,7 +4325,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292166126",
@@ -3577,19 +4337,19 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292164728",
    "source": "opensooq",
    "title": "Samsung Galaxy Buds4 Pro Wireless Earbuds",
-   "price": 9500,
+   "price": 9000,
    "url": "https://eg.opensooq.com/ar/search/292164728",
    "image": "https://opensooq-imagesv2.os-cdn.com/previews/2048x0/33/6e/336e3d3b3f7837123fed2886c793b968513ea4ffc6786ac07719705620f30647.jpg.webp",
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292121764",
@@ -3601,7 +4361,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292118182",
@@ -3613,7 +4373,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292161372",
@@ -3625,7 +4385,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292157326",
@@ -3637,7 +4397,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292153504",
@@ -3649,7 +4409,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292136594",
@@ -3661,7 +4421,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292126104",
@@ -3673,7 +4433,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292079474",
@@ -3685,7 +4445,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292119220",
@@ -3697,7 +4457,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292098406",
@@ -3709,7 +4469,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292098390",
@@ -3721,7 +4481,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292098372",
@@ -3733,7 +4493,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292081036",
@@ -3745,7 +4505,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292079558",
@@ -3757,7 +4517,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292079496",
@@ -3769,7 +4529,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292069842",
@@ -3781,7 +4541,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292062898",
@@ -3793,7 +4553,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292062860",
@@ -3805,7 +4565,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292005274",
@@ -3817,7 +4577,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292037278",
@@ -3829,7 +4589,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291985258",
@@ -3841,7 +4601,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292014400",
@@ -3853,7 +4613,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292014210",
@@ -3865,7 +4625,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291993264",
@@ -3877,7 +4637,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291993256",
@@ -3889,7 +4649,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291984964",
@@ -3901,7 +4661,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291979064",
@@ -3913,7 +4673,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291959400",
@@ -3925,7 +4685,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291953384",
@@ -3937,7 +4697,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291905270",
@@ -3949,7 +4709,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291867630",
@@ -3961,7 +4721,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291906448",
@@ -3973,7 +4733,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291866280",
@@ -3985,7 +4745,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291903144",
@@ -3997,7 +4757,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291863278",
@@ -4009,7 +4769,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291902484",
@@ -4021,7 +4781,7 @@
    "gov": "cairo",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292162202",
@@ -4033,7 +4793,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292134952",
@@ -4045,7 +4805,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292124472",
@@ -4057,7 +4817,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292123556",
@@ -4069,7 +4829,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292123102",
@@ -4081,7 +4841,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292101750",
@@ -4093,7 +4853,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291975790",
@@ -4105,7 +4865,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291944756",
@@ -4117,7 +4877,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291923116",
@@ -4129,7 +4889,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291922040",
@@ -4141,7 +4901,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291920618",
@@ -4153,7 +4913,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291920262",
@@ -4165,7 +4925,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291919784",
@@ -4177,7 +4937,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291895892",
@@ -4189,7 +4949,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291879944",
@@ -4201,7 +4961,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291865012",
@@ -4213,7 +4973,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291819718",
@@ -4225,7 +4985,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291850038",
@@ -4237,7 +4997,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291694340",
@@ -4249,7 +5009,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291682934",
@@ -4261,7 +5021,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291676402",
@@ -4273,7 +5033,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291626916",
@@ -4285,7 +5045,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291666116",
@@ -4297,7 +5057,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291616290",
@@ -4309,7 +5069,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291605980",
@@ -4321,7 +5081,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291564910",
@@ -4333,7 +5093,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291603968",
@@ -4345,7 +5105,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291598640",
@@ -4357,7 +5117,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291507468",
@@ -4369,7 +5129,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291505086",
@@ -4381,7 +5141,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291467692",
@@ -4393,7 +5153,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291502256",
@@ -4405,7 +5165,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291501624",
@@ -4417,7 +5177,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291479222",
@@ -4429,7 +5189,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291474696",
@@ -4441,7 +5201,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291465568",
@@ -4453,7 +5213,7 @@
    "gov": "giza",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292166200",
@@ -4465,7 +5225,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292138188",
@@ -4477,7 +5237,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292092430",
@@ -4489,7 +5249,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292088514",
@@ -4501,7 +5261,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292087606",
@@ -4513,7 +5273,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292055110",
@@ -4525,7 +5285,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291946700",
@@ -4537,7 +5297,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291963358",
@@ -4549,7 +5309,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291904176",
@@ -4561,7 +5321,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291908738",
@@ -4573,7 +5333,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291899624",
@@ -4585,7 +5345,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291879090",
@@ -4597,7 +5357,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291825426",
@@ -4609,7 +5369,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291813034",
@@ -4621,7 +5381,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291734904",
@@ -4633,7 +5393,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291586832",
@@ -4645,7 +5405,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291513088",
@@ -4657,7 +5417,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291512768",
@@ -4669,7 +5429,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291358434",
@@ -4681,7 +5441,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291372896",
@@ -4693,7 +5453,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291314620",
@@ -4705,7 +5465,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291297686",
@@ -4717,7 +5477,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291283288",
@@ -4729,7 +5489,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291280534",
@@ -4741,7 +5501,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291118762",
@@ -4753,7 +5513,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291148206",
@@ -4765,7 +5525,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291045948",
@@ -4777,7 +5537,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291070592",
@@ -4789,7 +5549,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291070216",
@@ -4801,7 +5561,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291070154",
@@ -4813,7 +5573,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291070088",
@@ -4825,7 +5585,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291070032",
@@ -4837,7 +5597,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291069974",
@@ -4849,7 +5609,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291069888",
@@ -4861,7 +5621,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291069834",
@@ -4873,7 +5633,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291055322",
@@ -4885,7 +5645,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290993698",
@@ -4897,7 +5657,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290955744",
@@ -4909,7 +5669,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290876534",
@@ -4921,7 +5681,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290896320",
@@ -4933,7 +5693,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290868312",
@@ -4945,7 +5705,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290868250",
@@ -4957,7 +5717,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290861482",
@@ -4969,7 +5729,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290785276",
@@ -4981,7 +5741,7 @@
    "gov": "alexandria",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292165940",
@@ -4993,7 +5753,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292014332",
@@ -5005,7 +5765,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291875004",
@@ -5017,7 +5777,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291807532",
@@ -5029,7 +5789,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291516820",
@@ -5041,7 +5801,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291502472",
@@ -5053,7 +5813,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291517270",
@@ -5065,7 +5825,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291517174",
@@ -5077,7 +5837,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291517040",
@@ -5089,7 +5849,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291504072",
@@ -5101,7 +5861,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291365200",
@@ -5113,7 +5873,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291028172",
@@ -5125,7 +5885,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290929634",
@@ -5137,7 +5897,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290146472",
@@ -5149,7 +5909,7 @@
    "gov": "qalyubia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292120120",
@@ -5161,7 +5921,7 @@
    "gov": "dakahlia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292111568",
@@ -5173,7 +5933,7 @@
    "gov": "dakahlia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291924744",
@@ -5185,7 +5945,7 @@
    "gov": "dakahlia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291908776",
@@ -5197,7 +5957,7 @@
    "gov": "dakahlia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291228020",
@@ -5209,7 +5969,7 @@
    "gov": "dakahlia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291040106",
@@ -5221,7 +5981,7 @@
    "gov": "dakahlia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291054572",
@@ -5233,7 +5993,7 @@
    "gov": "dakahlia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290059916",
@@ -5245,7 +6005,7 @@
    "gov": "dakahlia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291717178",
@@ -5257,7 +6017,7 @@
    "gov": "sharqia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291334032",
@@ -5269,7 +6029,7 @@
    "gov": "sharqia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291210448",
@@ -5281,7 +6041,7 @@
    "gov": "sharqia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291113158",
@@ -5293,7 +6053,7 @@
    "gov": "sharqia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291107694",
@@ -5305,7 +6065,7 @@
    "gov": "sharqia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290576932",
@@ -5317,7 +6077,7 @@
    "gov": "sharqia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290272742",
@@ -5329,7 +6089,7 @@
    "gov": "sharqia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290222996",
@@ -5341,7 +6101,7 @@
    "gov": "sharqia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291117384",
@@ -5353,7 +6113,7 @@
    "gov": "gharbia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290055104",
@@ -5365,7 +6125,7 @@
    "gov": "gharbia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291992614",
@@ -5377,7 +6137,7 @@
    "gov": "monufia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291635328",
@@ -5389,7 +6149,7 @@
    "gov": "monufia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291626660",
@@ -5401,7 +6161,7 @@
    "gov": "monufia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291177714",
@@ -5413,7 +6173,7 @@
    "gov": "monufia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291167032",
@@ -5425,7 +6185,7 @@
    "gov": "monufia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290054498",
@@ -5437,7 +6197,7 @@
    "gov": "monufia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289757510",
@@ -5449,7 +6209,7 @@
    "gov": "monufia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289541650",
@@ -5461,7 +6221,7 @@
    "gov": "monufia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291180236",
@@ -5473,7 +6233,7 @@
    "gov": "beheira",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291142100",
@@ -5485,7 +6245,7 @@
    "gov": "beheira",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291135322",
@@ -5497,7 +6257,7 @@
    "gov": "beheira",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289706728",
@@ -5509,7 +6269,7 @@
    "gov": "beheira",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292054362",
@@ -5521,7 +6281,7 @@
    "gov": "suez",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289899876",
@@ -5533,7 +6293,7 @@
    "gov": "suez",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289749064",
@@ -5545,7 +6305,7 @@
    "gov": "suez",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291829386",
@@ -5557,7 +6317,7 @@
    "gov": "ismailia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291290556",
@@ -5569,7 +6329,7 @@
    "gov": "ismailia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291172612",
@@ -5581,7 +6341,7 @@
    "gov": "ismailia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291026764",
@@ -5593,7 +6353,7 @@
    "gov": "ismailia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290655404",
@@ -5605,7 +6365,7 @@
    "gov": "ismailia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290305826",
@@ -5617,7 +6377,7 @@
    "gov": "ismailia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289719202",
@@ -5629,7 +6389,7 @@
    "gov": "ismailia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289609638",
@@ -5641,7 +6401,7 @@
    "gov": "ismailia",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291609074",
@@ -5653,7 +6413,7 @@
    "gov": "minya",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291445658",
@@ -5665,7 +6425,7 @@
    "gov": "minya",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291297730",
@@ -5677,7 +6437,7 @@
    "gov": "minya",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290573012",
@@ -5689,7 +6449,7 @@
    "gov": "minya",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290440324",
@@ -5701,7 +6461,7 @@
    "gov": "minya",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289645134",
@@ -5713,7 +6473,7 @@
    "gov": "minya",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291878256",
@@ -5725,7 +6485,7 @@
    "gov": "asyut",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291743728",
@@ -5737,7 +6497,7 @@
    "gov": "asyut",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291667466",
@@ -5749,7 +6509,7 @@
    "gov": "asyut",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291602266",
@@ -5761,7 +6521,7 @@
    "gov": "asyut",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291420318",
@@ -5773,7 +6533,7 @@
    "gov": "asyut",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291354496",
@@ -5785,7 +6545,7 @@
    "gov": "asyut",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291122520",
@@ -5797,7 +6557,7 @@
    "gov": "asyut",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290051300",
@@ -5809,7 +6569,7 @@
    "gov": "asyut",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289832352",
@@ -5821,7 +6581,7 @@
    "gov": "asyut",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:289485366",
@@ -5833,7 +6593,7 @@
    "gov": "asyut",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:292177268",
@@ -5845,7 +6605,7 @@
    "gov": "sohag",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291942028",
@@ -5857,7 +6617,7 @@
    "gov": "sohag",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291734978",
@@ -5869,7 +6629,7 @@
    "gov": "sohag",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291630630",
@@ -5881,7 +6641,7 @@
    "gov": "sohag",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291549020",
@@ -5893,7 +6653,7 @@
    "gov": "sohag",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291383138",
@@ -5905,7 +6665,7 @@
    "gov": "sohag",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:291202342",
@@ -5917,7 +6677,7 @@
    "gov": "sohag",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290268344",
@@ -5929,7 +6689,7 @@
    "gov": "sohag",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290198532",
@@ -5941,7 +6701,7 @@
    "gov": "sohag",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   },
   {
    "id": "opensooq:290067734",
@@ -5953,7 +6713,7 @@
    "gov": "sohag",
    "cond": "unknown",
    "firstSeen": "2026-12-31T11:27:57.782Z",
-   "lastSeen": "2026-12-31T11:38:08.656Z"
+   "lastSeen": "2026-12-31T12:09:59.276Z"
   }
  ]
 }
