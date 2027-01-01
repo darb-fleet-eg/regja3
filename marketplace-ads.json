@@ -1,0 +1,23 @@
+{
+ "updatedAt": "2027-01-01T07:32:41.701Z",
+ "ads": [
+  {
+   "id": "1033225139717097",
+   "title": "الجيزة",
+   "price": 700,
+   "gov": "cairo",
+   "url": "https://www.facebook.com/marketplace/item/1033225139717097/",
+   "source": "facebook",
+   "firstSeen": "2026-12-31T20:26:05.901Z"
+  },
+  {
+   "id": "1092952156946144",
+   "title": "سامسونج a20s",
+   "price": 2000,
+   "gov": "alexandria",
+   "url": "https://www.facebook.com/marketplace/item/1092952156946144/",
+   "source": "facebook",
+   "firstSeen": "2026-12-31T20:26:05.901Z"
+  }
+ ]
+}
