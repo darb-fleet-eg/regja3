@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-31T19:47:42.990817Z",
+ "updatedAt": "2027-01-01T19:41:28.308Z",
  "query": "موبايل",
  "budgetPerRun": 10,
  "runsPerDay": 2,
@@ -45,24 +45,10 @@
    "verified": true
   },
   {
-   "slug": "banha",
-   "name": "القليوبية (بنها)",
-   "verified": false
-  },
-  {
-   "slug": "shebin",
-   "name": "المنوفية (شبين الكوم)",
-   "verified": false
-  },
-  {
-   "slug": "kafrelsheikh",
+   "slug": "kafr-el-sheikh",
    "name": "كفر الشيخ",
-   "verified": false
-  },
-  {
-   "slug": "damanhour",
-   "name": "البحيرة (دمنهور)",
-   "verified": false
+   "verified": true,
+   "note": "slug corrected 2027-01-01 (was kafrelsheikh)"
   },
   {
    "slug": "ismailia",
@@ -75,14 +61,16 @@
    "verified": false
   },
   {
-   "slug": "fayoum",
+   "slug": "faiyum",
    "name": "الفيوم",
-   "verified": false
+   "verified": true,
+   "note": "slug corrected 2027-01-01 (was fayoum)"
   },
   {
-   "slug": "banisuef",
+   "slug": "beni-suef",
    "name": "بني سويف",
-   "verified": false
+   "verified": true,
+   "note": "slug corrected 2027-01-01 (was banisuef)"
   },
   {
    "slug": "minya",
@@ -90,9 +78,10 @@
    "verified": false
   },
   {
-   "slug": "assiut",
+   "slug": "asyut",
    "name": "أسيوط",
-   "verified": false
+   "verified": true,
+   "note": "slug corrected 2027-01-01 (was assiut)"
   },
   {
    "slug": "sohag",
@@ -113,22 +102,45 @@
    "slug": "aswan",
    "name": "أسوان",
    "verified": false
+  }
+ ],
+ "notes": "المطابقة بتحصل في التطبيق محليًا على أي موديل، فقائمة models للعلم فقط. verified=true معناها إن الـslug رجّع إعلانات فعليًا. budgetPerRun=10 يعني 10 صفحات بحث في اللفة، والتناوب: اللفة الصبح أول 10، ولفة بالليل اللي بعدهم، فالمحافظات الـ24 بتتغطى كل يوم مرة. أي slug مش verified بيتجرب ويتشال من القائمة لو رجّع صفر إعلانات. | 2027-01-01: every slug was validated by checking whether /marketplace/{slug}/search/ redirects to /marketplace/category/search/. 4 slugs were wrong and are corrected (kafrelsheikh->kafr-el-sheikh, fayoum->faiyum, assiut->asyut, banisuef->beni-suef). 6 could not be resolved by any name tried and moved to unresolvedGovernorates, so they no longer take rotation slots. Governorates are now 18.",
+ "unresolvedGovernorates": [
+  {
+   "slug": "banha",
+   "name": "القليوبية (بنها)",
+   "verified": false,
+   "note": "slug could not be resolved on 2027-01-01: /marketplace/banha/search/ redirects to /marketplace/category/search/ and shows the session location instead. Excluded from rotation until a working slug is found."
+  },
+  {
+   "slug": "shebin",
+   "name": "المنوفية (شبين الكوم)",
+   "verified": false,
+   "note": "slug could not be resolved on 2027-01-01: /marketplace/shebin/search/ redirects to /marketplace/category/search/ and shows the session location instead. Excluded from rotation until a working slug is found."
+  },
+  {
+   "slug": "damanhour",
+   "name": "البحيرة (دمنهور)",
+   "verified": false,
+   "note": "slug could not be resolved on 2027-01-01: /marketplace/damanhour/search/ redirects to /marketplace/category/search/ and shows the session location instead. Excluded from rotation until a working slug is found."
   },
   {
    "slug": "hurghada",
    "name": "البحر الأحمر (الغردقة)",
-   "verified": false
+   "verified": false,
+   "note": "slug could not be resolved on 2027-01-01: /marketplace/hurghada/search/ redirects to /marketplace/category/search/ and shows the session location instead. Excluded from rotation until a working slug is found."
   },
   {
    "slug": "marsa-matrouh",
    "name": "مطروح",
-   "verified": false
+   "verified": false,
+   "note": "slug could not be resolved on 2027-01-01: /marketplace/marsa-matrouh/search/ redirects to /marketplace/category/search/ and shows the session location instead. Excluded from rotation until a working slug is found."
   },
   {
    "slug": "arish",
    "name": "شمال سيناء (العريش)",
-   "verified": false
+   "verified": false,
+   "note": "slug could not be resolved on 2027-01-01: /marketplace/arish/search/ redirects to /marketplace/category/search/ and shows the session location instead. Excluded from rotation until a working slug is found."
   }
- ],
- "notes": "المطابقة بتحصل في التطبيق محليًا على أي موديل، فقائمة models للعلم فقط. verified=true معناها إن الـslug رجّع إعلانات فعليًا. budgetPerRun=10 يعني 10 صفحات بحث في اللفة، والتناوب: اللفة الصبح أول 10، ولفة بالليل اللي بعدهم، فالمحافظات الـ24 بتتغطى كل يوم مرة. أي slug مش verified بيتجرب ويتشال من القائمة لو رجّع صفر إعلانات."
+ ]
 }
