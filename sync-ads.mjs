@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * رجّعه — يزامن إعلانات ماركت (source: 'facebook') من ads.json إلى مجموعة fbads في Firestore.
- * بيشتغل في GitHub Actions بعد checkout و**قبل** watch.mjs، لأن watch.mjs بيعيد كتابة ads.json.
+ * رجّعه — يزامن إعلانات ماركت من marketplace-ads.json إلى مجموعة fbads في Firestore.
+ * ملف مستقل تمامًا عن ads.json (اللي watch.mjs بيعيد كتابته). لو الملف مش موجود بيخرج 0.
  * idempotent: نفس الإدخال = نفس المستندات (PATCH على نفس الـid).
  * الأسرار: FIREBASE_SERVICE_ACCOUNT (JSON) — بييجي من GitHub Secrets.
  */
@@ -17,15 +17,15 @@ if (!SA.client_email || !SA.private_key) {
 
 let data;
 try {
-  data = JSON.parse(await readFile('ads.json', 'utf8'));
+  data = JSON.parse(await readFile('marketplace-ads.json', 'utf8'));
 } catch (e) {
-  console.log('[sync] ads.json مش موجود — مفيش حاجة تتزامن');
+  console.log('[sync] marketplace-ads.json مش موجود — مفيش حاجة تتزامن');
   process.exit(0);
 }
 
 const ads = (data.ads || []).filter(a => a && a.source === 'facebook' && a.id && a.title);
 if (!ads.length) {
-  console.log('[sync] مفيش إعلانات ماركت في ads.json');
+  console.log('[sync] مفيش إعلانات في marketplace-ads.json');
   process.exit(0);
 }
 
