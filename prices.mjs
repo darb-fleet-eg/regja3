@@ -29,7 +29,7 @@ const VERSION = 2;
 const SAMPLE_PER_GOV = 3;
 const MIN_PRICE = 300;
 const MAX_PRICE = 400000;
-const MIN_ADS = 3;
+const MIN_ADS = 2;
 const MAX_MODELS = 220;
 
 const GOVS = [
@@ -47,7 +47,19 @@ const GOVS = [
   ['ismailia', 'الإسماعيلية'],
   ['minya', 'المنيا'],
   ['asyut', 'أسيوط'],
-  ['sohag', 'سوهاج']
+  ['sohag', 'سوهاج'],
+  ['damietta', 'دمياط'],
+  ['kafrelsheikh', 'كفر-الشيخ'],
+  ['faiyum', 'الفيوم'],
+  ['benisuef', 'بني-سويف'],
+  ['qena', 'قنا'],
+  ['luxor', 'الأقصر'],
+  ['aswan', 'أسوان'],
+  ['redsea', 'البحر-الأحمر'],
+  ['matrouh', 'مطروح'],
+  ['northsinai', 'شمال-سيناء'],
+  ['southsinai', 'جنوب-سيناء'],
+  ['newvalley', 'الوادي-الجديد']
 ];
 
 const args = {};
@@ -113,7 +125,7 @@ const SYN = {
   'شاومي': 'xiaomi', 'ريدمي': 'redmi', 'اوبو': 'oppo', 'أوبو': 'oppo',
   'ريلمي': 'realme', 'هواوي': 'huawei', 'هونر': 'honor', 'هونور': 'honor',
   'انفينيكس': 'infinix', 'إنفينيكس': 'infinix', 'تكنو': 'tecno',
-  'فيفو': 'vivo', 'نوكيا': 'nokia', 'ون': 'oneplus'
+  'فيفو': 'vivo', 'نوكيا': 'nokia', 'ون': 'oneplus', 'رينو': 'reno', 'نوفا': 'nova', 'برايم': 'prime', 'ايدج': 'edge', 'ايدج': 'edge'
 };
 
 function tokens(s) {
@@ -147,8 +159,8 @@ const BRANDS = [
 
 const ID_SUFFIX = ['pro', 'max', 'plus', 'ultra', 'mini', 'lite', 'se', 'fe', 'prime', 'neo', 's', 'e', 'core', 'fan', 'edition', '5g', '4g', 'lte'];
 const STORAGE = ['16', '32', '64', '128', '256', '512', '1024'];
-const NOT_PHONE = /ساعه|ساعة|watch|تابلت|tablet|تاب|ipad|ايباد|matepad|مات باد|سماعه|سماعة|هيدفون|هيدسيت|شاحن|كابل|كفر|جراب|باور بانك|power bank|قطع غيار|اكسسوار|اسكرينه|سكرينه/;
-const BAIT = /عرض|عروض|خصم|وفر|استمتع|نفاذ الكمية|اول درجه|أول درجه|كوبي|كوبى|هاي كوبي|مقلد|تقليد|درجه تانيه|درجه اولي|افضل سعر|اقوي مواصفات|اصدار صيني|فيتنامي|جمله|بالجمله|طبق الاصل|نسخه طبق|تصفيات|قواعد اللعبه|بلا حدود|معاينه قبل/;
+const NOT_PHONE = /ساعه|ساعة|watch|تابلت|tablet|تاب|tab|ipad|ايباد|matepad|مات باد|سماعه|سماعة|هيدفون|هيدسيت|شاحن|كابل|كفر|جراب|باور بانك|power bank|قطع غيار|اكسسوار|اسكرينه|سكرينه/;
+const BAIT = /عرض|عروض|خصم|تخفيض|تصفيه|تصفيات|وفر|استمتع|نفاذ الكمية|اول درجه|أول درجه|كوبي|كوبى|هاي كوبي|مقلد|تقليد|درجه تانيه|درجه اولي|افضل سعر|اقوي مواصفات|اصدار صيني|فيتنامي|جمله|بالجمله|طبق الاصل|نسخه طبق|قواعد اللعبه|بلا حدود|معاينه قبل|لفتره محدوده|الكميه محدوده|اطلب الان|تقسيط|تمويل|استبدل|بسعر جمله|سعر الجمله|تخفيضات|اوفر|ارخص سعر|بأرخص|ارخص/;
 
 // «عرووووووووض» و«سااااامسونج»: بنوحّد الحروف المكررة قبل أي فلتر أو مطابقة
 function collapse(s) {
@@ -188,12 +200,13 @@ function modelKey(title) {
   }
   if (idx === -1) return null;
 
-  const need = [toks[idx]];
+  let need = [toks[idx]];
+  // سامسونج بتتكتب أحيانًا بالرقم بس («Samsung 25 Ultra») — بنرجّع الحرف
+  if (brand.key === 'samsung' && /^[0-9]{1,2}$/.test(need[0])) need = ['s' + need[0]];
   const series = [];
   const prevTok = idx > 0 ? toks[idx - 1] : '';
   if (prevTok && !brand.words.includes(prevTok) && !/[0-9]/.test(prevTok) &&
-      ID_SUFFIX.indexOf(prevTok) === -1 && NOT_MODEL.indexOf(prevTok) === -1 &&
-      SERIES_SKIP.indexOf(prevTok) === -1) {
+      NOT_MODEL.indexOf(prevTok) === -1 && SERIES_SKIP.indexOf(prevTok) === -1) {
     series.push(prevTok);
   }
   const suffix = [];
@@ -214,8 +227,15 @@ function modelKey(title) {
 }
 
 function displayName(mk) {
-  const cap = t => /^[a-z]/.test(t) && !ID_SUFFIX.includes(t) ? t.toUpperCase() : t.charAt(0).toUpperCase() + t.slice(1);
-  return [mk.brandLabel, ...(mk.series || []).map(cap), ...mk.need.map(cap), ...mk.suffix.map(cap)].join(' ');
+  const word = t => t.charAt(0).toUpperCase() + t.slice(1);
+  const code = t => {
+    if (/^[0-9]+$/.test(t)) return t;
+    if (/^[a-z]{1,2}[0-9]/.test(t) || /^[0-9]+[a-z]{1,2}$/.test(t)) return t.toUpperCase();   // a15 → A15, 9x → 9X
+    if (t === '5g' || t === '4g' || t === 'lte') return t.toUpperCase();
+    if (t === 'se' || t === 'xr' || t === 'xs' || t === 'x') return t.toUpperCase();
+    return word(t);
+  };
+  return [mk.brandLabel, ...(mk.series || []).map(word), ...mk.need.map(code), ...mk.suffix.map(word)].join(' ');
 }
 
 /* ---------- قراءة الإعلانات ---------- */
@@ -342,7 +362,13 @@ function statsBase(prices) {
 // بنلاقي أكبر فجوة نسبية في الأسعار المرتبة وبنحسب على العنقود الغالي.
 // لو العنقود الغالي أقل من ٣ إعلانات، الموديل بيتشال خالص.
 function stats(prices) {
-  const vals = prices.filter(p => Number.isFinite(p) && p >= MIN_PRICE && p <= MAX_PRICE).sort((a, b) => a - b);
+  let vals = prices.filter(p => Number.isFinite(p) && p >= MIN_PRICE && p <= MAX_PRICE).sort((a, b) => a - b);
+  // إعلانات التقليد بتبقى رخيصة جدًا مقارنة بالسوق — بنشيلها من كل البراندات
+  if (vals.length >= 6) {
+    const q25 = quantile(vals, 0.25);
+    const trimmed = vals.filter(p => p >= q25 * 0.45);
+    if (trimmed.length >= 4 && trimmed.length < vals.length) vals = trimmed;
+  }
   if (vals.length < 4) return statsBase(prices);
   let gapAt = -1, gapRatio = 0;
   for (let i = 0; i < vals.length - 1; i++) {
@@ -430,16 +456,30 @@ async function main() {
   });
 
   const allAds = [];
+  const rejectStats = {};
+  const rejectSamples = {};
   for (const slug of Object.keys(byGov)) {
     for (const a of byGov[slug].ads) {
       if (a.cond === 'new') continue;
       if (BAIT.test(collapse(tokens(a.title).join(' ')))) continue;
       const mk = modelKey(a.title);
-      if (!mk) continue;
+      if (!mk) {
+        if (args.debug) {
+          const tk = tokens(a.title);
+          const b = brandOf(tk);
+          const k = b ? b.key : 'nobrand';
+          rejectStats[k] = (rejectStats[k] || 0) + 1;
+          if (b && (b.key === 'xiaomi' || b.key === 'infinix') && (rejectSamples[k] || []).length < 6) {
+            (rejectSamples[k] = rejectSamples[k] || []).push(a.title.slice(0, 60));
+          }
+        }
+        continue;
+      }
       allAds.push({ ...a, gov: slug, mk });
     }
   }
   log(`إعلانات مستعملة بموديل واضح: ${allAds.length}`);
+  if (args.debug) { log('rejects by brand: ' + JSON.stringify(rejectStats)); log('xiaomi rejects: ' + JSON.stringify(rejectSamples.xiaomi || [])); log('infinix rejects: ' + JSON.stringify(rejectSamples.infinix || [])); const bc = {}; for (const a of allAds) bc[a.mk.brand] = (bc[a.mk.brand] || 0) + 1; log('accepted by brand: ' + JSON.stringify(bc)); const keys = {}; for (const a of allAds) keys[a.mk.key] = (keys[a.mk.key] || 0) + 1; log('xiaomi keys: ' + JSON.stringify(Object.entries(keys).filter(([k]) => k.startsWith('xiaomi')).sort((a,b)=>b[1]-a[1]).slice(0,15))); log('infinix keys: ' + JSON.stringify(Object.entries(keys).filter(([k]) => k.startsWith('infinix')).sort((a,b)=>b[1]-a[1]).slice(0,10))); }
 
   // كتالوج الموديلات من البيانات نفسها
   const counts = new Map();
@@ -520,8 +560,8 @@ async function main() {
       govsWithData: Object.keys(govBlock).filter(k => govBlock[k].status === 'ok').length,
       govs: govBlock
     };
-    if ((file.all.n || 0) < 3) { log(`  ${model.key}: اتشال (إعلانات قليلة بعد التنضيف)`); continue; }
-    if (/ultra|pro max|برو ماكس|الترا/i.test(model.name) && (file.all.p75 || 0) < 15000) {
+    if ((file.all.n || 0) < 2) { log(`  ${model.key}: اتشال (إعلان واحد بعد التنضيف)`); continue; }
+    if (/ultra|pro max|برو ماكس|الترا/i.test(model.name) && (file.all.p75 || 0) < 15000 && (file.all.med || 0) < 15000) {
       log(`  ${model.key}: اتشال (سعر غير منطقي لموديل فلاجشيب)`); continue;
     }
     out.models.push({

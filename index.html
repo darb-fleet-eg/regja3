@@ -241,6 +241,11 @@ strong{font-weight:600}
 
 
 /* ---------- أسعار المستعمل ---------- */
+.price-group{font-size:12.5px;color:var(--muted);margin:12px 2px 2px;font-weight:600}
+.thin-tag{font-style:normal;font-size:11px;background:var(--amber-soft);color:var(--amber);border-radius:6px;padding:1px 6px;margin-inline-start:6px}
+.price-big.thin{border:1px solid #EADFC4;background:#FFFDF7}
+.thin-warn{display:flex;align-items:center;gap:6px;justify-content:center;font-size:12.5px;color:var(--amber);background:var(--amber-soft);border-radius:10px;padding:7px 10px;margin-bottom:10px}
+.thin-warn svg{width:16px;height:16px;flex:none}
 .price-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
 .price-item{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:start;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .price-item b{font-size:15px;font-weight:600}
@@ -1965,21 +1970,9 @@ async function fillPrice(){
   renderPriceBody();
 }
 
-function priceModels(){
-  if(!priceData || !Array.isArray(priceData.models)) return [];
-  const q = normTxt(priceQ);
-  if(q){
-    const hits = priceData.models.filter(function(m){
-      const t = normTxt(m.name);
-      return q.split(' ').every(function(w){ return t.indexOf(w) !== -1; });
-    });
-    hits.sort(function(a, b){ return ((b.all && b.all.n) || 0) - ((a.all && a.all.n) || 0); });
-    return hits.slice(0, 12);
-  }
-  // من غير بحث: بنخلط البراندات بالتبادل، وبنعرض اللي عنده إعلانات كفاية بس
+function mixBrands(list, limit){
   const groups = {};
-  priceData.models.forEach(function(m){
-    if(((m.all && m.all.n) || 0) < 3) return;
+  list.forEach(function(m){
     const b = m.brand || 'other';
     (groups[b] = groups[b] || []).push(m);
   });
@@ -1988,15 +1981,37 @@ function priceModels(){
     groups[k].sort(function(a, b){ return ((b.all && b.all.n) || 0) - ((a.all && a.all.n) || 0); });
   });
   const out = [];
-  for(let i = 0; out.length < 8; i++){
+  for(let i = 0; out.length < limit; i++){
     let added = false;
-    for(let k = 0; k < keys.length && out.length < 8; k++){
+    for(let k = 0; k < keys.length && out.length < limit; k++){
       const g = groups[keys[k]];
       if(g[i]){ out.push(g[i]); added = true; }
     }
     if(!added) break;
   }
   return out;
+}
+
+// موديلات بإعلانات كفاية (٦+) وموديلات بإعلانات قليلة (٢–٥) — الاتنين مخلوطين براندات
+function priceGroups(){
+  if(!priceData || !Array.isArray(priceData.models)) return { solid: [], thin: [] };
+  const q = normTxt(priceQ);
+  if(q){
+    const hits = priceData.models.filter(function(m){
+      const t = normTxt(m.name);
+      return q.split(' ').every(function(w){ return t.indexOf(w) !== -1; });
+    });
+    hits.sort(function(a, b){ return ((b.all && b.all.n) || 0) - ((a.all && a.all.n) || 0); });
+    const solid = hits.filter(function(m){ return ((m.all && m.all.n) || 0) >= 6; }).slice(0, 12);
+    const thin = hits.filter(function(m){ return ((m.all && m.all.n) || 0) < 6; }).slice(0, 12);
+    return { solid: solid, thin: thin };
+  }
+  const solid = priceData.models.filter(function(m){ return ((m.all && m.all.n) || 0) >= 6; });
+  const thin = priceData.models.filter(function(m){
+    const n = (m.all && m.all.n) || 0;
+    return n >= 2 && n < 6;
+  });
+  return { solid: mixBrands(solid, 8), thin: mixBrands(thin, 6) };
 }
 
 function priceModel(key){
@@ -2010,19 +2025,27 @@ function paintPriceList(){
   if(!host) return;
   if(priceErr){ host.innerHTML = '<div class="tiny">' + esc(priceErr) + '</div>'; return; }
   if(!priceData){ host.innerHTML = '<div class="tiny">بنجيب القايمة…</div>'; return; }
-  const list = priceModels();
+  const g = priceGroups();
   const sel = priceSel();
-  if(!list.length){
+  if(!g.solid.length && !g.thin.length){
     host.innerHTML = '<div class="tiny">مفيش موديل بالاسم ده في اللي عندنا. جرّب تكتبه أبسط (مثال: «A15» بدل «Samsung Galaxy A15»).</div>';
     return;
   }
-  host.innerHTML = list.map(function(m){
+  const item = function(m, thin){
     const n = (m.all && m.all.n) || 0;
     return '<button class="price-item' + (m.key === sel.model ? ' on' : '') + '" data-action="price-pick" data-key="' + esc(m.key) + '">' +
-      '<b>' + esc(m.name) + '</b>' +
+      '<b>' + esc(m.name) + (thin ? ' <em class="thin-tag">تقديري</em>' : '') + '</b>' +
       '<span>' + (n ? money(m.all.med) + ' · ' + n + ' إعلان' : 'مفيش إعلانات بعد') + '</span>' +
     '</button>';
-  }).join('');
+  };
+  let html = '';
+  if(g.solid.length){
+    html += '<div class="price-group">إعلانات كفاية (٦ أو أكتر)</div>' + g.solid.map(function(m){ return item(m, false); }).join('');
+  }
+  if(g.thin.length){
+    html += '<div class="price-group">موديلات بإعلانات قليلة — الرقم تقديري</div>' + g.thin.map(function(m){ return item(m, true); }).join('');
+  }
+  host.innerHTML = html;
 }
 
 function pickPriceModel(key){
@@ -2103,7 +2126,9 @@ function renderPriceBody(){
     }else{
       note = 'الأرقام دي على مستوى ' + scope + ' (مش محافظة واحدة).';
     }
-    body += '<div class="card price-big">' +
+    const thin = (src.n || 0) < 6;
+    body += '<div class="card price-big' + (thin ? ' thin' : '') + '">' +
+      (thin ? '<div class="thin-warn">' + icon('i-alert') + 'الرقم ده من <b>' + (src.n || 0) + '</b> إعلان بس — تقديري، مش سعر مضمون</div>' : '') +
       '<div class="tiny">السعر السائد (الوسيط)</div>' +
       '<div class="price-num">' + esc(money(src.med)) + '</div>' +
       '<div class="price-range">الغالب من ' + esc(money(src.p25)) + ' لـ ' + esc(money(src.p75)) + '</div>' +
