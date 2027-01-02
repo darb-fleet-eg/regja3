@@ -2819,20 +2819,6 @@ function priceGovChips(file){
   return out + '</div>';
 }
 
-function priceAdCard(a, govNameTxt){
-  const dealer = a.shop === true || (a.listings != null && a.listings >= 4);
-  const individual = a.shop === false && (a.listings == null || a.listings < 4);
-  return '<a class="ad" href="' + esc(a.url) + '" target="_blank" rel="noopener" style="text-decoration:none">' +
-    '<span class="ad-main">' +
-      '<span class="ad-txt">' +
-        '<b class="ad-title">' + esc(a.title) + '</b>' +
-        '<span class="ad-meta"><span class="ad-price">' + esc(money(a.price)) + '</span>' +
-          '<span class="ad-src">' + esc(govNameTxt || '') + (dealer ? ' · تاجر' : (individual ? ' · فرد' : '')) + '</span></span>' +
-      '</span>' +
-    '</span>' +
-  '</a>';
-}
-
 function renderPriceBody(){
   const host = document.getElementById('priceBody');
   if(!host) return;
@@ -2886,22 +2872,9 @@ function renderPriceBody(){
       '<p class="tiny" style="margin:6px 0 0">آخر تحديث: ' + esc(relTime(f.updatedAt)) + '</p>' +
     '</div>';
 
-    let adList = [];
-    if(useGov && Array.isArray(govBlock.ads)){
-      adList = govBlock.ads.map(function(a){ return { ad: a, gov: govLabel }; });
-    }else{
-      const pool = [];
-      Object.keys(f.govs || {}).forEach(function(g){
-        const b = f.govs[g];
-        if(b && b.status === 'ok' && Array.isArray(b.ads)) b.ads.forEach(function(a){ pool.push({ ad: a, gov: b.name }); });
-      });
-      pool.sort(function(x, y){ return Math.abs(x.ad.price - (src.med || 0)) - Math.abs(y.ad.price - (src.med || 0)); });
-      adList = pool.slice(0, 5);
-    }
-    if(adList.length){
-      body += '<div class="watch-meta" style="margin-top:14px"><span class="wm-item">' + icon('i-info') + 'إعلانات حقيقية من اللي الرقم مبني عليها</span></div>' +
-        '<div class="ads">' + adList.slice(0, 5).map(function(x){ return priceAdCard(x.ad, x.gov); }).join('') + '</div>';
-    }
+    body += '<p class="tiny" style="margin:14px 0 0">' + icon('i-info') +
+      ' الأرقام دي محسوبة من إعلانات حقيقية معروضة للبيع — من غير ما نعرض الإعلانات نفسها هنا. ' +
+      'لو عايز تشوف الإعلانات ولينكاتها، ده في «راقب الإعلانات».</p>';
   }else{
     body += '<div class="empty">' + icon('i-search') +
       '<b>مفيش إعلانات كفاية لـ«' + esc(f.name) + '»</b>' +
