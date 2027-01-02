@@ -239,6 +239,19 @@ strong{font-weight:600}
   margin:22px auto 0;max-width:340px;
 }
 
+
+/* ---------- أسعار المستعمل ---------- */
+.price-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.price-item{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:start;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.price-item b{font-size:15px;font-weight:600}
+.price-item span{font-size:12.5px;color:var(--muted)}
+.price-item.on{border-color:var(--primary);background:var(--primary-soft)}
+.chip-gov.dim{opacity:.55}
+.price-big{text-align:center;margin-top:12px}
+.price-num{font-size:34px;font-weight:700;letter-spacing:-.5px;color:var(--primary);margin:2px 0}
+.price-range{font-size:13.5px;color:var(--ink-2)}
+.price-meta{font-size:13px;color:var(--muted);margin-top:6px}
+
 /* ---------- flow screens ---------- */
 .flow-body{margin-top:2px}
 .action-link{
@@ -667,6 +680,7 @@ function parseHash(){
   if(p[0] === 'stolen') return { name:'stolen', step:Math.min(4, Math.max(1, parseInt(p[1] || '1', 10) || 1)) };
   if(p[0] === 'report') return { name:'report' };
   if(p[0] === 'watch') return { name:'watch' };
+  if(p[0] === 'price') return { name:'price' };
   if(p[0] === 'subs') return { name:'subs' };
   if(p[0] === 'ready') return { name:'ready' };
   return { name:'home' };
@@ -683,6 +697,7 @@ function render(){
   else if(r.name === 'stolen') html = screenStolen(r.step);
   else if(r.name === 'report') html = screenReport();
   else if(r.name === 'watch') html = screenWatch();
+  else if(r.name === 'price') html = screenPrice();
   else if(r.name === 'subs') html = screenSubs();
   else if(r.name === 'ready') html = screenReady();
   else html = screenHome();
@@ -691,6 +706,7 @@ function render(){
   document.body.style.overflow = showInfo ? 'hidden' : '';
   if(r.name === 'report') syncSheet();
   if(r.name === 'watch') setTimeout(fillWatch, 20);
+  if(r.name === 'price') setTimeout(fillPrice, 20);
 }
 
 /* ---------- shared chrome ---------- */
@@ -760,6 +776,7 @@ function screenHome(){
     '</button>' +
 
     '<div class="tiles">' +
+      '<button class="tile" data-action="go" data-to="#/price">' + icon('i-search') + '<b>موبايلك بيتساوى كام؟</b><span>سعر المستعمل من إعلانات حقيقية</span></button>' +
       '<button class="tile" data-action="go" data-to="#/report">' + icon('i-file') + '<b>ورقة البلاغ</b><span>ملخص جاهز للقسم</span></button>' +
       '<button class="tile" data-action="go" data-to="#/family/1">' + icon('i-users') + '<b>جهّز موبايل أهلك</b><span>من غير حساب</span></button>' +
     '</div>' +
@@ -1121,6 +1138,8 @@ document.addEventListener('click', function(e){
     go('#/ready');
     return;
   }
+  if(act === 'price-pick'){ pickPriceModel(t.getAttribute('data-key')); return; }
+  if(act === 'price-gov'){ const sel = priceSel(); sel.gov = t.getAttribute('data-gov'); setPriceSel(sel); renderPriceBody(); return; }
   if(act === 'watch-start'){
     D.watch = { started: true, startedAt: Date.now() };
     saveData();
@@ -1181,6 +1200,7 @@ document.addEventListener('click', function(e){
 
 document.addEventListener('input', function(e){
   const el = e.target;
+  if(el.dataset && el.dataset.priceQ){ priceQ = el.value; paintPriceList(); return; }
   if(el.dataset && el.dataset.bind){
     D.device[el.dataset.bind] = el.value;
     D.updatedAt = new Date().toISOString();
@@ -1890,6 +1910,212 @@ function screenSubs(){
           }).join('') + '</div>'
         : '<div class="empty">' + icon('i-alert') + '<b>مفيش اشتراكات</b><p>افتح «راقب الإعلانات»، اكتب موديلك ودوس «بلّغني».</p></div>') +
     '</main>';
+}
+
+
+/* =========================================================
+   موبايلك بيتساوى كام؟ — أسعار المستعمل
+   بتقرا prices/index.json و prices/<model>.json اللي prices.mjs بيكتبهم
+   من إعلانات السوق المفتوح. كل رقم جنبه عدد الإعلانات اللي اتحسب منها.
+   ========================================================= */
+const PRICE_URL = 'https://raw.githubusercontent.com/darb-fleet-eg/regja3/main/prices.json';
+const PRICE_KEY = 'regja3_price_v1';
+let priceData = null, priceErr = '', priceQ = '';
+
+function priceSel(){
+  try{
+    const j = JSON.parse(localStorage.getItem(PRICE_KEY) || 'null');
+    if(j && typeof j === 'object') return { model: j.model || '', gov: j.gov || '' };
+  }catch(e){}
+  return { model: '', gov: '' };
+}
+function setPriceSel(p){ try{ localStorage.setItem(PRICE_KEY, JSON.stringify(p)); }catch(e){} }
+
+function screenPrice(){
+  return flowBar('موبايلك بيتساوى كام؟', '#/') +
+  '<main class="screen">' +
+    '<h1>موبايلك بيتساوى كام؟</h1>' +
+    '<p class="lead">أرقام من إعلانات المستعمل الحقيقية اللي بنقراها كل يوم. مفيش تقديرات: كل رقم جنبه عدد الإعلانات اللي اتحسب منها.</p>' +
+    '<div class="card">' +
+      '<div class="wl-head">دوّر على موديلك</div>' +
+      '<input id="priceQ" data-price-q="1" placeholder="اكتب الموديل… مثال: iPhone 13" autocomplete="off" value="' + esc(priceQ) + '">' +
+      '<div id="priceList" class="price-list"><div class="tiny">بنجيب القايمة…</div></div>' +
+    '</div>' +
+    '<div id="priceBody"></div>' +
+  '</main>';
+}
+
+async function fillPrice(){
+  priceErr = '';
+  if(!priceData){
+    try{
+      const res = await fetch(PRICE_URL + '?t=' + Date.now(), { cache: 'no-store' });
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      priceData = await res.json();
+    }catch(e){
+      priceData = null;
+      priceErr = 'مش قادر أجيب الأسعار دلوقتي. اتأكد من النت وجرّب تاني.';
+    }
+  }
+  paintPriceList();
+  renderPriceBody();
+}
+
+function priceModels(){
+  if(!priceData || !Array.isArray(priceData.models)) return [];
+  const q = normTxt(priceQ);
+  let list = priceData.models.filter(function(m){ return ((m.all && m.all.n) || 0) > 0; });
+  if(q){
+    list = priceData.models.filter(function(m){
+      const t = normTxt(m.name);
+      return q.split(' ').every(function(w){ return t.indexOf(w) !== -1; });
+    });
+  }
+  list.sort(function(a, b){ return ((b.all && b.all.n) || 0) - ((a.all && a.all.n) || 0); });
+  return list.slice(0, q ? 12 : 8);
+}
+
+function priceModel(key){
+  if(!priceData || !Array.isArray(priceData.models)) return null;
+  for(let i = 0; i < priceData.models.length; i++) if(priceData.models[i].key === key) return priceData.models[i];
+  return null;
+}
+
+function paintPriceList(){
+  const host = document.getElementById('priceList');
+  if(!host) return;
+  if(priceErr){ host.innerHTML = '<div class="tiny">' + esc(priceErr) + '</div>'; return; }
+  if(!priceData){ host.innerHTML = '<div class="tiny">بنجيب القايمة…</div>'; return; }
+  const list = priceModels();
+  const sel = priceSel();
+  if(!list.length){
+    host.innerHTML = '<div class="tiny">مفيش موديل بالاسم ده في اللي عندنا. جرّب تكتبه أبسط (مثال: «A15» بدل «Samsung Galaxy A15»).</div>';
+    return;
+  }
+  host.innerHTML = list.map(function(m){
+    const n = (m.all && m.all.n) || 0;
+    return '<button class="price-item' + (m.key === sel.model ? ' on' : '') + '" data-action="price-pick" data-key="' + esc(m.key) + '">' +
+      '<b>' + esc(m.name) + '</b>' +
+      '<span>' + (n ? money(m.all.med) + ' · ' + n + ' إعلان' : 'مفيش إعلانات بعد') + '</span>' +
+    '</button>';
+  }).join('');
+}
+
+function pickPriceModel(key){
+  const sel = priceSel();
+  sel.model = key;
+  setPriceSel(sel);
+  paintPriceList();
+  renderPriceBody();
+}
+
+function priceGovChips(file){
+  const sel = priceSel();
+  const govs = (priceData && priceData.govs) || [];
+  let out = '<div class="wl-govs" style="margin-top:4px">' +
+    '<button type="button" class="chip-gov' + (!sel.gov ? ' on' : '') + '" data-action="price-gov" data-gov="">كل المحافظات</button>';
+  out += govs.map(function(g){
+    const b = file && file.govs ? file.govs[g.slug] : null;
+    const ok = b && b.status === 'ok';
+    return '<button type="button" class="chip-gov' + (sel.gov === g.slug ? ' on' : '') + (ok ? '' : ' dim') + '" data-action="price-gov" data-gov="' + esc(g.slug) + '">' + esc(g.name) + '</button>';
+  }).join('');
+  return out + '</div>';
+}
+
+function priceAdCard(a, govNameTxt){
+  const dealer = a.shop === true || (a.listings != null && a.listings >= 4);
+  const individual = a.shop === false && (a.listings == null || a.listings < 4);
+  return '<a class="ad" href="' + esc(a.url) + '" target="_blank" rel="noopener" style="text-decoration:none">' +
+    '<span class="ad-main">' +
+      '<span class="ad-txt">' +
+        '<b class="ad-title">' + esc(a.title) + '</b>' +
+        '<span class="ad-meta"><span class="ad-price">' + esc(money(a.price)) + '</span>' +
+          '<span class="ad-src">' + esc(govNameTxt || '') + (dealer ? ' · تاجر' : (individual ? ' · فرد' : '')) + '</span></span>' +
+      '</span>' +
+    '</span>' +
+  '</a>';
+}
+
+function renderPriceBody(){
+  const host = document.getElementById('priceBody');
+  if(!host) return;
+  if(priceErr){ host.innerHTML = ''; return; }
+  const sel = priceSel();
+  if(!sel.model){
+    host.innerHTML = '<div class="empty">' + icon('i-search') +
+      '<b>اختار موديلك من فوق</b><p>هتشوف أقل سعر ومتوسطه وأعلى سعر في إعلانات المستعمل، وعدد الإعلانات اللي الرقم مبني عليها.</p></div>';
+    return;
+  }
+  const f = priceModel(sel.model);
+  if(!f){
+    host.innerHTML = '<div class="empty">' + icon('i-alert') + '<b>الموديل ده مش موجود في الأرقام</b><p>جرّب تختار موديل تاني من القايمة.</p></div>';
+    return;
+  }
+
+  const all = f.all || {};
+  const govBlock = sel.gov && f.govs ? f.govs[sel.gov] : null;
+  const govLabel = govBlock ? govBlock.name : 'كل المحافظات';
+  const useGov = !!(govBlock && govBlock.status === 'ok' && (govBlock.n || 0) >= 3);
+  const useAll = (all.n || 0) >= 3;
+
+  const head = '<div class="card" style="margin-top:14px">' +
+    '<div class="wl-head">' + esc(f.name) + '</div>' +
+    priceGovChips(f) +
+    '</div>';
+
+  let body = '';
+  if(useGov || useAll){
+    const src = useGov ? govBlock : all;
+    const scope = useGov ? govLabel : 'المحافظات اللي بنغطيها';
+    let note = '';
+    if(!useGov && govBlock){
+      note = (govBlock.status === 'none')
+        ? 'مفيش إعلانات كفاية لـ«' + f.name + '» في ' + govLabel + ' دلوقتي — الأرقام دي على مستوى ' + scope + '.'
+        : 'إعلانات ' + govLabel + ' أقل من ٣ — الأرقام دي على مستوى ' + scope + '.';
+    }
+    body += '<div class="card price-big">' +
+      '<div class="tiny">السعر السائد (الوسيط)</div>' +
+      '<div class="price-num">' + esc(money(src.med)) + '</div>' +
+      '<div class="price-range">الغالب من ' + esc(money(src.p25)) + ' لـ ' + esc(money(src.p75)) + '</div>' +
+      '<div class="price-meta"><b>' + (src.n || 0) + '</b> إعلان اتحسب' + (src.dropped ? ' · استبعدنا <b>' + src.dropped + '</b> سعر شاذ' : '') + '</div>' +
+      (note ? '<p class="tiny" style="margin:8px 0 0">' + note + '</p>' : '') +
+      '<p class="tiny" style="margin:6px 0 0">آخر تحديث: ' + esc(relTime(f.updatedAt)) + '</p>' +
+    '</div>';
+
+    let adList = [];
+    if(useGov && Array.isArray(govBlock.ads)){
+      adList = govBlock.ads.map(function(a){ return { ad: a, gov: govLabel }; });
+    }else{
+      const pool = [];
+      Object.keys(f.govs || {}).forEach(function(g){
+        const b = f.govs[g];
+        if(b && b.status === 'ok' && Array.isArray(b.ads)) b.ads.forEach(function(a){ pool.push({ ad: a, gov: b.name }); });
+      });
+      pool.sort(function(x, y){ return Math.abs(x.ad.price - (src.med || 0)) - Math.abs(y.ad.price - (src.med || 0)); });
+      adList = pool.slice(0, 5);
+    }
+    if(adList.length){
+      body += '<div class="watch-meta" style="margin-top:14px"><span class="wm-item">' + icon('i-info') + 'إعلانات حقيقية من اللي الرقم مبني عليها</span></div>' +
+        '<div class="ads">' + adList.slice(0, 5).map(function(x){ return priceAdCard(x.ad, x.gov); }).join('') + '</div>';
+    }
+  }else{
+    body += '<div class="empty">' + icon('i-search') +
+      '<b>مفيش إعلانات كفاية لـ«' + esc(f.name) + '»</b>' +
+      '<p>' + (sel.gov && govBlock ? 'في ' + esc(govLabel) + ' ' : '') + 'عدد الإعلانات اللي عندنا أقل من ٣، ومش بنطلع رقم من إعلان أو اتنين.</p>' +
+      '<p class="tiny">جرّب «كل المحافظات»، أو افتح البحث على السوق المفتوح بنفسك.</p></div>';
+  }
+
+  body += '<div class="note" style="margin-top:14px">' + icon('i-alert') +
+    '<div>الأرقام دي من <b>إعلانات معروضة للبيع</b> على السوق المفتوح، مش أسعار بيع مؤكدة. ' +
+    'الإعلانات المكتوب عليها «جديد» أو «زيرو» مش محسوبة، والأسعار الشاذة بتتستبعد. ' +
+    'علامة «تاجر» بتظهر لما نكون عارفينها من صفحة الإعلان.</div></div>' +
+    '<button class="card-cta" data-action="go" data-to="#/watch" style="margin-top:12px">' +
+      '<span class="ic">' + icon('i-radar') + '</span>' +
+      '<span class="t"><b>موبايلك اتسرق؟ راقب الإعلانات</b><span>بندوّر على موديلك في إعلانات المستعمل</span></span>' +
+      '<span class="chev">' + icon('i-chev-left') + '</span>' +
+    '</button>';
+
+  host.innerHTML = head + body;
 }
 
 /* ---------- boot ---------- */
