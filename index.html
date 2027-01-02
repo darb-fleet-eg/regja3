@@ -507,6 +507,27 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(
 .chip-gov.on{background:#0f6b5c;border-color:#0f6b5c;color:#fff;font-weight:600}
 .notif-cta{border:1px solid #f0d9a8;background:#fff8e8}
 .notif-cta b{display:block;margin-bottom:4px}
+/* ---------- المراقبة المدفوعة / الإدارة ---------- */
+.pay-num{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#F1F6F5;border:1px solid #D5E6E2;border-radius:14px;padding:12px 14px;margin-top:10px}
+.pay-num b{font-size:22px;font-weight:700;direction:ltr;letter-spacing:.6px;font-variant-numeric:tabular-nums;color:#0A4A42}
+.pay-code{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#FDF6E7;border:1px dashed #E0C68C;border-radius:14px;padding:12px 14px;margin-top:10px}
+.pay-code b{font-size:23px;font-weight:700;direction:ltr;letter-spacing:2px;color:#6B4A00}
+.mini-btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--primary);background:#fff;border:1px solid var(--line);border-radius:11px;padding:7px 11px;flex:none}
+.mini-btn svg{width:15px;height:15px}
+.mini-btn:active{background:#F3F6F7}
+.pay-step{display:flex;gap:10px;align-items:flex-start;margin-top:16px}
+.pay-step:first-child{margin-top:0}
+.pay-step .n{width:26px;height:26px;border-radius:99px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none;margin-top:1px}
+.pay-step .t{flex:1;min-width:0}
+.pay-step .t b{display:block;font-size:15px;font-weight:600;line-height:1.5}
+.act-chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:99px;background:#F0F3F4;color:var(--muted)}
+.act-chip svg{width:14px;height:14px}
+.act-chip.on{background:#E4F1EC;color:#1F6B54}
+.act-chip.wait{background:#FBF3E2;color:#7A5200}
+.adm-row{border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin-top:10px;background:#fff}
+.adm-row .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.adm-row .code{font-size:19px;font-weight:700;direction:ltr;letter-spacing:1.5px;color:var(--ink)}
+
 </style>
 </head>
 <body>
@@ -697,6 +718,8 @@ function parseHash(){
   if(p[0] === 'price') return { name:'price' };
   if(p[0] === 'subs') return { name:'subs' };
   if(p[0] === 'ready') return { name:'ready' };
+  if(p[0] === 'pay') return { name:'pay' };
+  if(p[0] === 'admin') return { name:'admin' };
   return { name:'home' };
 }
 function go(hash){
@@ -714,6 +737,8 @@ function render(){
   else if(r.name === 'price') html = screenPrice();
   else if(r.name === 'subs') html = screenSubs();
   else if(r.name === 'ready') html = screenReady();
+  else if(r.name === 'pay') html = screenPay();
+  else if(r.name === 'admin') html = screenAdmin();
   else html = screenHome();
   const app = document.getElementById('app');
   app.innerHTML = html + (showInfo ? infoSheet() : '');
@@ -1156,12 +1181,28 @@ document.addEventListener('click', function(e){
   if(act === 'price-pick'){ pickPriceModel(t.getAttribute('data-key')); return; }
   if(act === 'price-gov'){ const sel = priceSel(); sel.gov = t.getAttribute('data-gov'); setPriceSel(sel); renderPriceBody(); return; }
   if(act === 'watch-start'){
+    if(!actActive()){ go('#/pay'); return; }
     D.watch = { started: true, startedAt: Date.now() };
     saveData();
     render();
     toast('المراقبة اشتغلت');
     return;
   }
+  if(act === 'act-start'){ startActivation(); return; }
+  if(act === 'act-refresh'){
+    ACT.error = '';
+    loadActivation().then(function(){
+      render();
+      toast(actActive() ? 'اتفعّلت — المراقبة شغالة' : 'لسه مستنيين الموافقة');
+      if(ACT.status === 'pending') startActPolling();
+    });
+    return;
+  }
+  if(act === 'copy-vcash'){ copyText(PAY.vfCash, 'رقم المحفظة اتنسخ'); return; }
+  if(act === 'copy-code'){ copyText(ACT.code || '', 'الكود اتنسخ'); return; }
+  if(act === 'adm-signin'){ adminSignIn(); return; }
+  if(act === 'adm-signout'){ adminSignOut(); return; }
+  if(act === 'adm-approve'){ adminApprove(t.getAttribute('data-id')); return; }
   if(act === 'wl-add'){
     const el = document.getElementById('wlModel');
     const v = (el ? el.value : '').trim();
@@ -1436,11 +1477,15 @@ function openZoom(src){
 }
 
 function screenWatch(){
+  if(!actActive()) return screenWatchLocked();
   const wl = watchList();
   return flowBar('راقب الإعلانات', '#/') +
   '<main class="screen">' +
     '<h1>راقب الإعلانات</h1>' +
     '<p class="lead">بندوّر على موديل موبايلك في إعلانات البيع المستعمل. لو حد عرضه للبيع، هتلاقيه هنا.</p>' +
+    '<div class="status ok"><span class="dot"></span><div class="txt"><b>المراقبة شغالة</b><span>لحد ' + esc(expDate()) + ' — فاضل ' + actDaysLeft() + ' يوم</span></div>' +
+      '<button class="act" data-action="go" data-to="#/pay">التفعيل</button></div>' +
+    '<div style="height:12px"></div>' +
     notifCard() +
     '<div class="card">' +
       '<div class="wl-head">الموديلات اللي بندوّر عليها</div>' +
@@ -1714,6 +1759,412 @@ function fbUrl(model, gov){
    الإشعارات (Web Push) — watch محفوظ + إشعار لما ينزل إعلان مطابق
    ========================================================= */
 const FB = { apiKey: 'AIzaSyDvS9OWm15fPnUDKlCz8BXNjiBn-EFAkeA', projectId: 'regja3' };
+/* =========================================================
+   الاشتراك — المراقبة بفلوس
+   التطبيق مجاني. المراقبة بس هي اللي بفلوس: ٣٠ جنيه / ٣٠ يوم،
+   بتتحوّل فودافون كاش، وصاحب التطبيق بيدوس «موافق» من صفحة الإدارة.
+   الإعدادات كلها في PAY — مفيش حاجة تانية محتاجة تتغير.
+   ========================================================= */
+const PAY = {
+  vfCash: '01096144758',                 /* رقم فودافون كاش اللي بيتحوّل عليه */
+  price: 30,                             /* جنيه */
+  days: 30,                              /* مدة التفعيل بالأيام */
+  adminEmail: 'mhmuod111111@gmail.com'   /* الإيميل الوحيد اللي يقدر يوافق */
+};
+
+const ACT_DEV_KEY = 'regja3_device_id';
+const ACT_POLL_MS = 15000;
+let ACT = { loaded:false, status:'none', code:'', expiresAt:0, model:'', gov:'', createdAt:0, busy:false, error:'' };
+let actTimer = null;
+let actAutoTried = false;
+let actWasActive = false;
+
+function deviceId(){
+  let v = '';
+  try{ v = localStorage.getItem(ACT_DEV_KEY) || ''; }catch(e){}
+  if(!v){ v = randId(); try{ localStorage.setItem(ACT_DEV_KEY, v); }catch(e){} }
+  return v;
+}
+function actActive(){ return ACT.status === 'active' && ACT.expiresAt > Date.now(); }
+function actDaysLeft(){ return Math.max(0, Math.ceil((ACT.expiresAt - Date.now()) / 86400000)); }
+function newActCode(){
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const b = new Uint8Array(6);
+  try{ crypto.getRandomValues(b); }
+  catch(e){ for(let i = 0; i < 6; i++) b[i] = Math.floor(Math.random() * 256); }
+  let s = '';
+  for(let i = 0; i < 6; i++) s += A[b[i] % A.length];
+  return s.slice(0, 3) + '-' + s.slice(3);
+}
+function actUrl(){
+  return 'https://firestore.googleapis.com/v1/projects/' + FB.projectId +
+    '/databases/(default)/documents/activations/' + encodeURIComponent(deviceId()) + '?key=' + FB.apiKey;
+}
+function tsMs(v){ return (v && v.timestampValue) ? (Date.parse(v.timestampValue) || 0) : 0; }
+function fmtDate(ms){
+  if(!ms) return '—';
+  try{ return new Date(ms).toLocaleDateString('ar-EG-u-nu-latn', { day:'numeric', month:'long', year:'numeric' }); }
+  catch(e){ return new Date(ms).toISOString().slice(0, 10); }
+}
+function expDate(){ return fmtDate(ACT.expiresAt); }
+
+async function loadActivation(){
+  try{
+    const res = await fetch(actUrl() + '&t=' + Date.now(), { cache:'no-store' });
+    if(res.status === 404){
+      ACT.loaded = true; ACT.status = 'none'; ACT.code = ''; ACT.expiresAt = 0; ACT.error = '';
+      return ACT;
+    }
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const j = await res.json();
+    const f = j.fields || {};
+    const g = function(k){ return (f[k] && f[k].stringValue) ? f[k].stringValue : ''; };
+    ACT.loaded = true;
+    ACT.status = g('status') || 'none';
+    ACT.code = g('code');
+    ACT.model = g('model');
+    ACT.gov = g('gov');
+    ACT.expiresAt = tsMs(f.expiresAt);
+    ACT.createdAt = tsMs(f.createdAt);
+    ACT.error = '';
+  }catch(e){
+    ACT.loaded = true;
+    ACT.error = 'مش قادر أتأكد من حالة التفعيل — اتأكد من النت';
+  }
+  return ACT;
+}
+
+async function startActivation(){
+  if(ACT.busy) return;
+  ACT.busy = true; ACT.error = '';
+  render();
+  const wl = watchList();
+  const model = String(wl.models[0] || (D.device && D.device.model) || '').trim().slice(0, 80);
+  const gov = String(wl.govs[0] || 'cairo').slice(0, 40);
+  const code = newActCode();
+  const now = Date.now();
+  const body = { fields:{
+    code:{ stringValue: code },
+    deviceId:{ stringValue: deviceId() },
+    model:{ stringValue: model },
+    gov:{ stringValue: gov },
+    status:{ stringValue: 'pending' },
+    createdAt:{ timestampValue: new Date(now).toISOString() },
+    price:{ integerValue: String(PAY.price) },
+    plan:{ stringValue: PAY.days + 'd' }
+  }};
+  try{
+    const res = await fetch(actUrl(), { method:'PATCH', headers:{ 'content-type':'application/json' }, body: JSON.stringify(body) });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    ACT = { loaded:true, status:'pending', code:code, expiresAt:0, model:model, gov:gov, createdAt:now, busy:false, error:'' };
+    toast('الكود جاهز — حوّل المبلغ وابعته');
+  }catch(e){
+    ACT.busy = false;
+    ACT.error = 'مش قادر أسجّل الطلب دلوقتي. اتأكد من النت وجرّب تاني.';
+    toast(ACT.error);
+    render();
+    return;
+  }
+  go('#/pay');
+  render();
+  startActPolling();
+}
+
+function startActPolling(){
+  stopActPolling();
+  actTimer = setInterval(async function(){
+    const r = parseHash().name;
+    if(r !== 'pay' && r !== 'watch'){ stopActPolling(); return; }
+    const before = ACT.status + '|' + ACT.expiresAt + '|' + ACT.error;
+    await loadActivation();
+    if((ACT.status + '|' + ACT.expiresAt + '|' + ACT.error) !== before) render();
+  }, ACT_POLL_MS);
+}
+function stopActPolling(){ if(actTimer){ clearInterval(actTimer); actTimer = null; } }
+
+/* ---------- شاشة الدفع ---------- */
+function payStatusCard(){
+  if(actActive()){
+    return '<div class="card"><div class="act-chip on">' + icon('i-check') + 'المراقبة شغالة</div>' +
+      '<p class="tiny" style="margin:8px 0 0">مفعّلة لحد <b>' + esc(expDate()) + '</b> — فاضل ' + actDaysLeft() + ' يوم.</p>' +
+      '<button class="btn btn-primary" style="margin-top:12px" data-action="go" data-to="#/watch">روح للمراقبة</button></div>';
+  }
+  if(ACT.status === 'pending'){
+    return '<div class="card"><div class="act-chip wait">' + icon('i-clock') + 'مستنيين الموافقة</div>' +
+      '<p class="tiny" style="margin:8px 0 0">أول ما صاحب التطبيق يوافق، الشاشة دي بتتحدث لوحدها. لو مستعجل، دوس «حدّث الحالة».</p>' +
+      '<button class="btn btn-outline" style="margin-top:12px" data-action="act-refresh">' + icon('i-clock') + 'حدّث الحالة</button></div>';
+  }
+  if(ACT.status === 'active'){
+    return '<div class="card"><div class="act-chip">الاشتراك خلص</div>' +
+      '<p class="tiny" style="margin:8px 0 0">المراقبة قفلت يوم <b>' + esc(expDate()) + '</b>. لو عايز تكمّل، حوّل تاني وطلّع كود جديد.</p>' +
+      '<button class="btn btn-primary" style="margin-top:12px" data-action="act-start">طلّع كود تجديد</button></div>';
+  }
+  return '';
+}
+
+function screenPay(){
+  if(ACT.loaded && ACT.status === 'none' && !ACT.busy && !actAutoTried){
+    actAutoTried = true;
+    setTimeout(function(){ startActivation(); }, 30);
+  }
+  const active = actActive();
+  let head = '';
+  if(active){
+    head = '<h1>المراقبة شغالة</h1><p class="lead">مفعّلة لحد <b>' + esc(expDate()) + '</b>. مش محتاج تعمل حاجة دلوقتي.</p>';
+  }else if(ACT.status === 'pending'){
+    head = '<h1>فعّل المراقبة</h1><p class="lead">حوّل <b>' + PAY.price + ' جنيه</b> فودافون كاش، وابعت الكود اللي تحت لصاحب التطبيق. أول ما يوافق، المراقبة تفتح لوحدها.</p>';
+  }else if(ACT.status === 'active'){
+    head = '<h1>جدّد المراقبة</h1><p class="lead">الاشتراك خلص. حوّل <b>' + PAY.price + ' جنيه</b> وابعت الكود الجديد.</p>';
+  }else{
+    head = '<h1>فعّل المراقبة</h1><p class="lead">المراقبة بـ <b>' + PAY.price + ' جنيه</b> لمدة ' + PAY.days + ' يوم. باقي التطبيق مجاني.</p>';
+  }
+
+  let steps = '';
+  if(!active){
+    if(!ACT.code){
+      steps = '<div class="card">' +
+        (ACT.error
+          ? '<b>الطلب ما اتسجلش</b><p class="tiny" style="margin:6px 0 0">' + esc(ACT.error) + '</p>' +
+            '<button class="btn btn-primary" style="margin-top:12px" data-action="act-start">جرّب تاني</button>'
+          : '<b>بنجهّز كود التفعيل…</b><p class="tiny" style="margin:6px 0 0">ثانية واحدة.</p>') +
+        '</div>';
+    }else{
+      steps =
+      '<div class="card">' +
+        '<div class="pay-step"><span class="n">١</span><span class="t"><b>حوّل ' + PAY.price + ' جنيه فودافون كاش</b>' +
+          '<span class="tiny">من محفظتك، أو من أي فرع فودافون كاش.</span>' +
+          '<span class="pay-num"><b>' + esc(PAY.vfCash) + '</b>' +
+            '<button class="mini-btn" data-action="copy-vcash">' + icon('i-copy') + 'انسخ الرقم</button></span>' +
+        '</span></div>' +
+        '<div class="pay-step"><span class="n">٢</span><span class="t"><b>ابعت الكود ده لصاحب التطبيق</b>' +
+          '<span class="tiny">الكود مخصوص للجهاز ده. ابعته على واتساب بعد التحويل.</span>' +
+          '<span class="pay-code"><b>' + esc(ACT.code) + '</b>' +
+            '<button class="mini-btn" data-action="copy-code">' + icon('i-copy') + 'انسخ الكود</button></span>' +
+        '</span></div>' +
+        '<div class="pay-step"><span class="n">٣</span><span class="t"><b>استنى التفعيل</b>' +
+          '<span class="tiny">الموافقة يدوية، يعني ممكن تاخد شوية لحد ما صاحب التطبيق يشوف الرسالة. الشاشة بتتحدث لوحدها.</span>' +
+        '</span></div>' +
+      '</div>';
+    }
+  }
+
+  return flowBar('المراقبة والدفع', '#/watch') +
+  '<main class="screen">' +
+    head +
+    steps +
+    payStatusCard() +
+    '<div class="note">' + icon('i-info') +
+      '<div>التحويل بيتم على رقم فودافون كاش بتاع صاحب التطبيق. التطبيق مش بيخصم منك حاجة لوحده، ومفيش أي بيانات دفع بتتخزن جوه التطبيق.</div></div>' +
+  '</main>';
+}
+
+/* ---------- قفل شاشة المراقبة ---------- */
+function screenWatchLocked(){
+  let statusCard = '';
+  if(ACT.status === 'pending'){
+    statusCard = '<div class="card"><div class="act-chip wait">' + icon('i-clock') + 'مستنيين الموافقة</div>' +
+      '<p class="tiny" style="margin:8px 0 0">كود التفعيل بتاعك: <b style="direction:ltr;display:inline-block">' + esc(ACT.code) + '</b></p>' +
+      '<button class="btn btn-primary" style="margin-top:12px" data-action="go" data-to="#/pay">متابعة التفعيل</button></div>';
+  }else if(ACT.status === 'active'){
+    statusCard = '<div class="card"><div class="act-chip">الاشتراك خلص</div>' +
+      '<p class="tiny" style="margin:8px 0 0">المراقبة قفلت يوم <b>' + esc(expDate()) + '</b>.</p>' +
+      '<button class="btn btn-primary" style="margin-top:12px" data-action="act-start">جدّد ' + PAY.days + ' يوم بـ ' + PAY.price + ' جنيه</button></div>';
+  }else{
+    statusCard = '<button class="btn btn-primary" data-action="act-start">' + icon('i-radar') + 'فعّل المراقبة — ' + PAY.price + ' جنيه</button>';
+  }
+  return flowBar('راقب الإعلانات', '#/') +
+  '<main class="screen">' +
+    '<h1>راقب الإعلانات</h1>' +
+    '<p class="lead">بنشوف إعلانات المستعمل في محافظاتك وندوّر على موديل موبايلك. المراقبة بـ <b>' + PAY.price + ' جنيه</b> لمدة ' + PAY.days + ' يوم.</p>' +
+    '<div class="card"><b>ليه المراقبة بفلوس والتطبيق مجاني؟</b>' +
+      '<p class="tiny" style="margin:6px 0 0">التجهيز وورقة البلاغ وسعر المستعمل كلهم ببلاش ومش محتاجين أي حاجة. اللي بفلوس هو إننا نلف على إعلانات المستعمل كل يوم ونجهّز النتايج — ده شغل بيشتغل ٢٤ ساعة.</p></div>' +
+    statusCard +
+    (ACT.error ? '<p class="tiny" style="color:var(--danger);margin-top:10px">' + esc(ACT.error) + '</p>' : '') +
+  '</main>';
+}
+
+/* =========================================================
+   صفحة الإدارة — للمالك بس (جوجل)
+   ========================================================= */
+let ADM = { state:'idle', user:'', list:[], error:'', busy:'' };
+let FBMOD = null;
+let admStarted = false;
+
+async function fbAdmin(){
+  if(FBMOD) return FBMOD;
+  const appMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+  const authMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+  const fsMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
+  const app = appMod.initializeApp({ apiKey: FB.apiKey, authDomain: 'regja3.firebaseapp.com', projectId: FB.projectId }, 'regja3admin');
+  FBMOD = { app:app, auth:authMod.getAuth(app), db:fsMod.getFirestore(app), a:authMod, f:fsMod };
+  return FBMOD;
+}
+
+async function adminBoot(){
+  if(admStarted) return;
+  admStarted = true;
+  ADM.state = 'loading';
+  try{
+    const m = await fbAdmin();
+    try{ await m.a.getRedirectResult(m.auth); }catch(e){}
+    m.a.onAuthStateChanged(m.auth, function(u){
+      if(!u){ ADM.state = 'signedout'; ADM.user = ''; render(); return; }
+      ADM.user = u.email || '';
+      if(String(ADM.user).toLowerCase() !== String(PAY.adminEmail).toLowerCase()){
+        ADM.state = 'wrong'; render(); return;
+      }
+      ADM.state = 'in';
+      adminLoad();
+    });
+    if(!m.a.currentUser){
+      setTimeout(function(){
+        if(ADM.state === 'loading'){ ADM.state = 'signedout'; render(); }
+      }, 3000);
+    }
+  }catch(e){
+    ADM.state = 'error';
+    ADM.error = 'مش قادر أحمّل صفحة الإدارة (' + ((e && e.message) || e) + ')';
+    render();
+  }
+}
+
+async function adminSignIn(){
+  ADM.error = '';
+  ADM.state = 'signing';
+  render();
+  try{
+    const m = await fbAdmin();
+    const provider = new m.a.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt:'select_account' });
+    await m.a.signInWithPopup(m.auth, provider);
+  }catch(e){
+    const code = (e && e.code) || '';
+    if(code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment' || code === 'auth/cancelled-popup-request'){
+      try{
+        const m2 = await fbAdmin();
+        await m2.a.signInWithRedirect(m2.auth, new m2.a.GoogleAuthProvider());
+        return;
+      }catch(e2){}
+    }
+    if(code === 'auth/popup-closed-by-user'){ ADM.state = 'signedout'; render(); return; }
+    ADM.state = 'signedout';
+    ADM.error = 'الدخول ما تمّش (' + (code || (e && e.message) || e) + ')';
+    render();
+  }
+}
+
+async function adminSignOut(){
+  try{ const m = await fbAdmin(); await m.a.signOut(m.auth); }catch(e){}
+  ADM.state = 'signedout'; ADM.user = ''; ADM.list = []; ADM.error = '';
+  render();
+}
+
+async function adminLoad(){
+  ADM.busy = 'load'; render();
+  try{
+    const m = FBMOD;
+    const snap = await m.f.getDocs(m.f.collection(m.db, 'activations'));
+    const rows = [];
+    snap.forEach(function(d){
+      const x = d.data() || {};
+      rows.push({
+        id: d.id,
+        code: x.code || '',
+        model: x.model || '',
+        gov: x.gov || '',
+        status: x.status || '',
+        deviceId: x.deviceId || d.id,
+        createdMs: (x.createdAt && x.createdAt.toMillis) ? x.createdAt.toMillis() : 0,
+        expiresMs: (x.expiresAt && x.expiresAt.toMillis) ? x.expiresAt.toMillis() : 0
+      });
+    });
+    rows.sort(function(a, b){
+      const pa = a.status === 'pending' ? 0 : 1, pb = b.status === 'pending' ? 0 : 1;
+      if(pa !== pb) return pa - pb;
+      return b.createdMs - a.createdMs;
+    });
+    ADM.list = rows; ADM.busy = ''; ADM.error = '';
+  }catch(e){
+    ADM.busy = '';
+    ADM.error = 'مش قادر أجيب الطلبات (' + ((e && (e.code || e.message)) || e) + ')';
+  }
+  render();
+}
+
+async function adminApprove(id){
+  if(ADM.busy) return;
+  ADM.busy = id; ADM.error = '';
+  render();
+  try{
+    const m = FBMOD;
+    await m.f.updateDoc(m.f.doc(m.db, 'activations', id), {
+      status: 'active',
+      expiresAt: m.f.Timestamp.fromMillis(Date.now() + PAY.days * 86400000),
+      approvedAt: m.f.serverTimestamp(),
+      approvedBy: ADM.user
+    });
+    ADM.busy = '';
+    toast('اتفعّل ' + PAY.days + ' يوم');
+    await adminLoad();
+  }catch(e){
+    ADM.busy = '';
+    ADM.error = 'مش قادر أوافق (' + ((e && (e.code || e.message)) || e) + ')';
+    render();
+  }
+}
+
+function adminRow(r){
+  const pend = r.status === 'pending';
+  let chip = '<span class="act-chip">منتهي</span>';
+  if(pend) chip = '<span class="act-chip wait">مستني موافقة</span>';
+  else if(r.expiresMs > Date.now()) chip = '<span class="act-chip on">' + icon('i-check') + 'شغال لحد ' + esc(fmtDate(r.expiresMs)) + '</span>';
+  const govTxt = r.gov ? govName(r.gov) : 'محافظة مش مكتوبة';
+  return '<div class="adm-row">' +
+    '<div class="top"><span class="code">' + esc(r.code || '—') + '</span>' + chip + '</div>' +
+    '<p class="tiny" style="margin:7px 0 0">' + esc(r.model || 'موديل مش مكتوب') + ' · ' + esc(govTxt) + '</p>' +
+    '<p class="tiny" style="margin:2px 0 0">' + (r.createdMs ? esc(relTime(new Date(r.createdMs).toISOString())) : '—') +
+      ' · جهاز ' + esc(String(r.deviceId).slice(0, 8)) + '</p>' +
+    (pend ? '<button class="btn btn-primary btn-sm" style="margin-top:10px" data-action="adm-approve" data-id="' + esc(r.id) + '">' +
+      (ADM.busy === r.id ? 'بنجهّز…' : 'موافق — ' + PAY.days + ' يوم') + '</button>' : '') +
+  '</div>';
+}
+
+function screenAdmin(){
+  if(ADM.state === 'idle'){ setTimeout(adminBoot, 0); }
+  const bar = flowBar('إدارة الاشتراكات', '#/');
+  let body = '';
+  if(ADM.state === 'idle' || ADM.state === 'loading' || ADM.state === 'signing'){
+    body = '<div class="card"><b>بنجهّز صفحة الإدارة…</b><p class="tiny" style="margin:6px 0 0">ثانية واحدة.</p></div>';
+  }else if(ADM.state === 'signedout'){
+    body = '<div class="card"><b>الصفحة دي للمالك بس</b>' +
+      '<p class="tiny" style="margin:6px 0 12px">سجّل دخول بحساب جوجل اللي عليه التطبيق، وهتشوف طلبات التفعيل اللي مستنية موافقة.</p>' +
+      '<button class="btn btn-primary" data-action="adm-signin">تسجيل الدخول بجوجل</button>' +
+      (ADM.error ? '<p class="tiny" style="color:var(--danger);margin-top:10px">' + esc(ADM.error) + '</p>' : '') +
+    '</div>';
+  }else if(ADM.state === 'wrong'){
+    body = '<div class="card"><b>الحساب ده مش المالك</b>' +
+      '<p class="tiny" style="margin:6px 0 12px">داخل بـ ' + esc(ADM.user) + '. الصفحة دي بتفتح لـ ' + esc(PAY.adminEmail) + ' بس.</p>' +
+      '<button class="btn btn-outline" data-action="adm-signout">تسجيل الخروج</button></div>';
+  }else if(ADM.state === 'error'){
+    body = '<div class="card"><b>فيه مشكلة</b><p class="tiny" style="margin:6px 0 0">' + esc(ADM.error) + '</p></div>';
+  }else{
+    const pend = ADM.list.filter(function(r){ return r.status === 'pending'; });
+    const rest = ADM.list.filter(function(r){ return r.status !== 'pending'; });
+    body = '<div class="status ok"><span class="dot"></span><div class="txt"><b>' + pend.length + ' طلب مستني موافقة</b><span>' + esc(ADM.user) + '</span></div>' +
+        '<button class="act" data-action="adm-signout">خروج</button></div>' +
+      '<div style="height:12px"></div>' +
+      (ADM.error ? '<p class="tiny" style="color:var(--danger)">' + esc(ADM.error) + '</p>' : '') +
+      (ADM.list.length ? '' : '<div class="empty">' + icon('i-clock') + '<b>مفيش طلبات لسه</b><p>أول ما حد يبدأ مراقبة، الكود بتاعه هيظهر هنا.</p></div>') +
+      pend.map(adminRow).join('') +
+      (rest.length ? '<div class="wl-head" style="margin-top:18px">متفعّل قبل كده</div>' + rest.slice(0, 20).map(adminRow).join('') : '');
+  }
+  return bar + '<main class="screen">' +
+    '<h1>إدارة الاشتراكات</h1>' +
+    '<p class="lead">الطلبات اللي جاية من التطبيق. دوس «موافق» بعد ما تتأكد إن التحويل وصلك.</p>' +
+    body +
+  '</main>';
+}
+
 const VAPID_PUBLIC = 'BAFcYlcw-E-BpXJnYMrYzZMp2m1cCJg7b2V7BpR82u8gUqBAH6d7lwDsz7QLubZc200qOdt8oS748wtsPW7jiA';
 const SUBS_KEY = 'regja3_subs_v1';
 const LASTVISIT_KEY = 'regja3_lastvisit_v1';
@@ -2345,5 +2796,15 @@ window.addEventListener('hashchange', function(){ showInfo = false; render(); })
   if(!location.hash) location.hash = '#/';
   render();
   try{ refreshBadge(); }catch(e){}
+  loadActivation().then(function(){
+    render();
+    actWasActive = actActive();
+    if(ACT.status === 'pending') startActPolling();
+  }).catch(function(){});
+  setInterval(function(){
+    const now = actActive();
+    if(actWasActive && !now){ actWasActive = now; render(); }
+    else actWasActive = now;
+  }, 60000);
 })();
 </script></body></html>

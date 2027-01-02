@@ -1,0 +1,61 @@
+rules_version = '2';
+
+// رجعه — قواعد قاعدة البيانات
+// - activations: التطبيق يقدر يعمل طلب «مستني» بس، ومحدش يقدر يفعّله غير المالك.
+// - fbads: قراءة بس (بيتكتب من GitHub Actions بحساب الخدمة).
+// - watches: اشتراكات الإشعارات (إنشاء/تحديث بشكل محدود).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'mhmuod111111@gmail.com';
+    }
+
+    // الطلب اللي التطبيق مسموح يكتبه: pending، من غير أي تاريخ تفعيل
+    function pendingOnly(d) {
+      return d.status == 'pending'
+        && !('expiresAt' in d)
+        && !('approvedAt' in d)
+        && !('approvedBy' in d)
+        && d.keys().hasOnly(['code', 'deviceId', 'model', 'gov', 'status', 'createdAt', 'price', 'plan'])
+        && d.code is string && d.code.matches('^[A-Z0-9]{3}-[A-Z0-9]{3}$')
+        && d.deviceId is string && d.deviceId.size() >= 16 && d.deviceId.size() <= 64
+        && d.model is string && d.model.size() <= 80
+        && d.gov is string && d.gov.size() <= 40
+        && d.price is int
+        && d.plan is string && d.plan.size() <= 8
+        && d.createdAt is timestamp
+        && d.createdAt > request.time - duration.value(24, 'h')
+        && d.createdAt < request.time + duration.value(1, 'h');
+    }
+
+    match /activations/{deviceId} {
+      // التطبيق بيقرا تفعيل الجهاز بتاعه هو بس (بالـ id)، مش بيلف على الجدول
+      allow get: if true;
+      allow list: if isOwner();
+      allow create: if pendingOnly(request.resource.data)
+                    && request.resource.data.deviceId == deviceId;
+      // المالك بس هو اللي بيحوّل الطلب لـ active ويحدد expiresAt
+      allow update: if isOwner()
+                    || (pendingOnly(request.resource.data)
+                        && request.resource.data.deviceId == deviceId);
+      allow delete: if isOwner();
+    }
+
+    match /fbads/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /watches/{docId} {
+      allow read: if false;
+      allow create, update: if request.resource.data.keys().hasOnly(['model', 'gov', 'endpoint', 'p256dh', 'auth', 'createdAt', 'active'])
+        && request.resource.data.model is string && request.resource.data.model.size() <= 80
+        && request.resource.data.gov is string && request.resource.data.gov.size() <= 40
+        && request.resource.data.endpoint is string && request.resource.data.endpoint.size() <= 500
+        && request.resource.data.createdAt is timestamp;
+    }
+  }
+}
