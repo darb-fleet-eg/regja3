@@ -44,6 +44,21 @@ service cloud.firestore {
       allow delete: if isOwner();
     }
 
+    // فهرس الأكواد: بيخلي أي متصفح يستعيد التفعيل بالكود من غير ما يلف على الجدول
+    match /codes/{code} {
+      allow get: if true;
+      allow list: if isOwner();
+      allow create: if !exists()
+        && code.matches('^[A-Z0-9]{3}-[A-Z0-9]{3}$')
+        && request.resource.data.keys().hasOnly(['deviceId', 'createdAt'])
+        && request.resource.data.deviceId is string
+        && request.resource.data.deviceId.size() >= 16 && request.resource.data.deviceId.size() <= 64
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.createdAt > request.time - duration.value(24, 'h')
+        && request.resource.data.createdAt < request.time + duration.value(1, 'h');
+      allow update, delete: if isOwner();
+    }
+
     match /fbads/{docId} {
       allow read: if true;
       allow write: if false;

@@ -512,6 +512,8 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(
 .pay-num b{font-size:22px;font-weight:700;direction:ltr;letter-spacing:.6px;font-variant-numeric:tabular-nums;color:#0A4A42}
 .pay-code{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#FDF6E7;border:1px dashed #E0C68C;border-radius:14px;padding:12px 14px;margin-top:10px}
 .pay-code b{font-size:23px;font-weight:700;direction:ltr;letter-spacing:2px;color:#6B4A00}
+.code-input{display:block;width:100%;margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-size:20px;font-weight:700;letter-spacing:2px;text-align:center;text-transform:uppercase}
+.code-input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(13,92,82,.12)}
 .mini-btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--primary);background:#fff;border:1px solid var(--line);border-radius:11px;padding:7px 11px;flex:none}
 .mini-btn svg{width:15px;height:15px}
 .mini-btn:active{background:#F3F6F7}
@@ -719,6 +721,7 @@ function parseHash(){
   if(p[0] === 'subs') return { name:'subs' };
   if(p[0] === 'ready') return { name:'ready' };
   if(p[0] === 'pay') return { name:'pay' };
+  if(p[0] === 'restore') return { name:'restore' };
   if(p[0] === 'admin') return { name:'admin' };
   return { name:'home' };
 }
@@ -738,6 +741,7 @@ function render(){
   else if(r.name === 'subs') html = screenSubs();
   else if(r.name === 'ready') html = screenReady();
   else if(r.name === 'pay') html = screenPay();
+  else if(r.name === 'restore') html = screenRestore();
   else if(r.name === 'admin') html = screenAdmin();
   else html = screenHome();
   const app = document.getElementById('app');
@@ -1189,6 +1193,7 @@ document.addEventListener('click', function(e){
     return;
   }
   if(act === 'act-start'){ startActivation(); return; }
+  if(act === 'restore-go'){ const el = document.getElementById('restoreCode'); restoreByCode(el ? el.value : ''); return; }
   if(act === 'act-refresh'){
     ACT.error = '';
     loadActivation().then(function(){
@@ -1856,6 +1861,10 @@ async function startActivation(){
   try{
     const res = await fetch(actUrl(), { method:'PATCH', headers:{ 'content-type':'application/json' }, body: JSON.stringify(body) });
     if(!res.ok) throw new Error('HTTP ' + res.status);
+    // فهرس الأكواد: يخلي أي متصفح تاني يقدر يستعيد التفعيل بالكود
+    const cbody = { fields:{ deviceId:{ stringValue: deviceId() }, createdAt:{ timestampValue: new Date(now).toISOString() } } };
+    const cres = await fetch(codeUrl(code), { method:'PATCH', headers:{ 'content-type':'application/json' }, body: JSON.stringify(cbody) });
+    if(!cres.ok) throw new Error('code HTTP ' + cres.status);
     ACT = { loaded:true, status:'pending', code:code, expiresAt:0, model:model, gov:gov, createdAt:now, busy:false, error:'' };
     toast('الكود جاهز — حوّل المبلغ وابعته');
   }catch(e){
@@ -1881,6 +1890,78 @@ function startActPolling(){
   }, ACT_POLL_MS);
 }
 function stopActPolling(){ if(actTimer){ clearInterval(actTimer); actTimer = null; } }
+
+/* ---------- استعادة التفعيل بكود ---------- */
+function codeUrl(code){
+  return 'https://firestore.googleapis.com/v1/projects/' + FB.projectId +
+    '/databases/(default)/documents/codes/' + encodeURIComponent(code) + '?key=' + FB.apiKey;
+}
+function normCode(v){
+  let x = String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if(x.length === 6) x = x.slice(0, 3) + '-' + x.slice(3);
+  return x;
+}
+async function restoreByCode(raw){
+  const code = normCode(raw);
+  const msg = document.getElementById('restoreMsg');
+  const say = function(t, bad){ if(msg){ msg.textContent = t; msg.style.color = bad ? 'var(--danger)' : 'var(--primary)'; } };
+  if(!/^[A-Z0-9]{3}-[A-Z0-9]{3}$/.test(code)){ say('الكود شكله مش مظبوط — ٦ حروف وأرقام زي ABC-123', true); return; }
+  say('بندوّر على الكود…');
+  let device = '';
+  try{
+    const r = await fetch(codeUrl(code) + '&t=' + Date.now(), { cache:'no-store' });
+    if(r.status === 404){ say('الكود ده مش موجود. اتأكد من الحروف والأرقام وجرّب تاني.', true); return; }
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    device = (j.fields && j.fields.deviceId && j.fields.deviceId.stringValue) || '';
+    if(!device) throw new Error('bad code doc');
+  }catch(e){ say('مش قادر أدوّر على الكود دلوقتي — اتأكد من النت', true); return; }
+  try{
+    const r2 = await fetch('https://firestore.googleapis.com/v1/projects/' + FB.projectId +
+      '/databases/(default)/documents/activations/' + encodeURIComponent(device) + '?key=' + FB.apiKey + '&t=' + Date.now(), { cache:'no-store' });
+    if(r2.status === 404){ say('الكود ده مش مربوط بتفعيل. كلّم صاحب التطبيق.', true); return; }
+    if(!r2.ok) throw new Error('HTTP ' + r2.status);
+    const j2 = await r2.json();
+    const f = j2.fields || {};
+    const g = function(k){ return (f[k] && f[k].stringValue) ? f[k].stringValue : ''; };
+    const status = g('status');
+    const exp = tsMs(f.expiresAt);
+    if(status === 'active' && exp > Date.now()){
+      try{ localStorage.setItem(ACT_DEV_KEY, device); }catch(e){}
+      await loadActivation();
+      say('تم — المراقبة اتفتحت لحد ' + fmtDate(exp));
+      toast('المراقبة اتفتحت لحد ' + fmtDate(exp));
+      setTimeout(function(){ go('#/watch'); }, 900);
+      return;
+    }
+    if(status === 'pending'){
+      try{ localStorage.setItem(ACT_DEV_KEY, device); }catch(e){}
+      await loadActivation();
+      say('الكود ده لسه مستني موافقة صاحب التطبيق. هنفتح المراقبة أول ما يوافق.');
+      return;
+    }
+    if(status === 'active' && exp && exp <= Date.now()){
+      say('الكود ده كان شغال لحد ' + fmtDate(exp) + ' وخلص. محتاج تجديد.', true);
+      return;
+    }
+    say('الكود ده مش مفعّل. كلّم صاحب التطبيق.', true);
+  }catch(e){ say('مش قادر أقرا التفعيل دلوقتي — جرّب تاني', true); }
+}
+
+function screenRestore(){
+  return flowBar('استعادة التفعيل', '#/watch') +
+  '<main class="screen">' +
+    '<h1>عندك كود؟</h1>' +
+    '<p class="lead">لو فعّلت المراقبة قبل كده على متصفح تاني أو بعد ما مسحت بيانات المتصفح، اكتب الكود اللي خدته. هنفتح نفس الاشتراك بالتاريخ المتبقي من غير ما تدفع تاني.</p>' +
+    '<div class="card">' +
+      '<label class="tiny" for="restoreCode">كود التفعيل</label>' +
+      '<input id="restoreCode" class="code-input" placeholder="ABC-123" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr">' +
+      '<button class="btn btn-primary" style="margin-top:12px" data-action="restore-go">افتح المراقبة</button>' +
+      '<p id="restoreMsg" class="tiny" style="margin:10px 0 0"></p>' +
+    '</div>' +
+    '<p class="tiny" style="text-align:center;margin-top:16px">الكود بيظهر في شاشة الدفع بعد أول تحويل. لو مش لاقيه، كلّم صاحب التطبيق وهو يبعتهولك من صفحة الإدارة.</p>' +
+  '</main>';
+}
 
 /* ---------- شاشة الدفع ---------- */
 function payStatusCard(){
@@ -1980,6 +2061,7 @@ function screenWatchLocked(){
       '<p class="tiny" style="margin:6px 0 0">التجهيز وورقة البلاغ وسعر المستعمل كلهم ببلاش ومش محتاجين أي حاجة. اللي بفلوس هو إننا نلف على إعلانات المستعمل كل يوم ونجهّز النتايج — ده شغل بيشتغل ٢٤ ساعة.</p></div>' +
     statusCard +
     (ACT.error ? '<p class="tiny" style="color:var(--danger);margin-top:10px">' + esc(ACT.error) + '</p>' : '') +
+    '<p class="tiny" style="text-align:center;margin-top:14px"><a href="#/restore">عندك كود تفعيل؟</a></p>' +
   '</main>';
 }
 
