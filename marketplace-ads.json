@@ -1,1202 +1,824 @@
 {
- "updatedAt": "2027-01-02T12:07:57.872Z",
+ "updatedAt": "2027-01-02T13:10:21.897Z",
  "ads": [
   {
-   "id": "1522788693157072",
-   "title": "🔥 للبيع موبايل Infinix Hot 10S 🔥",
-   "price": 2500,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/1522788693157072/",
+   "id": "1090606920672246",
+   "title": "موبايل نوبيا a 76 5g",
+   "price": 8600,
+   "gov": "suez",
+   "url": "https://www.facebook.com/marketplace/item/1090606920672246/",
    "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
+   "firstSeen": "2027-01-02T13:05:00.000Z"
   },
   {
-   "id": "1956443069118183",
-   "title": "موبايل ريلمي c71 حالة ممتازة",
-   "price": 6500,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/1956443069118183/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1034703635825692",
-   "title": "موبايل M-Hores",
-   "price": null,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/1034703635825692/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1791851302277776",
-   "title": "موبايل لاڤا بالعجمى",
-   "price": 200,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/1791851302277776/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2079452812760438",
-   "title": "موبايل سامسونج جلاكسي A16",
-   "price": 111,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/2079452812760438/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1094591580310877",
-   "title": "موبايل هواوي نوفا 7i نسخه 128 والرامه 8",
-   "price": null,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/1094591580310877/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1879926356454261",
-   "title": "موبايل سامسونج A57",
-   "price": 17000,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/1879926356454261/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1547263927546474",
-   "title": "موبايل انفنكس نوت 8",
-   "price": 3000,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/1547263927546474/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1632777251933301",
-   "title": "موبايل سامسونج للبيع A52",
-   "price": 6600,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/1632777251933301/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2347811939123473",
-   "title": "موبايل Honor 200 512/12",
-   "price": 19000,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/2347811939123473/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1653027549416903",
-   "title": "📱 للبيع موبايل Samsung Galaxy S Duos 2 🔹 شريحتين اتصال. 🔹 شاشة 4 بوصة. 🔹 كاميرا 5 ميجابكسل. 🔹",
-   "price": 800,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/1653027549416903/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1886602432722243",
-   "title": "موبايل oppo A3s",
-   "price": 2700,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/1886602432722243/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1168511572623367",
-   "title": "موبايل",
-   "price": 13000,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/1168511572623367/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2195868627678701",
-   "title": "موبايل هواوي y9",
-   "price": 1100,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/2195868627678701/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2444190442990638",
-   "title": "موبايل سامسونج A33(5)G",
-   "price": 6500,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/2444190442990638/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2243059026486760",
-   "title": "موبايل نوكيا 6630 صناعه فنلندي ( الهمر ) بحاله مميزه ونادره جداً",
-   "price": null,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/2243059026486760/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1903560250833443",
-   "title": "موبايل لينوفو",
-   "price": 500,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/1903560250833443/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1422150993123408",
-   "title": "موبايل A57",
-   "price": 26500,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/1422150993123408/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1142751548666978",
-   "title": "موبايل",
-   "price": 550,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/1142751548666978/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1118015427716471",
-   "title": "💣 مفيش منافسة... ريلمي C71 هو أقوى وأفضل موبايل في فئته 🔥💥 128/6+12💥بطاريه عملاقه 6000 امبير",
-   "price": 1,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/1118015427716471/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "4531486467092678",
-   "title": "موبايل سامسونج a21s",
-   "price": 2700,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/4531486467092678/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1110087812092141",
-   "title": "موبايل اوبوهA58 مساحه 128 رامات 8+8",
-   "price": 5850,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/1110087812092141/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1857893262090169",
-   "title": "موبايل اوبوA3x مساحه 128 رامات 8",
-   "price": 5850,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/1857893262090169/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1039276422215425",
-   "title": "موبايل، سامسونج b315 تقفيل فتنامي",
-   "price": 690,
-   "gov": "alexandria",
-   "url": "https://www.facebook.com/marketplace/item/1039276422215425/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1864739664443752",
-   "title": "للبيع موبايل Redmi Note 8 (64 جيجا)",
-   "price": 2500,
-   "gov": "tanta",
-   "url": "https://www.facebook.com/marketplace/item/1864739664443752/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2115120976557834",
-   "title": "موبايل realm C51 للبيع كسر الكسر زيرو رامات 4 مساحه 128",
-   "price": 5000,
-   "gov": "tanta",
-   "url": "https://www.facebook.com/marketplace/item/2115120976557834/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "41326861280291408",
-   "title": "موبايل",
-   "price": 3500,
-   "gov": "tanta",
-   "url": "https://www.facebook.com/marketplace/item/41326861280291408/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2360416718152180",
-   "title": "موبايل",
-   "price": 8200,
-   "gov": "tanta",
-   "url": "https://www.facebook.com/marketplace/item/2360416718152180/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1516849217082601",
-   "title": "موبايل",
-   "price": 5000,
-   "gov": "tanta",
-   "url": "https://www.facebook.com/marketplace/item/1516849217082601/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1136725255621799",
-   "title": "موبايل 11 برو ماكس",
-   "price": 22000,
-   "gov": "tanta",
-   "url": "https://www.facebook.com/marketplace/item/1136725255621799/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "3663967793784961",
-   "title": "موبايل/ هاتف",
-   "price": 8500,
-   "gov": "tanta",
-   "url": "https://www.facebook.com/marketplace/item/3663967793784961/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "4769406743341855",
-   "title": "موبايل موتوريلا جي ٣٥ 5g",
-   "price": 8500,
-   "gov": "tanta",
-   "url": "https://www.facebook.com/marketplace/item/4769406743341855/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1032869802800094",
-   "title": "[٢٥/‏١٢ ٧:١٠ م] آخر فرصة لامتلاك موبايل أحلامك بسعر خيالي ع سامسونج نوت 26 الترا 💥💥💥💥💥💥💥💥💥",
-   "price": 2500,
-   "gov": "tanta",
-   "url": "https://www.facebook.com/marketplace/item/1032869802800094/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2751714058595119",
-   "title": "موبايل نوكيا قابل للطي",
-   "price": 7,
-   "gov": "tanta",
-   "url": "https://www.facebook.com/marketplace/item/2751714058595119/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "3059504471066639",
-   "title": "موبايل سامسونج j7 2016مستعمل يحالة جيدة لم يفتح من قبل ١٦رام٢",
-   "price": null,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/3059504471066639/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1078640348579981",
-   "title": "موبايل",
-   "price": 1800,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/1078640348579981/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1749493563242002",
-   "title": "موبايل هواوي Y7 2018 (فاصل - مفتوح للبيع تقطيع)",
-   "price": 400,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/1749493563242002/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1531569998856934",
-   "title": "Realme c5",
+   "id": "1670416297313705",
+   "title": "موبايل سامسونج اي 6 بلس",
    "price": 1500,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/1531569998856934/",
+   "gov": "suez",
+   "url": "https://www.facebook.com/marketplace/item/1670416297313705/",
    "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
+   "firstSeen": "2027-01-02T13:05:00.000Z"
   },
   {
-   "id": "2574444589701908",
-   "title": "موبايل سامسونج j4",
-   "price": 1400,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/2574444589701908/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2164761137739222",
-   "title": "موبايل اوبو ايه 74",
-   "price": 2800,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/2164761137739222/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1077531181412551",
-   "title": "موبايل ريلمي c1",
-   "price": 1800,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/1077531181412551/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1711999677289823",
-   "title": "هاتف رينو ١٥ 5g",
-   "price": 33000,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/1711999677289823/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2216605082584490",
-   "title": "موبايل",
-   "price": 80,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/2216605082584490/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "4604155683188411",
-   "title": "🚨 فرصة حلوة للي بيدور على موبايل بسعر اقتصادي! 🚨 📱 OPPO F11 للبيع",
-   "price": null,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/4604155683188411/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1086813210605520",
-   "title": "موبايل",
-   "price": 500,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/1086813210605520/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1841558070407060",
-   "title": "ايفون ١٣ بروماكس",
-   "price": 30000,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/1841558070407060/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "945768458612226",
-   "title": "موبايل بسعؤ لقطه ممنوع الفصال منعا للإحراج",
-   "price": 2100,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/945768458612226/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1220144220908346",
-   "title": "رينو 7z 5g",
-   "price": 38,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/1220144220908346/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1878835969820094",
-   "title": "ريدمي نوت 7زيرو 4/64",
-   "price": 3800,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/1878835969820094/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "3050572278634181",
-   "title": "موبايل كويس واستخدامه جيد جدا",
-   "price": 2350,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/3050572278634181/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1810784816686791",
-   "title": "ريلمي C21y",
-   "price": 2600,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/1810784816686791/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1151376947693244",
-   "title": "موبايل سامسونج جلاكسي A33 5G",
-   "price": 5500,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/1151376947693244/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2269183276970055",
-   "title": "للبيع موبايل OPPO A6x 4/64 برشام",
-   "price": 9250,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/2269183276970055/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "30123528017239379",
-   "title": "MI 11T",
-   "price": 9000,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/30123528017239379/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2467345567133633",
-   "title": "موبايل سامسونج A41",
-   "price": 2900,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/2467345567133633/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1061734503635702",
-   "title": "Redmi A9",
-   "price": 2000,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/1061734503635702/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1513876524046671",
-   "title": "ريدمي نوت 8مساحه 64رام 4",
-   "price": 3500,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/1513876524046671/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "3066147253759829",
-   "title": "مايك وايرلس احترافي، 2 مايك + علبة شحن بيشتغل على موبايل أندرويد وآيفون وكاميرا",
-   "price": 4500,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/3066147253759829/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1493942248785672",
-   "title": "موبايل سمارت 20 بولاريس تيتانيوم ال سي دي 6.78 بوصة ورام 4GB وسعة 128 GB وكاميرا 8 ميجابكسل مقاوم لل",
-   "price": 8880,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/1493942248785672/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "29946149391692003",
-   "title": "موبايل اوبو رينو 2f",
-   "price": 7000,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/29946149391692003/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1437909548398870",
-   "title": "موبايل+",
-   "price": 1000,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/1437909548398870/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2097773450934640",
-   "title": "موبايل Xiaomi Mi 11 Lite 5G Ne موبايل شاومي ١١ لايت",
-   "price": 6500,
-   "gov": "mansoura",
-   "url": "https://www.facebook.com/marketplace/item/2097773450934640/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1917341539442881",
-   "title": "موبايل Realme Note 60x",
-   "price": 3000,
-   "gov": "zagazig",
-   "url": "https://www.facebook.com/marketplace/item/1917341539442881/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1163480359822347",
-   "title": "موبايل samsung a15",
-   "price": 5000,
-   "gov": "zagazig",
-   "url": "https://www.facebook.com/marketplace/item/1163480359822347/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1728686775587583",
-   "title": "موبايل سامسونج a21s",
-   "price": 3000,
-   "gov": "zagazig",
-   "url": "https://www.facebook.com/marketplace/item/1728686775587583/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1706331567795981",
-   "title": "موبايل سامسونج رامات 2 مساحه 16",
-   "price": 500,
-   "gov": "zagazig",
-   "url": "https://www.facebook.com/marketplace/item/1706331567795981/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1132886389751995",
-   "title": "موبايل نوكيا قابل للطي",
-   "price": 8,
-   "gov": "zagazig",
-   "url": "https://www.facebook.com/marketplace/item/1132886389751995/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1524794336503670",
-   "title": "موبايل اوبو رينو 12 f 5G",
-   "price": 1,
-   "gov": "zagazig",
-   "url": "https://www.facebook.com/marketplace/item/1524794336503670/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1518046450420656",
-   "title": "موبايل عملي بتصميم كلاسيكي بسيط وسهل الاستخدام",
-   "price": 8,
-   "gov": "zagazig",
-   "url": "https://www.facebook.com/marketplace/item/1518046450420656/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1523458106563906",
-   "title": "شاحن موبايل",
-   "price": 800,
-   "gov": "zagazig",
-   "url": "https://www.facebook.com/marketplace/item/1523458106563906/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2626930747819431",
-   "title": "موبايل انفنكس هوت i10",
-   "price": 8500,
-   "gov": "zagazig",
-   "url": "https://www.facebook.com/marketplace/item/2626930747819431/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1131149653305852",
-   "title": "موبايل ابو1كاي",
-   "price": 1100,
-   "gov": "zagazig",
-   "url": "https://www.facebook.com/marketplace/item/1131149653305852/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1939881973720881",
-   "title": "موبايل",
-   "price": 500,
-   "gov": "zagazig",
-   "url": "https://www.facebook.com/marketplace/item/1939881973720881/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1563699452365928",
-   "title": "موبايل سامسونج A37",
-   "price": 18000,
-   "gov": "zagazig",
-   "url": "https://www.facebook.com/marketplace/item/1563699452365928/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2250600192499620",
-   "title": "موبايل شاومي ريدمي نوت 15 5 G الموبايل كسر كسر الزيرو لسا ف الضمان الموبايل استعمالي انا الشخصي",
-   "price": 16500,
-   "gov": "zagazig",
-   "url": "https://www.facebook.com/marketplace/item/2250600192499620/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1183072214631438",
-   "title": "موبايل سامسونج زراير بالكرتونه والشاحن",
-   "price": 450,
-   "gov": "zagazig",
-   "url": "https://www.facebook.com/marketplace/item/1183072214631438/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1222964334018017",
-   "title": "موبايل نوكيا اصلى",
-   "price": 400,
-   "gov": "zagazig",
-   "url": "https://www.facebook.com/marketplace/item/1222964334018017/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1493962568981828",
-   "title": "موبايل ڤيڤو واي 21",
-   "price": 14,
-   "gov": "portsaid",
-   "url": "https://www.facebook.com/marketplace/item/1493962568981828/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1160862856361314",
-   "title": "موبايل اوبو a 87",
+   "id": "1718604853237896",
+   "title": "موبايل ريلمى 12 5g",
    "price": 10,
-   "gov": "portsaid",
-   "url": "https://www.facebook.com/marketplace/item/1160862856361314/",
+   "gov": "suez",
+   "url": "https://www.facebook.com/marketplace/item/1718604853237896/",
    "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1052241363942445",
-   "title": "موبايل سامسونج جالاكسي A05s مستعمل (4 جيجا رام / 64 جيجا ذاكرة)",
-   "price": 4600,
-   "gov": "portsaid",
-   "url": "https://www.facebook.com/marketplace/item/1052241363942445/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1809905700275962",
-   "title": "موبايل سامسونج A16 كسر زيرو استيراد خليجي غير مدفوع الضربية",
-   "price": 8000,
-   "gov": "portsaid",
-   "url": "https://www.facebook.com/marketplace/item/1809905700275962/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1067423899444120",
-   "title": "مش أي موبايل.. ده اللي تمسكه تحس إن في قيمة في إيدك 😎🔥 📱 سامسونج جالكسي S26 Ultra VIP 👑 فخامة من",
-   "price": 2000,
-   "gov": "portsaid",
-   "url": "https://www.facebook.com/marketplace/item/1067423899444120/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1027595669842630",
-   "title": "موبايل",
-   "price": 4000,
-   "gov": "portsaid",
-   "url": "https://www.facebook.com/marketplace/item/1027595669842630/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1130556323346252",
-   "title": "موبايل ريدمي نوت 8",
-   "price": 3500,
-   "gov": "portsaid",
-   "url": "https://www.facebook.com/marketplace/item/1130556323346252/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2135794990408220",
-   "title": "موبايل شاومي ريدمي 13 مساحة 128جيجا رام 6+6 حالتو زيرو للبيع",
-   "price": null,
-   "gov": "portsaid",
-   "url": "https://www.facebook.com/marketplace/item/2135794990408220/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1165594642916769",
-   "title": "VIVO - Y500",
-   "price": 14500,
-   "gov": "portsaid",
-   "url": "https://www.facebook.com/marketplace/item/1165594642916769/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1122483624143158",
-   "title": "Xanax",
-   "price": 13,
-   "gov": "portsaid",
-   "url": "https://www.facebook.com/marketplace/item/1122483624143158/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1040311739150016",
-   "title": "موبايل ريدمي نوت 11 S",
-   "price": 4000,
-   "gov": "banha",
-   "url": "https://www.facebook.com/marketplace/item/1040311739150016/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1720965159558816",
-   "title": "موبايل S25 ultra",
-   "price": 57000,
-   "gov": "banha",
-   "url": "https://www.facebook.com/marketplace/item/1720965159558816/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1896236191386564",
-   "title": "موبايل سامسونج A52",
-   "price": 8000,
-   "gov": "banha",
-   "url": "https://www.facebook.com/marketplace/item/1896236191386564/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "29985390281054473",
-   "title": "كفر موبايل ✨ جراب موبايل هاندميد",
-   "price": null,
-   "gov": "banha",
-   "url": "https://www.facebook.com/marketplace/item/29985390281054473/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2301325340813941",
-   "title": "موبايل نوكيا",
-   "price": 9,
-   "gov": "banha",
-   "url": "https://www.facebook.com/marketplace/item/2301325340813941/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1873035480608123",
-   "title": "موبايل نوكيا 📲📲",
-   "price": 9,
-   "gov": "banha",
-   "url": "https://www.facebook.com/marketplace/item/1873035480608123/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1160163786818140",
-   "title": "موبايل سامسونج جالكسي a53",
-   "price": 6500,
-   "gov": "banha",
-   "url": "https://www.facebook.com/marketplace/item/1160163786818140/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1765303974936926",
-   "title": "موبايل ريلمي 5برو",
-   "price": 1000,
-   "gov": "banha",
-   "url": "https://www.facebook.com/marketplace/item/1765303974936926/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1764671405014122",
-   "title": "موبايل نوكيا",
-   "price": 8,
-   "gov": "banha",
-   "url": "https://www.facebook.com/marketplace/item/1764671405014122/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1654107722708581",
-   "title": "موبايل",
-   "price": 2000,
-   "gov": "banha",
-   "url": "https://www.facebook.com/marketplace/item/1654107722708581/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1051231881376032",
-   "title": "Vivo y31d موبايل فيفو",
-   "price": 12500,
-   "gov": "banha",
-   "url": "https://www.facebook.com/marketplace/item/1051231881376032/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2201397683795900",
-   "title": "موبايل",
-   "price": 55000,
-   "gov": "banha",
-   "url": "https://www.facebook.com/marketplace/item/2201397683795900/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "3671403166355580",
-   "title": "Vivo Y17s موبايل فيفو",
-   "price": 7000,
-   "gov": "banha",
-   "url": "https://www.facebook.com/marketplace/item/3671403166355580/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "984236524624083",
-   "title": "للبيع موبايل Redmi 10 بحالة الجديد جيجا64 + 4جيجا رام",
-   "price": 2700,
-   "gov": "shebin",
-   "url": "https://www.facebook.com/marketplace/item/984236524624083/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1474725331413203",
-   "title": "📱 للبيع موبايل Xiaomi Redmi 10C 🔹 الرامات: 4 جيجا 🔹 المساحة الداخلية: 128 جيجا 🔹 اللون: أزر",
-   "price": 5500,
-   "gov": "shebin",
-   "url": "https://www.facebook.com/marketplace/item/1474725331413203/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1186778907442844",
-   "title": "موبايل سامسونج A30 بحاله جيده رامات 4جيجا ذاكرة 64G بصمه شغاله (مغير شاشه بالفرام) بدون مشاكل ن",
-   "price": 3000,
-   "gov": "shebin",
-   "url": "https://www.facebook.com/marketplace/item/1186778907442844/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1008993561976845",
-   "title": "موبايل",
-   "price": 5500,
-   "gov": "kafr-el-sheikh",
-   "url": "https://www.facebook.com/marketplace/item/1008993561976845/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "4749287898637281",
-   "title": "موبايل",
-   "price": 20,
-   "gov": "kafr-el-sheikh",
-   "url": "https://www.facebook.com/marketplace/item/4749287898637281/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2644554002644434",
-   "title": "موبايل ١٦ ازرق مدفوع ضريبة",
-   "price": 44,
-   "gov": "kafr-el-sheikh",
-   "url": "https://www.facebook.com/marketplace/item/2644554002644434/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1446137430689250",
-   "title": "موبايل",
-   "price": 11111111,
-   "gov": "damanhour",
-   "url": "https://www.facebook.com/marketplace/item/1446137430689250/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "29623795227288677",
-   "title": "موبايل شاومي نوت 14 كسر زيرو",
-   "price": 11000,
-   "gov": "damanhour",
-   "url": "https://www.facebook.com/marketplace/item/29623795227288677/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "30173218272262266",
-   "title": "موبايل ريدمي 10 مساحه 128جيجا رام 6+5 السعر 4300ج ت [hidden information]",
-   "price": 4300,
-   "gov": "damanhour",
-   "url": "https://www.facebook.com/marketplace/item/30173218272262266/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2407724636435650",
-   "title": "موبايل نوكيا قابل للطي",
-   "price": 5,
-   "gov": "damanhour",
-   "url": "https://www.facebook.com/marketplace/item/2407724636435650/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1052502067918521",
-   "title": "موبايل ايفون 11 برو تدعم شريحتين بكل مشتملتها ومتفتحتش نهائي وفي حاله الزيرو",
-   "price": 12000,
-   "gov": "damanhour",
-   "url": "https://www.facebook.com/marketplace/item/1052502067918521/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2333509040559529",
-   "title": "موبايل جراند برايم بلس حالته ممتازه بدون اي عيوب النسخه الفيتنامي الاصليه",
-   "price": 1250,
-   "gov": "damanhour",
-   "url": "https://www.facebook.com/marketplace/item/2333509040559529/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2354850275302259",
-   "title": "موبايل نوكيا قابل للطي",
-   "price": 6,
-   "gov": "damanhour",
-   "url": "https://www.facebook.com/marketplace/item/2354850275302259/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2209133603146046",
-   "title": "معايا موبايل اوبو 13F بحاله ممتازه",
-   "price": 12500,
-   "gov": "damanhour",
-   "url": "https://www.facebook.com/marketplace/item/2209133603146046/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "1199566125910930",
-   "title": "موبايل ايفون",
-   "price": 12000,
-   "gov": "damanhour",
-   "url": "https://www.facebook.com/marketplace/item/1199566125910930/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2233338204238772",
-   "title": "موبايل عملي بتصميم كلاسيكي بسيط وسهل الاستخدام",
-   "price": 8,
-   "gov": "damanhour",
-   "url": "https://www.facebook.com/marketplace/item/2233338204238772/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2309498803308337",
-   "title": "موبايل ايتل للجيش",
-   "price": 600,
-   "gov": "damanhour",
-   "url": "https://www.facebook.com/marketplace/item/2309498803308337/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2718270841968205",
-   "title": "موبايل نوكيا",
-   "price": 9,
-   "gov": "damanhour",
-   "url": "https://www.facebook.com/marketplace/item/2718270841968205/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2676631869521731",
-   "title": "موبايل Oppo A52 معاه كل حاجته",
-   "price": 3000,
-   "gov": "ismailia",
-   "url": "https://www.facebook.com/marketplace/item/2676631869521731/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2212557622941858",
-   "title": "موبايل N95",
-   "price": null,
-   "gov": "ismailia",
-   "url": "https://www.facebook.com/marketplace/item/2212557622941858/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
-  },
-  {
-   "id": "2280101415901528",
-   "title": "موبايل ايفون 16بروماكس 256 نتشرال تيتانيوم",
-   "price": 81000,
-   "gov": "ismailia",
-   "url": "https://www.facebook.com/marketplace/item/2280101415901528/",
-   "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
+   "firstSeen": "2027-01-02T13:05:00.000Z"
   },
   {
    "id": "3801978623289726",
    "title": "موبايل أوبو أف 11",
    "price": 4500,
-   "gov": "ismailia",
+   "gov": "suez",
    "url": "https://www.facebook.com/marketplace/item/3801978623289726/",
    "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "2365062010729936",
+   "title": "Iphone 14 pro max للبيع",
+   "price": 33000,
+   "gov": "suez",
+   "url": "https://www.facebook.com/marketplace/item/2365062010729936/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1054842533572601",
+   "title": "عندك موبايل بايظ ومش شغال اومكسور بنشتري وبأسعار منسبه للحاله بس ميكنش موديل قديم. اوي",
+   "price": 1,
+   "gov": "suez",
+   "url": "https://www.facebook.com/marketplace/item/1054842533572601/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "2676631869521731",
+   "title": "موبايل Oppo A52 معاه كل حاجته",
+   "price": 3000,
+   "gov": "suez",
+   "url": "https://www.facebook.com/marketplace/item/2676631869521731/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1630996298799457",
+   "title": "للبيع: موبايل ألكاتيل 1SE (Alcatel 1SE - 4087U) – يحتاج تغيير شاشة",
+   "price": 950,
+   "gov": "suez",
+   "url": "https://www.facebook.com/marketplace/item/1630996298799457/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1089806053605715",
+   "title": "موبايل+ريلمي+c25s",
+   "price": 3200,
+   "gov": "suez",
+   "url": "https://www.facebook.com/marketplace/item/1089806053605715/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1060901316461697",
+   "title": "موبايل",
+   "price": 13000,
+   "gov": "suez",
+   "url": "https://www.facebook.com/marketplace/item/1060901316461697/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1669610771568167",
+   "title": "سامسونج A56",
+   "price": 21000,
+   "gov": "suez",
+   "url": "https://www.facebook.com/marketplace/item/1669610771568167/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1567754308064665",
+   "title": "موبايل نوكيا ١٠٥ ٢٠٢٣ الاصلى",
+   "price": 1,
+   "gov": "suez",
+   "url": "https://www.facebook.com/marketplace/item/1567754308064665/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
   },
   {
    "id": "1853162245770442",
    "title": "Oppoo A15",
    "price": 3000,
-   "gov": "ismailia",
+   "gov": "suez",
    "url": "https://www.facebook.com/marketplace/item/1853162245770442/",
    "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
+   "firstSeen": "2027-01-02T13:05:00.000Z"
   },
   {
-   "id": "1825812271962143",
-   "title": "موبايل Samsung A07s جديد متبرشم",
-   "price": 8900,
-   "gov": "ismailia",
-   "url": "https://www.facebook.com/marketplace/item/1825812271962143/",
+   "id": "1599572691883813",
+   "title": "موبايل",
+   "price": 6500,
+   "gov": "suez",
+   "url": "https://www.facebook.com/marketplace/item/1599572691883813/",
    "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
+   "firstSeen": "2027-01-02T13:05:00.000Z"
   },
   {
-   "id": "1758602985595368",
-   "title": "Huawei p50 pro",
-   "price": 13500,
-   "gov": "ismailia",
-   "url": "https://www.facebook.com/marketplace/item/1758602985595368/",
+   "id": "1035969525615945",
+   "title": "موبايل Samsung A55",
+   "price": 14000,
+   "gov": "suez",
+   "url": "https://www.facebook.com/marketplace/item/1035969525615945/",
    "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
+   "firstSeen": "2027-01-02T13:05:00.000Z"
   },
   {
-   "id": "1727793685347262",
-   "title": "موبايل نوكيا",
+   "id": "1137000076056188",
+   "title": "ONEPLUS 13R",
+   "price": 32000,
+   "gov": "suez",
+   "url": "https://www.facebook.com/marketplace/item/1137000076056188/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1702454404937051",
+   "title": "موبايل آيتل it5260",
+   "price": 350,
+   "gov": "suez",
+   "url": "https://www.facebook.com/marketplace/item/1702454404937051/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "969019416235352",
+   "title": "موبايل سامسونج فلاته",
+   "price": 1000,
+   "gov": "suez",
+   "url": "https://www.facebook.com/marketplace/item/969019416235352/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "2639752823164052",
+   "title": "عندك موبايل بايظ ومش شغال اومكسور بنشتري وبأسعار منسبه للحاله بس ميكنش موديل قديم.",
    "price": 1,
-   "gov": "ismailia",
-   "url": "https://www.facebook.com/marketplace/item/1727793685347262/",
+   "gov": "suez",
+   "url": "https://www.facebook.com/marketplace/item/2639752823164052/",
    "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
+   "firstSeen": "2027-01-02T13:05:00.000Z"
   },
   {
-   "id": "1171147419108180",
-   "title": "موبايل هواوي",
+   "id": "1978383509539251",
+   "title": "بيع موبايل",
+   "price": 1,
+   "gov": "suez",
+   "url": "https://www.facebook.com/marketplace/item/1978383509539251/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1483253477314239",
+   "title": "تابين للبيع وموبايل",
+   "price": 3000,
+   "gov": "suez",
+   "url": "https://www.facebook.com/marketplace/item/1483253477314239/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1773584330323694",
+   "title": "موبايل نوكيا فليبNokia flip 2720",
+   "price": 1400,
+   "gov": "suez",
+   "url": "https://www.facebook.com/marketplace/item/1773584330323694/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1431088139015231",
+   "title": "موبايل انفينكس للبيع او للبدل بحاجه اعلى",
+   "price": 9000,
+   "gov": "suez",
+   "url": "https://www.facebook.com/marketplace/item/1431088139015231/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "2074830659897894",
+   "title": "موبيل inoi",
    "price": null,
-   "gov": "ismailia",
-   "url": "https://www.facebook.com/marketplace/item/1171147419108180/",
+   "gov": "suez",
+   "url": "https://www.facebook.com/marketplace/item/2074830659897894/",
    "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
+   "firstSeen": "2027-01-02T13:05:00.000Z"
   },
   {
-   "id": "1051268154441567",
-   "title": "موبايل+",
-   "price": 75,
-   "gov": "ismailia",
-   "url": "https://www.facebook.com/marketplace/item/1051268154441567/",
+   "id": "1851095232764862",
+   "title": "موبايل سامسونج S21 FE",
+   "price": 8000,
+   "gov": "faiyum",
+   "url": "https://www.facebook.com/marketplace/item/1851095232764862/",
    "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
+   "firstSeen": "2027-01-02T13:05:00.000Z"
   },
   {
-   "id": "1771305803937375",
-   "title": "تليفون بحاله فوق الممتاز Oppo a31 شريحتين رام ٤ ومساحه ٦٤ موبايل قوي مفهوش خربوش",
-   "price": 4200,
-   "gov": "ismailia",
-   "url": "https://www.facebook.com/marketplace/item/1771305803937375/",
+   "id": "2329205758004260",
+   "title": "موبيل",
+   "price": 2800,
+   "gov": "faiyum",
+   "url": "https://www.facebook.com/marketplace/item/2329205758004260/",
    "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
+   "firstSeen": "2027-01-02T13:05:00.000Z"
   },
   {
-   "id": "1534840195375123",
-   "title": "موبايل نوكيا قطع غيار",
-   "price": 100,
-   "gov": "ismailia",
-   "url": "https://www.facebook.com/marketplace/item/1534840195375123/",
+   "id": "4536939323221456",
+   "title": "Moto G 35 5G",
+   "price": 82,
+   "gov": "faiyum",
+   "url": "https://www.facebook.com/marketplace/item/4536939323221456/",
    "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
+   "firstSeen": "2027-01-02T13:05:00.000Z"
   },
   {
-   "id": "29743902121960165",
-   "title": "موبايل اوبو a3 مساحة 128. رام6. فى شرخ بسيط جدا فى الباغه شغال ميه فى الميه معاه الكرتونه [hidden information]",
+   "id": "1831554434744381",
+   "title": "POCO F4 GT",
+   "price": 14000,
+   "gov": "faiyum",
+   "url": "https://www.facebook.com/marketplace/item/1831554434744381/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1513810933928646",
+   "title": "موبايل",
+   "price": 1700,
+   "gov": "faiyum",
+   "url": "https://www.facebook.com/marketplace/item/1513810933928646/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "2070745103619480",
+   "title": "فيفو+v70+",
+   "price": 30,
+   "gov": "faiyum",
+   "url": "https://www.facebook.com/marketplace/item/2070745103619480/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1837399211718646",
+   "title": "HONOR Magic5 Pro",
+   "price": 23000,
+   "gov": "faiyum",
+   "url": "https://www.facebook.com/marketplace/item/1837399211718646/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1562276242624286",
+   "title": "SamsungGalaxy M55 5G - 256GB - 8GB RAM -",
+   "price": null,
+   "gov": "faiyum",
+   "url": "https://www.facebook.com/marketplace/item/1562276242624286/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "2032858357392047",
+   "title": "[hidden information]",
+   "price": 7000,
+   "gov": "faiyum",
+   "url": "https://www.facebook.com/marketplace/item/2032858357392047/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1050666167632335",
+   "title": "موبايل ريلمى C11",
+   "price": 2000,
+   "gov": "faiyum",
+   "url": "https://www.facebook.com/marketplace/item/1050666167632335/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1177941125209785",
+   "title": "تليفون ريلمي c3بحاله جيده متفتحش ومعاه الكرتونه والشاحن",
+   "price": 3400,
+   "gov": "beni-suef",
+   "url": "https://www.facebook.com/marketplace/item/1177941125209785/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "3820236134817684",
+   "title": "حامل بوورد موبايل",
+   "price": 800,
+   "gov": "beni-suef",
+   "url": "https://www.facebook.com/marketplace/item/3820236134817684/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1687252556766236",
+   "title": "٧بلس",
    "price": 4500,
-   "gov": "ismailia",
-   "url": "https://www.facebook.com/marketplace/item/29743902121960165/",
+   "gov": "beni-suef",
+   "url": "https://www.facebook.com/marketplace/item/1687252556766236/",
    "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
+   "firstSeen": "2027-01-02T13:05:00.000Z"
   },
   {
-   "id": "4131175087177656",
-   "title": "🚨🔥 استنى قبل ما تشتري موبايل جديد.. شوف العرض ده الأول! 😍 👑 OPPO Reno 15 Pro",
-   "price": 22,
-   "gov": "ismailia",
-   "url": "https://www.facebook.com/marketplace/item/4131175087177656/",
+   "id": "1183829474036024",
+   "title": "هونر 400 √256%8، 5g بصمة شاشه طلقه مععاه كل حاجه الجهاز ميه كسر كسر الزيرو وشحن سريع الجهاز اخرو اخ",
+   "price": 14500,
+   "gov": "beni-suef",
+   "url": "https://www.facebook.com/marketplace/item/1183829474036024/",
    "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
+   "firstSeen": "2027-01-02T13:05:00.000Z"
   },
   {
-   "id": "1863206871589748",
-   "title": "موبايل هونر t10",
-   "price": 4500,
-   "gov": "ismailia",
-   "url": "https://www.facebook.com/marketplace/item/1863206871589748/",
+   "id": "2375231996379238",
+   "title": "تلفون",
+   "price": 1500,
+   "gov": "beni-suef",
+   "url": "https://www.facebook.com/marketplace/item/2375231996379238/",
    "source": "facebook",
-   "firstSeen": "2027-01-02T12:05:00.000Z"
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1181718767604041",
+   "title": "نوبيا A76",
+   "price": 5500,
+   "gov": "beni-suef",
+   "url": "https://www.facebook.com/marketplace/item/1181718767604041/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1796630625355412",
+   "title": "Samsung a7",
+   "price": 7000,
+   "gov": "beni-suef",
+   "url": "https://www.facebook.com/marketplace/item/1796630625355412/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1159052123583113",
+   "title": "فيفو y33s مش معاه العلبه وشاحن اصلي والدبوس والأوراق، مفهوش فصال",
+   "price": 5000,
+   "gov": "beni-suef",
+   "url": "https://www.facebook.com/marketplace/item/1159052123583113/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1486749293542942",
+   "title": "سامسونج A07 128/6",
+   "price": 9500,
+   "gov": "beni-suef",
+   "url": "https://www.facebook.com/marketplace/item/1486749293542942/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1054270697729721",
+   "title": "ريلمي5+ مساحة+64و3 مغير+باغة+ معاه+شاحن+فقط",
+   "price": 3000,
+   "gov": "beni-suef",
+   "url": "https://www.facebook.com/marketplace/item/1054270697729721/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1499758909020736",
+   "title": "موبايل m12",
+   "price": 2200,
+   "gov": "minya",
+   "url": "https://www.facebook.com/marketplace/item/1499758909020736/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "2653700521784866",
+   "title": "موبايل موتورلا g05",
+   "price": 2800,
+   "gov": "minya",
+   "url": "https://www.facebook.com/marketplace/item/2653700521784866/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1599365671741756",
+   "title": "*موبايل غني عن التعريف 🤗 اقوي بطاريه اعلي كاميرا🥳🧏‍♂️عالايفووووووون17 برومااااكس 💈💊* *Iphoneee",
+   "price": 1000,
+   "gov": "minya",
+   "url": "https://www.facebook.com/marketplace/item/1599365671741756/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "3049418392096538",
+   "title": "موبايل نوكيا c02",
+   "price": 300,
+   "gov": "minya",
+   "url": "https://www.facebook.com/marketplace/item/3049418392096538/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1500003259012412",
+   "title": "موبايل ريلمي نوت 50 مساحة 128 ورام 4",
+   "price": 5800,
+   "gov": "minya",
+   "url": "https://www.facebook.com/marketplace/item/1500003259012412/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1229907966377286",
+   "title": "موبايل سامسونج",
+   "price": null,
+   "gov": "minya",
+   "url": "https://www.facebook.com/marketplace/item/1229907966377286/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1217652754578406",
+   "title": "تم عرضه للبيع منذ قليل",
+   "price": null,
+   "gov": "minya",
+   "url": "https://www.facebook.com/marketplace/item/1217652754578406/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1353925830200636",
+   "title": "موبايل",
+   "price": 3000,
+   "gov": "minya",
+   "url": "https://www.facebook.com/marketplace/item/1353925830200636/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1673928770871941",
+   "title": "Samsung A51",
+   "price": 2600,
+   "gov": "minya",
+   "url": "https://www.facebook.com/marketplace/item/1673928770871941/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1928129481511589",
+   "title": "موبايل",
+   "price": 29000,
+   "gov": "minya",
+   "url": "https://www.facebook.com/marketplace/item/1928129481511589/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1033872002669188",
+   "title": "موبايل انفنكس note 50s",
+   "price": 14500,
+   "gov": "minya",
+   "url": "https://www.facebook.com/marketplace/item/1033872002669188/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1673813510912176",
+   "title": "5000",
+   "price": 5000,
+   "gov": "minya",
+   "url": "https://www.facebook.com/marketplace/item/1673813510912176/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1218111120880687",
+   "title": "موبايل ريلمي C71 كسر زيرووو مساحه 128 رامات 6+12 كاميرا تحفه صوت استريو بطاريه تقعد يومين/6000مللي",
+   "price": 5750,
+   "gov": "minya",
+   "url": "https://www.facebook.com/marketplace/item/1218111120880687/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1132489963082655",
+   "title": "موبايل",
+   "price": 1800,
+   "gov": "minya",
+   "url": "https://www.facebook.com/marketplace/item/1132489963082655/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "3043098716052862",
+   "title": "موبايل Honor 600 Lite جديد وارد الخارج",
+   "price": 21500,
+   "gov": "asyut",
+   "url": "https://www.facebook.com/marketplace/item/3043098716052862/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1385852893593190",
+   "title": "موبايل Oppo Reno 2F",
+   "price": 8000,
+   "gov": "asyut",
+   "url": "https://www.facebook.com/marketplace/item/1385852893593190/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1210303791739941",
+   "title": "A56",
+   "price": 21500,
+   "gov": "asyut",
+   "url": "https://www.facebook.com/marketplace/item/1210303791739941/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1994522001525084",
+   "title": "موبايل",
+   "price": 6700,
+   "gov": "asyut",
+   "url": "https://www.facebook.com/marketplace/item/1994522001525084/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "2309498803308337",
+   "title": "موبايل ايتل للجيش",
+   "price": 600,
+   "gov": "asyut",
+   "url": "https://www.facebook.com/marketplace/item/2309498803308337/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "2415198612563263",
+   "title": "موييل اوبو",
+   "price": 2500,
+   "gov": "asyut",
+   "url": "https://www.facebook.com/marketplace/item/2415198612563263/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "2471730700323590",
+   "title": "موبايل x416",
+   "price": 500,
+   "gov": "asyut",
+   "url": "https://www.facebook.com/marketplace/item/2471730700323590/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1532520862175181",
+   "title": "موبايل سامسونج A57 جديد 256 G (زيرو ضريبه )",
+   "price": 10000,
+   "gov": "asyut",
+   "url": "https://www.facebook.com/marketplace/item/1532520862175181/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "3455264617995187",
+   "title": "موبايل اوبوA5s",
+   "price": 2300,
+   "gov": "sohag",
+   "url": "https://www.facebook.com/marketplace/item/3455264617995187/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "4225531027744142",
+   "title": "موبايل فيفو V27e",
+   "price": 12000,
+   "gov": "sohag",
+   "url": "https://www.facebook.com/marketplace/item/4225531027744142/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1579528147268564",
+   "title": "موبايل موتورولا تينك فون 25 بكل مشتملاته",
+   "price": 12500,
+   "gov": "sohag",
+   "url": "https://www.facebook.com/marketplace/item/1579528147268564/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "2260174561525819",
+   "title": "تليفون رلمى C100X. كسر زيرو بكل مشتملاته",
+   "price": 11,
+   "gov": "sohag",
+   "url": "https://www.facebook.com/marketplace/item/2260174561525819/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1488932472797028",
+   "title": "انفنكس سمارت 10",
+   "price": 2000,
+   "gov": "sohag",
+   "url": "https://www.facebook.com/marketplace/item/1488932472797028/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1833246847947300",
+   "title": "(نوت 11 s) خاصية NFC ( ذاكرة 128 ورمات8)",
+   "price": 3650,
+   "gov": "sohag",
+   "url": "https://www.facebook.com/marketplace/item/1833246847947300/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1542343315623118",
+   "title": "Realme 11 4g",
+   "price": 11500,
+   "gov": "sohag",
+   "url": "https://www.facebook.com/marketplace/item/1542343315623118/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "2201469520450645",
+   "title": "موبايل ريدمي 15",
+   "price": 10000,
+   "gov": "sohag",
+   "url": "https://www.facebook.com/marketplace/item/2201469520450645/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1177917918435959",
+   "title": "هوايy6s مساحه٦٤ رام٤",
+   "price": 1600,
+   "gov": "sohag",
+   "url": "https://www.facebook.com/marketplace/item/1177917918435959/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1003395015937264",
+   "title": "موبايل هواوي y9 praim",
+   "price": 4000,
+   "gov": "qena",
+   "url": "https://www.facebook.com/marketplace/item/1003395015937264/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "3818668048299712",
+   "title": "2 موبايل زراير خطين",
+   "price": 450,
+   "gov": "qena",
+   "url": "https://www.facebook.com/marketplace/item/3818668048299712/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1753161219713252",
+   "title": "موبايل ريدمي 9t",
+   "price": 5000,
+   "gov": "aswan",
+   "url": "https://www.facebook.com/marketplace/item/1753161219713252/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1497873029163024",
+   "title": "🎇📱 أول قرار حلو في 2027؟ إنك تدلع نفسك بموبايل جديد! ❤️🔥 ✨ OPPO RENO 14 PRO",
+   "price": 2000,
+   "gov": "aswan",
+   "url": "https://www.facebook.com/marketplace/item/1497873029163024/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1786383585758987",
+   "title": "رلميc56",
+   "price": 4000,
+   "gov": "aswan",
+   "url": "https://www.facebook.com/marketplace/item/1786383585758987/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1108004008902055",
+   "title": "سمسنجA30s",
+   "price": 3500,
+   "gov": "aswan",
+   "url": "https://www.facebook.com/marketplace/item/1108004008902055/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "3088241448206433",
+   "title": "موبايل هواوي 1800ج",
+   "price": 1800,
+   "gov": "aswan",
+   "url": "https://www.facebook.com/marketplace/item/3088241448206433/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "2040393026633911",
+   "title": "موبايل اوبو رينو 6 مستعمل بحالة الفابريكا - Oppo Reno 6",
+   "price": 6,
+   "gov": "hurghada",
+   "url": "https://www.facebook.com/marketplace/item/2040393026633911/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1647640196541995",
+   "title": "ريدمي اي 7 برو",
+   "price": 9000,
+   "gov": "hurghada",
+   "url": "https://www.facebook.com/marketplace/item/1647640196541995/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "29948769784752876",
+   "title": "انفينيكس سمارت",
+   "price": 1250,
+   "gov": "hurghada",
+   "url": "https://www.facebook.com/marketplace/item/29948769784752876/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "5162194940673925",
+   "title": "Relmi C85",
+   "price": 12,
+   "gov": "hurghada",
+   "url": "https://www.facebook.com/marketplace/item/5162194940673925/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "4357118534510528",
+   "title": "تليفون+",
+   "price": 7000,
+   "gov": "hurghada",
+   "url": "https://www.facebook.com/marketplace/item/4357118534510528/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1935662597871258",
+   "title": "ريلمي 11 pro plus للبيع",
+   "price": 9000,
+   "gov": "hurghada",
+   "url": "https://www.facebook.com/marketplace/item/1935662597871258/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1530897565566462",
+   "title": "ريلمي c100i",
+   "price": 6000,
+   "gov": "hurghada",
+   "url": "https://www.facebook.com/marketplace/item/1530897565566462/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1174328582108105",
+   "title": "سامسونج a 21",
+   "price": 3600,
+   "gov": "hurghada",
+   "url": "https://www.facebook.com/marketplace/item/1174328582108105/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
+  },
+  {
+   "id": "1568205925127849",
+   "title": "موبايل تكنو سبارك سليم",
+   "price": 11500,
+   "gov": "hurghada",
+   "url": "https://www.facebook.com/marketplace/item/1568205925127849/",
+   "source": "facebook",
+   "firstSeen": "2027-01-02T13:05:00.000Z"
   }
  ]
 }
