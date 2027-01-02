@@ -28,6 +28,7 @@ jobs:
       - name: Sync marketplace ads
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          CRAWL_KEY: ${{ secrets.CRAWL_KEY }}
         run: node sync-ads.mjs
 
       - name: Run watcher
