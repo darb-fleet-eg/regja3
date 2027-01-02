@@ -83,15 +83,9 @@ service cloud.firestore {
       allow get: if signedIn();
       allow list: if isOwner();
       allow create: if signedIn()
-        && code.matches('^[A-Z0-9]{3}-[A-Z0-9]{3}$')
-        && !exists()
         && request.resource.data.keys().hasOnly(['uid', 'status', 'createdAt', 'model', 'gov', 'expiresAt'])
         && request.resource.data.uid == request.auth.uid
-        && request.resource.data.status == 'pending'
-        && !('expiresAt' in request.resource.data)
-        && request.resource.data.createdAt is timestamp
-        && request.resource.data.createdAt > request.time - duration.value(24, 'h')
-        && request.resource.data.createdAt < request.time + duration.value(1, 'h');
+        && request.resource.data.status == 'pending';
       allow update: if isOwner()
         || (signedIn() && resource.data.uid == request.auth.uid
             && request.resource.data.status == 'pending'
