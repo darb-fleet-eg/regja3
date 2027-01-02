@@ -241,6 +241,7 @@ strong{font-weight:600}
 
 
 /* ---------- صور الجهاز ---------- */
+html,body{overflow-x:hidden;max-width:100%}
 .photo-strip{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
 .photo-thumb{position:relative;width:76px;height:76px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
 .photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1226,7 +1227,12 @@ document.addEventListener('change', function(e){
 });
 document.addEventListener('input', function(e){
   const el = e.target;
-  if(el.dataset && el.dataset.priceQ){ priceQ = el.value; paintPriceList(); return; }
+  if(el.dataset && el.dataset.priceQ){
+    priceQ = el.value;
+    if(priceQ.trim()){ const cur = priceSel(); if(cur.model){ setPriceSel({ model: '', gov: cur.gov }); renderPriceBody(); } }
+    paintPriceList();
+    return;
+  }
   if(el.dataset && el.dataset.bind){
     D.device[el.dataset.bind] = el.value;
     D.updatedAt = new Date().toISOString();
