@@ -1948,14 +1948,17 @@ function screenPrice(){
 async function fillPrice(){
   priceErr = '';
   if(!priceData){
-    const urls = ['prices.json?t=' + Date.now(), PRICE_URL + '?t=' + Date.now()];
-    for(let i = 0; i < urls.length && !priceData; i++){
+    const urls = [PRICE_URL + '?t=' + Date.now(), 'prices.json?t=' + Date.now()];
+    let best = null;
+    for(let i = 0; i < urls.length; i++){
       try{
         const res = await fetch(urls[i], { cache: 'no-store' });
         if(!res.ok) throw new Error('HTTP ' + res.status);
-        priceData = await res.json();
-      }catch(e){ priceData = null; }
+        const j = await res.json();
+        if(!best || (j.updatedAt || '') > (best.updatedAt || '')) best = j;
+      }catch(e){}
     }
+    priceData = best;
     if(!priceData) priceErr = 'مش قادر أجيب الأسعار دلوقتي. اتأكد من النت وجرّب تاني.';
   }
   paintPriceList();
@@ -2017,8 +2020,9 @@ function priceGovChips(file){
     '<button type="button" class="chip-gov' + (!sel.gov ? ' on' : '') + '" data-action="price-gov" data-gov="">كل المحافظات</button>';
   out += govs.map(function(g){
     const b = file && file.govs ? file.govs[g.slug] : null;
-    const ok = b && b.status === 'ok';
-    return '<button type="button" class="chip-gov' + (sel.gov === g.slug ? ' on' : '') + (ok ? '' : ' dim') + '" data-action="price-gov" data-gov="' + esc(g.slug) + '">' + esc(g.name) + '</button>';
+    const n = (b && b.status === 'ok') ? (b.n || 0) : 0;
+    const label = n >= 3 ? g.name + ' · ' + n : (n ? g.name + ' · ' + n : g.name);
+    return '<button type="button" class="chip-gov' + (sel.gov === g.slug ? ' on' : '') + (n >= 3 ? '' : ' dim') + '" data-action="price-gov" data-gov="' + esc(g.slug) + '">' + esc(label) + '</button>';
   }).join('');
   return out + '</div>';
 }
@@ -2069,10 +2073,15 @@ function renderPriceBody(){
     const src = useGov ? govBlock : all;
     const scope = useGov ? govLabel : 'المحافظات اللي بنغطيها';
     let note = '';
-    if(!useGov && govBlock){
-      note = (govBlock.status === 'none')
-        ? 'مفيش إعلانات كفاية لـ«' + f.name + '» في ' + govLabel + ' دلوقتي — الأرقام دي على مستوى ' + scope + '.'
-        : 'إعلانات ' + govLabel + ' أقل من ٣ — الأرقام دي على مستوى ' + scope + '.';
+    if(useGov){
+      note = 'الأرقام دي من إعلانات ' + govLabel + ' بس.';
+    }else if(govBlock){
+      const gn = (govBlock.n || 0);
+      note = (gn === 0)
+        ? 'مفيش ولا إعلان لـ«' + f.name + '» في ' + govLabel + ' دلوقتي. الأرقام اللي تحت على مستوى ' + scope + '، مش محافظتك.'
+        : 'في ' + govLabel + ' ' + gn + ' إعلان بس — أقل من ٣، فمش بنطلع منهم رقم. الأرقام اللي تحت على مستوى ' + scope + '، مش محافظتك.';
+    }else{
+      note = 'الأرقام دي على مستوى ' + scope + ' (مش محافظة واحدة).';
     }
     body += '<div class="card price-big">' +
       '<div class="tiny">السعر السائد (الوسيط)</div>' +
