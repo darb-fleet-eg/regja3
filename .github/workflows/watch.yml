@@ -33,6 +33,11 @@ jobs:
       - name: Run watcher
         run: node watch.mjs
 
+      - name: Upload ads to Firestore
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node upload-ads.mjs
+
       - name: Install notify deps
         run: npm init -y >/dev/null 2>&1; npm i web-push --no-audit --no-fund --silent
 
