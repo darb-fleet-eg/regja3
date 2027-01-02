@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0D5C52">
-<meta name="description" content="رجّعه — يمشيك خطوة بخطوة في أول ٦٠ دقيقة بعد سرقة الموبايل، ويطلّعلك ورقة البلاغ جاهزة.">
-<title>رجّعه — استرجاع الموبايل</title>
+<meta name="description" content="رجعه — يمشيك خطوة بخطوة في أول ٦٠ دقيقة بعد سرقة الموبايل، ويطلّعلك ورقة البلاغ جاهزة.">
+<title>رجعه — استرجاع الموبايل</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-title" content="رجّعه">
-<meta name="application-name" content="رجّعه">
+<meta name="apple-mobile-web-app-title" content="رجعه">
+<meta name="application-name" content="رجعه">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -590,12 +590,12 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(
 </svg>
 <div id="app"></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<noscript><p style="padding:24px;text-align:center">رجّعه محتاج تشغيل الجافاسكريبت في المتصفح.</p></noscript>
+<noscript><p style="padding:24px;text-align:center">رجعه محتاج تشغيل الجافاسكريبت في المتصفح.</p></noscript>
 <script>
 'use strict';
 
 /* =========================================================
-   رجّعه — استرجاع الموبايل
+   رجعه — استرجاع الموبايل
    كل البيانات على الجهاز (localStorage). مفيش سيرفر.
    ========================================================= */
 
@@ -630,10 +630,10 @@ function lockMessage(){
   const phone = (D.device.phone || '').trim();
   const reward = (D.device.reward || '').trim();
   const head = 'الموبايل ده مسروق.';
-  if(!phone && !reward) return head + '\nلو لقيته، رجّعه لأقرب قسم شرطة.\nشكرًا.';
+  if(!phone && !reward) return head + '\nلو لقيته، رجعه لأقرب قسم شرطة.\nشكرًا.';
   const lines = [head];
   if(phone) lines.push('لو لقيته، كلّم على ' + phone + '.');
-  else lines.push('لو لقيته، رجّعه لأقرب قسم شرطة.');
+  else lines.push('لو لقيته، رجعه لأقرب قسم شرطة.');
   if(reward) lines.push('فيه مكافأة ' + reward + ' جنيه. شكرًا.');
   else lines.push('شكرًا.');
   return lines.join('\n');
@@ -727,7 +727,7 @@ function render(){
 function brandBar(){
   return '<div class="home-top"><div class="brand">' +
     '<div class="mark">' + icon('i-logo') + '</div>' +
-    '<div><div class="name">رجّعه</div><div class="tag">استرجاع الموبايل، خطوة بخطوة</div></div>' +
+    '<div><div class="name">رجعه</div><div class="tag">استرجاع الموبايل، خطوة بخطوة</div></div>' +
     '<div style="flex:1"></div>' +
     '<button class="icon-btn bordered" data-action="info" aria-label="عن التطبيق">' + icon('i-info') + '</button>' +
   '</div></div>';
@@ -826,7 +826,7 @@ function screenPrepare(mode, step){
         '</a>' +
       '</div>' +
       '<div style="height:12px"></div>' +
-      '<div class="note teal">' + icon('i-info') + '<div>رجّعه مش بيدخل على حسابك. هو بس بيوديك لصفحة جوجل الرسمية، وخلاص.</div></div>';
+      '<div class="note teal">' + icon('i-info') + '<div>رجعه مش بيدخل على حسابك. هو بس بيوديك لصفحة جوجل الرسمية، وخلاص.</div></div>';
 
     actions = '<div class="row">' +
       '<button class="btn btn-outline" data-action="go" data-to="#/">رجوع</button>' +
@@ -1001,7 +1001,7 @@ function screenReady(){
     '<div class="ready-hero">' +
       '<div class="badge">' + icon('i-check') + '</div>' +
       '<h1>موبايلك بقى جاهز</h1>' +
-      '<p>لو حصلت سرقة، افتح رجّعه ودوس «موبايلي اتسرق».</p>' +
+      '<p>لو حصلت سرقة، افتح رجعه ودوس «موبايلي اتسرق».</p>' +
     '</div>' +
     '<div class="summary">' + sum + '</div>' +
     '<div style="height:14px"></div>' +
@@ -1099,8 +1099,8 @@ function infoSheet(){
   return '<div class="modal-bg" data-action="close-info">' +
     '<div class="modal" role="dialog" aria-modal="true" aria-label="عن التطبيق" data-stop="1">' +
       '<div class="grip"></div>' +
-      '<h2>عن رجّعه</h2>' +
-      '<p class="small" style="margin-bottom:12px">رجّعه بيمشيك خطوة بخطوة في أول ٦٠ دقيقة بعد سرقة الموبايل — من غير ما تحتاج تفكر في أي حاجة.</p>' +
+      '<h2>عن رجعه</h2>' +
+      '<p class="small" style="margin-bottom:12px">رجعه بيمشيك خطوة بخطوة في أول ٦٠ دقيقة بعد سرقة الموبايل — من غير ما تحتاج تفكر في أي حاجة.</p>' +
       '<ul>' +
         '<li>بيجهّزك قبل: بيانات الجهاز ورسالة شاشة القفل.</li>' +
         '<li>بيوديك على صفحة جوجل الرسمية تلاقي مكان جهازك وتقفله.</li>' +
