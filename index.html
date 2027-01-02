@@ -240,6 +240,14 @@ strong{font-weight:600}
 }
 
 
+/* ---------- صور الجهاز ---------- */
+.photo-strip{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.photo-thumb{position:relative;width:76px;height:76px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-thumb button{position:absolute;top:2px;inset-inline-end:2px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:14px;line-height:1;display:grid;place-items:center}
+.photo-add{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.photo-compare{margin:12px 0 4px}
+
 /* ---------- أسعار المستعمل ---------- */
 .price-group{font-size:12.5px;color:var(--muted);margin:12px 2px 2px;font-weight:600}
 .thin-tag{font-style:normal;font-size:11px;background:var(--amber-soft);color:var(--amber);border-radius:6px;padding:1px 6px;margin-inline-start:6px}
@@ -710,7 +718,7 @@ function render(){
   app.innerHTML = html + (showInfo ? infoSheet() : '');
   document.body.style.overflow = showInfo ? 'hidden' : '';
   if(r.name === 'report') syncSheet();
-  if(r.name === 'watch') setTimeout(fillWatch, 20);
+  if(r.name === 'watch'){ setTimeout(fillWatch, 20); setTimeout(paintPhotos, 30); }
   if(r.name === 'price') setTimeout(fillPrice, 20);
 }
 
@@ -747,7 +755,7 @@ function screenHome(){
   const ready = hasDevice();
   const sub = ready
     ? (d.model || 'جهاز محفوظ') + (d.serial ? ' · السيريال محفوظ' : '')
-    : '٤ حقول بسيطة وبقى جاهز';
+    : '٤ خطواط بسيطة وتبقى جاهز';
   return brandBar() +
   '<main class="screen">' +
     '<p class="home-greet">' + (ready
@@ -1125,7 +1133,7 @@ document.addEventListener('click', function(e){
     else D.verdicts[id] = (D.verdicts[id] === 'match' ? '' : 'match');
     if(!D.verdicts[id]) delete D.verdicts[id];
     saveData();
-    if(watchData) document.getElementById('watchBody').innerHTML = watchResults(watchData, D.watch || {});
+    if(watchData){ document.getElementById('watchBody').innerHTML = watchResults(watchData, D.watch || {}); paintPhotos(); }
     return;
   }
   const t = e.target.closest('[data-action]');
@@ -1143,6 +1151,7 @@ document.addEventListener('click', function(e){
     go('#/ready');
     return;
   }
+  if(act === 'photo-del'){ const id = Number(t.getAttribute('data-id')); photoDelete(id).then(paintPhotos); return; }
   if(act === 'price-pick'){ pickPriceModel(t.getAttribute('data-key')); return; }
   if(act === 'price-gov'){ const sel = priceSel(); sel.gov = t.getAttribute('data-gov'); setPriceSel(sel); renderPriceBody(); return; }
   if(act === 'watch-start'){
@@ -1203,6 +1212,18 @@ document.addEventListener('click', function(e){
   }
 });
 
+document.addEventListener('change', function(e){
+  const el = e.target;
+  if(el && el.id === 'photoInput'){
+    const files = Array.prototype.slice.call(el.files || []).slice(0, 6);
+    el.value = '';
+    (async function(){
+      for(const f of files){ try{ await photoAdd(f); }catch(err){} }
+      paintPhotos();
+      toast('الصور اتخزنت على موبايلك');
+    })();
+  }
+});
 document.addEventListener('input', function(e){
   const el = e.target;
   if(el.dataset && el.dataset.priceQ){ priceQ = el.value; paintPriceList(); return; }
@@ -1430,6 +1451,14 @@ function screenWatch(){
       '<p id="watchCoverage" class="tiny" style="margin:10px 0 14px"></p>' +
       '<button class="btn btn-primary" data-action="watch-start">' + icon('i-radar') + 'ابدأ المراقبة</button>' +
     '</div>' +
+    '<div class="card">' +
+      '<div class="wl-head">صور موبايلك <span class="thin-tag">اختياري</span></div>' +
+      '<p class="tiny" style="margin:2px 0 10px">مش شرط للمراقبة. لو حبيت، ارفع صور جهازك عشان تقارن شكلها بصور الإعلانات لما نلاقي حاجة. الصور بتتخزن على موبايلك بس.</p>' +
+      '<div id="photoStrip" class="photo-strip"></div>' +
+      '<label class="btn btn-ghost photo-add">أضف صور' +
+        '<input id="photoInput" type="file" accept="image/*" multiple style="display:none">' +
+      '</label>' +
+    '</div>' +
     '<div id="watchBody"></div>' +
     '<p class="tiny" style="text-align:center;margin-top:16px"><a href="#/subs">اشتراكاتي والإشعارات</a></p>' +
   '</main>';
@@ -1516,7 +1545,7 @@ async function fillWatch(){
   watchData = data;
   watchError = '';
   paintCoverage(data);
-  try{ host.innerHTML = watchResults(data, w); }
+  try{ host.innerHTML = watchResults(data, w); paintPhotos(); }
   catch(err){ host.innerHTML = '<div class="empty"><b>خطأ في العرض</b><p class="tiny">' + esc(String(err && err.message || err)) + '</p></div>'; }
 }
 
@@ -1599,6 +1628,7 @@ function watchResults(data, w){
       (unknownMatches.length ? ' · <b>' + unknownMatches.length + '</b> مطابق بس حالته مش مكتوبة.' : '') + '</p>';
 
   let list = '';
+  if(shown.length){ list += '<div class="photo-compare"><div class="tiny">صورك (للمقارنة)</div><div id="photoStripRes" class="photo-strip"></div></div>'; }
   if(shownUsed.length){
     list += '<div class="ads">' + shownUsed.map(function(a){ return adCard(a, verdicts[a.id]); }).join('') + '</div>';
   }
@@ -1923,6 +1953,87 @@ function screenSubs(){
    بتقرا prices/index.json و prices/<model>.json اللي prices.mjs بيكتبهم
    من إعلانات السوق المفتوح. كل رقم جنبه عدد الإعلانات اللي اتحسب منها.
    ========================================================= */
+/* =========================================================
+   صور الجهاز (اختياري) — متخزنة في المتصفح بس (IndexedDB)
+   ========================================================= */
+const PHOTO_DB = 'regja3_photos';
+const PHOTO_STORE = 'photos';
+let photoUrls = [];
+
+function photoDb(){
+  return new Promise(function(resolve, reject){
+    const req = indexedDB.open(PHOTO_DB, 1);
+    req.onupgradeneeded = function(){ req.result.createObjectStore(PHOTO_STORE, { keyPath: 'id', autoIncrement: true }); };
+    req.onsuccess = function(){ resolve(req.result); };
+    req.onerror = function(){ reject(req.error); };
+  });
+}
+async function photosAll(){
+  try{
+    const db = await photoDb();
+    return await new Promise(function(resolve, reject){
+      const tx = db.transaction(PHOTO_STORE, 'readonly');
+      const rq = tx.objectStore(PHOTO_STORE).getAll();
+      rq.onsuccess = function(){ resolve(rq.result || []); };
+      rq.onerror = function(){ reject(rq.error); };
+    });
+  }catch(e){ return []; }
+}
+async function photoAdd(file){
+  const blob = await shrinkImage(file);
+  const db = await photoDb();
+  await new Promise(function(resolve, reject){
+    const tx = db.transaction(PHOTO_STORE, 'readwrite');
+    tx.objectStore(PHOTO_STORE).add({ blob: blob, at: Date.now() });
+    tx.oncomplete = function(){ resolve(); };
+    tx.onerror = function(){ reject(tx.error); };
+  });
+}
+async function photoDelete(id){
+  const db = await photoDb();
+  await new Promise(function(resolve){
+    const tx = db.transaction(PHOTO_STORE, 'readwrite');
+    tx.objectStore(PHOTO_STORE).delete(id);
+    tx.oncomplete = function(){ resolve(); };
+  });
+}
+function shrinkImage(file){
+  return new Promise(function(resolve){
+    try{
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = function(){
+        const max = 900;
+        const scale = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function(b){ resolve(b || file); }, 'image/jpeg', 0.82);
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); resolve(file); };
+      img.src = url;
+    }catch(e){ resolve(file); }
+  });
+}
+
+async function paintPhotos(){
+  const hosts = [document.getElementById('photoStrip'), document.getElementById('photoStripRes')].filter(Boolean);
+  if(!hosts.length) return;
+  const list = await photosAll();
+  photoUrls.forEach(function(u){ try{ URL.revokeObjectURL(u); }catch(e){} });
+  photoUrls = [];
+  const html = list.length
+    ? list.map(function(p){
+        const u = URL.createObjectURL(p.blob);
+        photoUrls.push(u);
+        return '<span class="photo-thumb"><img src="' + u + '" alt=""><button type="button" data-action="photo-del" data-id="' + p.id + '" aria-label="شيل الصورة">×</button></span>';
+      }).join('') + '<span class="tiny" style="align-self:center;margin-inline-start:6px">' + list.length + ' صورة</span>'
+    : '<span class="tiny">مفيش صور — لو رفعتها هتظهر هنا وهتقدر تقارنها بالإعلانات.</span>';
+  hosts.forEach(function(h){ h.innerHTML = html; });
+}
+
 const PRICE_URL = 'https://raw.githubusercontent.com/darb-fleet-eg/regja3/main/prices.json';
 const PRICE_KEY = 'regja3_price_v1';
 let priceData = null, priceErr = '', priceQ = '';
@@ -1970,6 +2081,45 @@ async function fillPrice(){
   renderPriceBody();
 }
 
+/* ---------- أسماء الموديلات بالعربي والإنجليزي ---------- */
+const BRAND_AR = {
+  iphone: 'ايفون', samsung: 'سامسونج', xiaomi: 'شاومي', redmi: 'ريدمي', oppo: 'أوبو',
+  realme: 'ريلمي', huawei: 'هواوي', honor: 'هونر', infinix: 'إنفينكس', tecno: 'تكنو',
+  vivo: 'فيفو', nokia: 'نوكيا', oneplus: 'ون بلس', apple: 'أبل'
+};
+const WORD_AR = {
+  pro: 'برو', max: 'ماكس', plus: 'بلس', ultra: 'ألترا', mini: 'ميني', lite: 'لايت',
+  note: 'نوت', prime: 'برايم', neo: 'نيو', edge: 'إيدج', fe: 'إف إي', se: 'إس إي',
+  reno: 'رينو', nova: 'نوفا', spark: 'سبارك', hot: 'هوت', smart: 'سمارت', poco: 'بوكو'
+};
+// توحيد الحروف والأرقام: أ/إ/آ→ا، ى→ي، ة→ه، ١٣→13
+function normAr(s){
+  return String(s || '')
+    .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0))
+    .replace(/[\u0623\u0625\u0622]/g, '\u0627')
+    .replace(/\u0649/g, '\u064A')
+    .replace(/\u0629/g, '\u0647')
+    .replace(/[\u064B-\u065F\u0640]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\u0621-\u064A]+/g, ' ')
+    .trim();
+}
+
+function modelNameAr(m){
+  const brand = BRAND_AR[m.brand] || '';
+  const rest = String(m.name || '').split(' ').slice(1).map(function(w){
+    const lw = w.toLowerCase();
+    return WORD_AR[lw] || w;
+  }).join(' ');
+  return (brand + ' ' + rest).trim();
+}
+
+function modelSearchBlob(m){
+  const ar = modelNameAr(m);
+  return normAr(m.name) + ' | ' + normAr(ar);
+}
+
 function mixBrands(list, limit){
   const groups = {};
   list.forEach(function(m){
@@ -1995,10 +2145,10 @@ function mixBrands(list, limit){
 // موديلات بإعلانات كفاية (٦+) وموديلات بإعلانات قليلة (٢–٥) — الاتنين مخلوطين براندات
 function priceGroups(){
   if(!priceData || !Array.isArray(priceData.models)) return { solid: [], thin: [] };
-  const q = normTxt(priceQ);
+  const q = normAr(priceQ);
   if(q){
     const hits = priceData.models.filter(function(m){
-      const t = normTxt(m.name);
+      const t = modelSearchBlob(m);
       return q.split(' ').every(function(w){ return t.indexOf(w) !== -1; });
     });
     hits.sort(function(a, b){ return ((b.all && b.all.n) || 0) - ((a.all && a.all.n) || 0); });
@@ -2033,8 +2183,10 @@ function paintPriceList(){
   }
   const item = function(m, thin){
     const n = (m.all && m.all.n) || 0;
+    const ar = modelNameAr(m);
+    const title = ar && normAr(ar) !== normAr(m.name) ? m.name + ' — ' + ar : m.name;
     return '<button class="price-item' + (m.key === sel.model ? ' on' : '') + '" data-action="price-pick" data-key="' + esc(m.key) + '">' +
-      '<b>' + esc(m.name) + (thin ? ' <em class="thin-tag">تقديري</em>' : '') + '</b>' +
+      '<b>' + esc(title) + (thin ? ' <em class="thin-tag">تقديري</em>' : '') + '</b>' +
       '<span>' + (n ? money(m.all.med) + ' · ' + n + ' إعلان' : 'مفيش إعلانات بعد') + '</span>' +
     '</button>';
   };
@@ -2107,7 +2259,7 @@ function renderPriceBody(){
   const useAll = (all.n || 0) >= 3;
 
   const head = '<div class="card" style="margin-top:14px">' +
-    '<div class="wl-head">' + esc(f.name) + '</div>' +
+    '<div class="wl-head">' + esc(f.name) + (modelNameAr(f) && normAr(modelNameAr(f)) !== normAr(f.name) ? ' — ' + esc(modelNameAr(f)) : '') + '</div>' +
     priceGovChips(f) +
     '</div>';
 
