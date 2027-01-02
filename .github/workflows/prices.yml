@@ -1,0 +1,41 @@
+name: prices
+
+on:
+  schedule:
+    - cron: '20 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prices
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build price catalog
+        run: node prices.mjs --pages=40 --conc=5
+
+      - name: Commit
+        run: |
+          git config user.name "regja3-prices"
+          git config user.email "actions@users.noreply.github.com"
+          git add prices.json
+          if git diff --quiet --cached; then
+            echo "no changes"
+          else
+            git commit -m "prices: تحديث أسعار المستعمل"
+            git push
+          fi
