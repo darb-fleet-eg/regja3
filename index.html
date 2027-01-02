@@ -500,8 +500,8 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(
 .wl-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .chip-model{display:inline-flex;align-items:center;gap:6px;background:#e8f1ef;color:#0f6b5c;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:600}
 .chip-model button{border:0;background:transparent;color:#0f6b5c;font-size:16px;line-height:1;cursor:pointer;padding:0 2px}
-.wl-add{display:flex;gap:8px;align-items:center}
-.wl-add input{flex:1;border:1px solid #d7dbe0;border-radius:12px;padding:10px 12px;font:inherit;background:#fff}
+.wl-add{display:flex;gap:8px;align-items:center;min-width:0;max-width:100%}
+.wl-add input{flex:1;min-width:0;width:100%;max-width:100%;box-sizing:border-box;border:1px solid #d7dbe0;border-radius:12px;padding:10px 12px;font:inherit;background:#fff}
 .wl-govs{display:flex;flex-wrap:wrap;gap:6px;max-height:190px;overflow:auto}
 .chip-gov{border:1px solid #d7dbe0;background:#fff;color:#39424e;border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer}
 .chip-gov.on{background:#0f6b5c;border-color:#0f6b5c;color:#fff;font-weight:600}
