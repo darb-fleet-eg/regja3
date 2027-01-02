@@ -18,23 +18,12 @@ const tok = (await tr.json()).access_token;
 if(!tok){ console.error('no token'); process.exit(1); }
 const B = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
 const H = { authorization:'Bearer '+tok, 'content-type':'application/json' };
-if(MODE === 'seed'){
-  const exp = new Date(Date.now() + 10*864e5).toISOString();
-  const created = new Date().toISOString();
-  const a = await fetch(`${B}/activations/${UID}`, { method:'PATCH', headers:H, body: JSON.stringify({ fields:{
-    code:{stringValue:CODE}, uid:{stringValue:UID}, model:{stringValue:'Samsung A20s'}, gov:{stringValue:'cairo'},
-    status:{stringValue:'active'}, createdAt:{timestampValue:created}, expiresAt:{timestampValue:exp},
-    price:{integerValue:'30'}, plan:{stringValue:'30d'}, approvedBy:{stringValue:'test@test'}
-  }})});
-  console.log('activation', a.status);
-  const c = await fetch(`${B}/codes/${CODE}`, { method:'PATCH', headers:H, body: JSON.stringify({ fields:{
-    uid:{stringValue:UID}, status:{stringValue:'active'}, createdAt:{timestampValue:created},
-    expiresAt:{timestampValue:exp}, model:{stringValue:'Samsung A20s'}, gov:{stringValue:'cairo'}
-  }})});
-  console.log('code', c.status);
-}else{
-  for(const p of [`activations/${UID}`, `codes/${CODE}`]){
-    const r = await fetch(`${B}/${p}`, { method:'DELETE', headers:H });
-    console.log(p, r.status);
-  }
+const paths = [
+  'activations/wx9LesXRJLVABhxghPSwVo0nBv43','codes/TST-101',
+  'codes/YYY-111','codes/XXX-222',
+  'activations/DeU1GMFGfkMxpP5U','codes/EWU-3NE'
+];
+for(const p of paths){
+  const r = await fetch(`${B}/${p}`, { method:'DELETE', headers:H });
+  console.log(p, r.status);
 }
