@@ -56,6 +56,7 @@ service cloud.firestore {
         && request.resource.data.gov is string && request.resource.data.gov.size() <= 40
         && request.resource.data.endpoint is string && request.resource.data.endpoint.size() <= 500
         && request.resource.data.createdAt is timestamp;
+      allow delete: if true;
     }
   }
 }
