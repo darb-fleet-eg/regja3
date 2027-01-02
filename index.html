@@ -776,7 +776,7 @@ function screenHome(){
     '</button>' +
 
     '<div class="tiles">' +
-      '<button class="tile" data-action="go" data-to="#/price">' + icon('i-search') + '<b>موبايلك بيتساوى كام؟</b><span>سعر المستعمل من إعلانات حقيقية</span></button>' +
+      '<button class="tile" data-action="go" data-to="#/price">' + icon('i-search') + '<b>موبايلك بيساوي كام</b><span>سعر المستعمل من إعلانات حقيقية</span></button>' +
       '<button class="tile" data-action="go" data-to="#/report">' + icon('i-file') + '<b>ورقة البلاغ</b><span>ملخص جاهز للقسم</span></button>' +
       '<button class="tile" data-action="go" data-to="#/family/1">' + icon('i-users') + '<b>جهّز موبايل أهلك</b><span>من غير حساب</span></button>' +
     '</div>' +
@@ -1914,7 +1914,7 @@ function screenSubs(){
 
 
 /* =========================================================
-   موبايلك بيتساوى كام؟ — أسعار المستعمل
+   موبايلك بيساوي كام — أسعار المستعمل
    بتقرا prices/index.json و prices/<model>.json اللي prices.mjs بيكتبهم
    من إعلانات السوق المفتوح. كل رقم جنبه عدد الإعلانات اللي اتحسب منها.
    ========================================================= */
@@ -1932,13 +1932,13 @@ function priceSel(){
 function setPriceSel(p){ try{ localStorage.setItem(PRICE_KEY, JSON.stringify(p)); }catch(e){} }
 
 function screenPrice(){
-  return flowBar('موبايلك بيتساوى كام؟', '#/') +
+  return flowBar('موبايلك بيساوي كام', '#/') +
   '<main class="screen">' +
-    '<h1>موبايلك بيتساوى كام؟</h1>' +
+    '<h1>موبايلك بيساوي كام</h1>' +
     '<p class="lead">أرقام من إعلانات المستعمل الحقيقية اللي بنقراها كل يوم. مفيش تقديرات: كل رقم جنبه عدد الإعلانات اللي اتحسب منها.</p>' +
     '<div class="card">' +
       '<div class="wl-head">دوّر على موديلك</div>' +
-      '<input id="priceQ" data-price-q="1" placeholder="اكتب الموديل… مثال: iPhone 13" autocomplete="off" value="' + esc(priceQ) + '">' +
+      '<input id="priceQ" data-price-q="1" placeholder="اكتب موديل موبايلك…" autocomplete="off" value="' + esc(priceQ) + '">' +
       '<div id="priceList" class="price-list"><div class="tiny">بنجيب القايمة…</div></div>' +
     '</div>' +
     '<div id="priceBody"></div>' +
@@ -1968,15 +1968,35 @@ async function fillPrice(){
 function priceModels(){
   if(!priceData || !Array.isArray(priceData.models)) return [];
   const q = normTxt(priceQ);
-  let list = priceData.models.filter(function(m){ return ((m.all && m.all.n) || 0) > 0; });
   if(q){
-    list = priceData.models.filter(function(m){
+    const hits = priceData.models.filter(function(m){
       const t = normTxt(m.name);
       return q.split(' ').every(function(w){ return t.indexOf(w) !== -1; });
     });
+    hits.sort(function(a, b){ return ((b.all && b.all.n) || 0) - ((a.all && a.all.n) || 0); });
+    return hits.slice(0, 12);
   }
-  list.sort(function(a, b){ return ((b.all && b.all.n) || 0) - ((a.all && a.all.n) || 0); });
-  return list.slice(0, q ? 12 : 8);
+  // من غير بحث: بنخلط البراندات بالتبادل، وبنعرض اللي عنده إعلانات كفاية بس
+  const groups = {};
+  priceData.models.forEach(function(m){
+    if(((m.all && m.all.n) || 0) < 3) return;
+    const b = m.brand || 'other';
+    (groups[b] = groups[b] || []).push(m);
+  });
+  const keys = Object.keys(groups);
+  keys.forEach(function(k){
+    groups[k].sort(function(a, b){ return ((b.all && b.all.n) || 0) - ((a.all && a.all.n) || 0); });
+  });
+  const out = [];
+  for(let i = 0; out.length < 8; i++){
+    let added = false;
+    for(let k = 0; k < keys.length && out.length < 8; k++){
+      const g = groups[keys[k]];
+      if(g[i]){ out.push(g[i]); added = true; }
+    }
+    if(!added) break;
+  }
+  return out;
 }
 
 function priceModel(key){
