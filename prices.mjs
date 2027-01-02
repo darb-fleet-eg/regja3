@@ -386,7 +386,21 @@ function stats(prices) {
       return alt;
     }
   }
-  return statsBase(prices);
+  const base = statsBase(prices);
+  // لو الوسيط واقع تحت ربع الـp75، يعني في عنقود رخيص (تقليد/بait) مسيطر على النص
+  // والأسعار الحقيقية قليلة: بنشيل الرخيص، ولو فضل أقل من ٣ إعلانات الموديل بيتشال.
+  if (base.n >= 4 && base.med && base.p75 && base.med < base.p75 * 0.4) {
+    const cut = base.p75 * 0.4;
+    const kept = vals.filter(p => p >= cut);
+    if (kept.length >= 3) {
+      const alt = statsBase(kept);
+      alt.dropped = (alt.dropped || 0) + (vals.length - kept.length);
+      alt.split = true;
+      return alt;
+    }
+    return { n: 0, min: null, p25: null, med: null, p75: null, max: null, dropped: vals.length };
+  }
+  return base;
 }
 
 function condBlock(st) {
