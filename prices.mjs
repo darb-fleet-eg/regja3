@@ -8,7 +8,9 @@
  *
  * قواعد ثابتة:
  *  - مفيش رقم تقديري. أي رقم مبني على إعلانات موجودة، وعددها مكتوب معاه.
- *  - الإعلانات المكتوب عليها «جديد» أو «زيرو» بتتستبعد (التطبيق للمستعمل).
+ *  - كل إعلان بيتصنّف جديد أو مستعمل من كلمات العنوان (جديد/زيرو/كسر زيرو/متفتحش → جديد،
+ *    مستعمل/استعمال/بحال → مستعمل)، واللي مش واضح بيتحسب مستعمل (الغالب في القسم).
+ *    الأرقام بتتحسب لكل نوع لوحده: byCond.used و byCond.new.
  *  - الأسعار الشاذة بتتستبعد من الإحصاء وبتتعد لوحدها (dropped).
  *  - الإعلانات اللي مش موبايلات (ساعات، تابلت، سماعات، قطع غيار) بتتستبعد.
  *  - الموديل لازم يكون ليه MIN_ADS إعلان على الأقل عشان يظهر في الكتالوج.
@@ -24,7 +26,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
-const OUT_FILE = 'prices.json';
+const OUT_FILE = process.env.PRICES_OUT || 'prices.json';
 const VERSION = 2;
 const SAMPLE_PER_GOV = 3;
 const MIN_PRICE = 300;
@@ -256,9 +258,9 @@ function collectItemLists(node, acc) {
   return acc;
 }
 
-const USED_WORDS = /مستعمل|استعمال|بحال|بطاري|خدش|خدوش|مخربش|كسر/;
-const NEW_WORDS = /زيرو|لم يستخدم|sealed|brand new|new sealed|(^|\s)(ال)?جديد(\s|$)|جديده|جديدة|جديد\./;
-const LIKE_NEW = /بحال(ه|ة) الجديد|زي الجديد|كانه جديد|كأنه جديد|شبه جديد|كسر زيرو/;
+const USED_WORDS = /مستعمل|استعمال|بحال|بطاري|خدش|خدوش|مخربش/;
+const NEW_WORDS = /زيرو|متفتحش|متفتح|لم يفتح|لم يستخدم|لسه متغلف|sealed|brand new|new sealed|\bnew\b|جديد|جديده|جديدة|جديد\.|بالكرتونة|بالكرتونه/;
+const LIKE_NEW = /بحال(ه|ة) الجديد|زي الجديد|كانه جديد|كأنه جديد|شبه جديد/;
 
 function condition(title, desc, itemCondition) {
   const t = ' ' + tokens(title + ' ' + desc).join(' ') + ' ';
@@ -387,6 +389,10 @@ function stats(prices) {
   return statsBase(prices);
 }
 
+function condBlock(st) {
+  return { n: st.n || 0, min: st.min, p25: st.p25, med: st.med, p75: st.p75, max: st.max, dropped: st.dropped || 0 };
+}
+
 function pickSamples(ads, st) {
   const lo = st.p25 ? st.p25 * 0.6 : MIN_PRICE;
   const hi = st.p75 ? st.p75 * 1.6 : MAX_PRICE;
@@ -460,7 +466,6 @@ async function main() {
   const rejectSamples = {};
   for (const slug of Object.keys(byGov)) {
     for (const a of byGov[slug].ads) {
-      if (a.cond === 'new') continue;
       if (BAIT.test(collapse(tokens(a.title).join(' ')))) continue;
       const mk = modelKey(a.title);
       if (!mk) {
@@ -521,6 +526,7 @@ async function main() {
     const mine = allAds.filter(a => a.mk.key === model.key);
     const govBlock = {};
     const allPrices = [];
+    const allNewPrices = [];
     const samplePool = [];
 
     for (const [slug, name] of GOVS) {
@@ -530,12 +536,17 @@ async function main() {
         continue;
       }
       const inGov = mine.filter(a => a.gov === slug);
-      const st = stats(inGov.map(a => a.price));
-      if (!st.n) {
+      const usedInGov = inGov.filter(a => a.cond !== 'new');
+      const newInGov = inGov.filter(a => a.cond === 'new');
+      const stU = stats(usedInGov.map(a => a.price));
+      const stN = stats(newInGov.map(a => a.price));
+      const st = stU;
+      if (!stU.n && !stN.n) {
         govBlock[slug] = { name, status: g.blocked && !g.pagesRead ? 'error' : 'none', n: 0, checkedAt: iso(), ads: [] };
         continue;
       }
-      allPrices.push(...inGov.map(a => a.price).filter(Number.isFinite));
+      allPrices.push(...usedInGov.map(a => a.price).filter(Number.isFinite));
+      allNewPrices.push(...newInGov.map(a => a.price).filter(Number.isFinite));
       const samples = pickSamples(inGov, st).map(a => {
         const old = prevAd.get(a.id);
         const out = { id: a.id, title: a.title, price: a.price, url: a.url, image: a.image };
@@ -544,8 +555,9 @@ async function main() {
       });
       samplePool.push(...samples);
       govBlock[slug] = {
-        name, status: 'ok', n: st.n, min: st.min, p25: st.p25, med: st.med, p75: st.p75,
-        max: st.max, dropped: st.dropped, checkedAt: iso(), ads: samples
+        name, status: 'ok', n: stU.n, min: stU.min, p25: stU.p25, med: stU.med, p75: stU.p75,
+        max: stU.max, dropped: stU.dropped, checkedAt: iso(), ads: samples,
+        byCond: { used: condBlock(stU), new: condBlock(stN) }
       };
     }
 
@@ -554,19 +566,21 @@ async function main() {
     }
 
     const all = stats(allPrices);
+    const allNew = stats(allNewPrices);
     const file = {
       v: VERSION, key: model.key, name: model.name, brand: model.brand, updatedAt: iso(),
       all: { n: all.n, min: all.min, p25: all.p25, med: all.med, p75: all.p75, max: all.max, dropped: all.dropped },
+      byCond: { used: condBlock(all), new: condBlock(allNew) },
       govsWithData: Object.keys(govBlock).filter(k => govBlock[k].status === 'ok').length,
       govs: govBlock
     };
-    if ((file.all.n || 0) < 2) { log(`  ${model.key}: اتشال (إعلان واحد بعد التنضيف)`); continue; }
+    if ((file.all.n || 0) < 2 && (file.byCond.new.n || 0) < 2) { log(`  ${model.key}: اتشال (إعلان واحد بعد التنضيف)`); continue; }
     if (/ultra|pro max|برو ماكس|الترا/i.test(model.name) && (file.all.p75 || 0) < 15000 && (file.all.med || 0) < 15000) {
       log(`  ${model.key}: اتشال (سعر غير منطقي لموديل فلاجشيب)`); continue;
     }
     out.models.push({
       key: model.key, name: model.name, brand: model.brand,
-      all: file.all, govs: file.govs, govsWithData: file.govsWithData, updatedAt: file.updatedAt
+      all: file.all, byCond: file.byCond, govs: file.govs, govsWithData: file.govsWithData, updatedAt: file.updatedAt
     });
   }
 

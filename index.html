@@ -240,6 +240,11 @@ strong{font-weight:600}
 }
 
 
+/* ---------- اختيار مستعمل/جديد ---------- */
+.seg{display:flex;gap:6px;background:#E9EFF1;border-radius:14px;padding:4px;margin:0 0 12px}
+.seg-btn{flex:1;padding:10px 12px;border:0;border-radius:11px;font:inherit;font-weight:700;color:#41565F;background:transparent;cursor:pointer}
+.seg-btn.on{background:#0D5C52;color:#fff;box-shadow:0 2px 6px rgba(13,92,82,.22)}
+
 /* ---------- صور الجهاز ---------- */
 html,body{overflow-x:clip;max-width:100%}
 .photo-strip{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
@@ -1182,6 +1187,14 @@ document.addEventListener('click', function(e){
     return;
   }
   if(act === 'photo-del'){ const id = Number(t.getAttribute('data-id')); photoDelete(id).then(paintPhotos); return; }
+  if(act === 'price-cond'){
+    const cur = priceSel();
+    cur.cond = t.getAttribute('data-cond') === 'new' ? 'new' : 'used';
+    cur.model = '';
+    setPriceSel(cur);
+    render();
+    return;
+  }
   if(act === 'price-pick'){ pickPriceModel(t.getAttribute('data-key')); return; }
   if(act === 'price-gov'){ const sel = priceSel(); sel.gov = t.getAttribute('data-gov'); setPriceSel(sel); renderPriceBody(); return; }
   if(act === 'watch-start'){
@@ -2638,9 +2651,9 @@ let priceData = null, priceErr = '', priceQ = '';
 function priceSel(){
   try{
     const j = JSON.parse(localStorage.getItem(PRICE_KEY) || 'null');
-    if(j && typeof j === 'object') return { model: j.model || '', gov: j.gov || '' };
+    if(j && typeof j === 'object') return { model: j.model || '', gov: j.gov || '', cond: j.cond === 'new' ? 'new' : 'used' };
   }catch(e){}
-  return { model: '', gov: '' };
+  return { model: '', gov: '', cond: 'used' };
 }
 function setPriceSel(p){ try{ localStorage.setItem(PRICE_KEY, JSON.stringify(p)); }catch(e){} }
 
@@ -2648,7 +2661,11 @@ function screenPrice(){
   return flowBar('موبايلك بيساوي كام؟', '#/') +
   '<main class="screen">' +
     '<h1>موبايلك بيساوي كام؟</h1>' +
-    '<p class="lead">أرقام من إعلانات المستعمل الحقيقية اللي بنقراها كل يوم. مفيش تقديرات: كل رقم جنبه عدد الإعلانات اللي اتحسب منها.</p>' +
+    '<p class="lead">أرقام من إعلانات حقيقية اللي بنقراها كل يوم. اختار مستعمل أو جديد، وكل رقم جنبه عدد الإعلانات اللي اتحسب منها.</p>' +
+    '<div class="seg" role="group" aria-label="نوع الجهاز">' +
+      '<button type="button" class="seg-btn' + (priceSel().cond === 'used' ? ' on' : '') + '" data-action="price-cond" data-cond="used">مستعمل</button>' +
+      '<button type="button" class="seg-btn' + (priceSel().cond === 'new' ? ' on' : '') + '" data-action="price-cond" data-cond="new">جديد</button>' +
+    '</div>' +
     '<div class="card">' +
       '<div class="wl-head">دوّر على موديلك</div>' +
       '<input id="priceQ" data-price-q="1" placeholder="اكتب موديل موبايلك…" autocomplete="off" value="' + esc(priceQ) + '">' +
@@ -2717,6 +2734,26 @@ function modelSearchBlob(m){
   return normAr(m.name) + ' | ' + normAr(ar);
 }
 
+function condStats(o, cond){
+  if(!o) return { n: 0 };
+  if(o.byCond && o.byCond[cond]) return o.byCond[cond];
+  return cond === 'used' ? (o.all || o) : { n: 0 };
+}
+
+const COND_LABEL = { used: 'مستعمل', new: 'جديد' };
+
+function brandFromQuery(q){
+  const t = normAr(q);
+  const words = Object.keys(BRAND_AR);
+  for(let i = 0; i < words.length; i++){
+    if(t.indexOf(normAr(BRAND_AR[words[i]])) !== -1) return words[i];
+  }
+  for(let i = 0; i < words.length; i++){
+    if(t.indexOf(words[i]) !== -1) return words[i];
+  }
+  return '';
+}
+
 function mixBrands(list, limit){
   const groups = {};
   list.forEach(function(m){
@@ -2741,24 +2778,46 @@ function mixBrands(list, limit){
 
 // موديلات بإعلانات كفاية (٦+) وموديلات بإعلانات قليلة (٢–٥) — الاتنين مخلوطين براندات
 function priceGroups(){
-  if(!priceData || !Array.isArray(priceData.models)) return { solid: [], thin: [] };
+  const sel = priceSel();
+  const cond = sel.cond;
+  const empty = { solid: [], thin: [], suggest: [] };
+  if(!priceData || !Array.isArray(priceData.models)) return empty;
+  const withData = priceData.models.filter(function(m){ return (condStats(m, cond).n || 0) >= 1; });
   const q = normAr(priceQ);
   if(q){
-    const hits = priceData.models.filter(function(m){
+    const hits = withData.filter(function(m){
       const t = modelSearchBlob(m);
       return q.split(' ').every(function(w){ return t.indexOf(w) !== -1; });
     });
-    hits.sort(function(a, b){ return ((b.all && b.all.n) || 0) - ((a.all && a.all.n) || 0); });
-    const solid = hits.filter(function(m){ return ((m.all && m.all.n) || 0) >= 6; }).slice(0, 12);
-    const thin = hits.filter(function(m){ return ((m.all && m.all.n) || 0) < 6; }).slice(0, 12);
-    return { solid: solid, thin: thin };
+    hits.sort(function(a, b){ return (condStats(b, cond).n || 0) - (condStats(a, cond).n || 0); });
+    if(hits.length){
+      const solid = hits.filter(function(m){ return (condStats(m, cond).n || 0) >= 6; }).slice(0, 12);
+      const thin = hits.filter(function(m){ return (condStats(m, cond).n || 0) < 6; }).slice(0, 12);
+      return { solid: solid, thin: thin, suggest: [] };
+    }
+    // مفيش نتيجة: أقرب حاجة — نفس البراند، أو أقرب الموديلات في الاسم
+    const brand = brandFromQuery(priceQ);
+    let near = brand ? withData.filter(function(m){ return m.brand === brand; }) : [];
+    if(!near.length){
+      const qw = q.split(' ').filter(function(w){ return w.length > 1; });
+      near = withData.map(function(m){
+        const t = modelSearchBlob(m);
+        let score = 0;
+        qw.forEach(function(w){ if(t.indexOf(w) !== -1) score++; });
+        return { m: m, score: score };
+      }).filter(function(x){ return x.score > 0; })
+        .sort(function(a, b){ return b.score - a.score; })
+        .map(function(x){ return x.m; });
+    }
+    near.sort(function(a, b){ return (condStats(b, cond).n || 0) - (condStats(a, cond).n || 0); });
+    return { solid: [], thin: [], suggest: near.slice(0, 10) };
   }
-  const solid = priceData.models.filter(function(m){ return ((m.all && m.all.n) || 0) >= 6; });
-  const thin = priceData.models.filter(function(m){
-    const n = (m.all && m.all.n) || 0;
+  const solid = withData.filter(function(m){ return (condStats(m, cond).n || 0) >= 6; });
+  const thin = withData.filter(function(m){
+    const n = (condStats(m, cond).n || 0);
     return n >= 2 && n < 6;
   });
-  return { solid: mixBrands(solid, 8), thin: mixBrands(thin, 6) };
+  return { solid: mixBrands(solid, 8), thin: mixBrands(thin, 6), suggest: [] };
 }
 
 function priceModel(key){
@@ -2774,22 +2833,30 @@ function paintPriceList(){
   if(!priceData){ host.innerHTML = '<div class="tiny">بنجيب القايمة…</div>'; return; }
   const g = priceGroups();
   const sel = priceSel();
-  if(!g.solid.length && !g.thin.length){
-    host.innerHTML = '<div class="tiny">مفيش موديل بالاسم ده في اللي عندنا. جرّب تكتبه أبسط (مثال: «A15» بدل «Samsung Galaxy A15»).</div>';
-    return;
-  }
+  const cond = sel.cond;
   const item = function(m, thin){
-    const n = (m.all && m.all.n) || 0;
+    const st = condStats(m, cond);
+    const n = st.n || 0;
     const ar = modelNameAr(m);
     const title = ar && normAr(ar) !== normAr(m.name) ? m.name + ' — ' + ar : m.name;
     return '<button class="price-item' + (m.key === sel.model ? ' on' : '') + '" data-action="price-pick" data-key="' + esc(m.key) + '">' +
       '<b>' + esc(title) + (thin ? ' <em class="thin-tag">تقديري</em>' : '') + '</b>' +
-      '<span>' + (n ? money(m.all.med) + ' · ' + n + ' إعلان' : 'مفيش إعلانات بعد') + '</span>' +
+      '<span>' + (n ? money(st.med) + ' · ' + n + ' إعلان' : 'مفيش إعلانات بعد') + '</span>' +
     '</button>';
   };
   let html = '';
+  if(g.suggest.length){
+    html += '<div class="tiny" style="margin:2px 0 8px">مفيش إعلانات كفاية للموديل ده — دي أقرب حاجة عندنا (' + COND_LABEL[cond] + ')</div>' +
+      g.suggest.map(function(m){ return item(m, (condStats(m, cond).n || 0) < 6); }).join('');
+    host.innerHTML = html;
+    return;
+  }
+  if(!g.solid.length && !g.thin.length){
+    host.innerHTML = '<div class="tiny">مفيش موديلات ' + COND_LABEL[cond] + ' عندنا لسه. جرّب «' + COND_LABEL[cond === 'used' ? 'new' : 'used'] + '»، أو اكتب اسم الموديل بشكل أبسط.</div>';
+    return;
+  }
   if(g.solid.length){
-    html += '<div class="price-group">إعلانات كفاية (٦ أو أكتر)</div>' + g.solid.map(function(m){ return item(m, false); }).join('');
+    html += '<div class="price-group">إعلانات كفاية (٦ أو أكتر) — ' + COND_LABEL[cond] + '</div>' + g.solid.map(function(m){ return item(m, false); }).join('');
   }
   if(g.thin.length){
     html += '<div class="price-group">موديلات بإعلانات قليلة — الرقم تقديري</div>' + g.thin.map(function(m){ return item(m, true); }).join('');
@@ -2807,12 +2874,13 @@ function pickPriceModel(key){
 
 function priceGovChips(file){
   const sel = priceSel();
+  const cond = sel.cond || 'used';
   const govs = (priceData && priceData.govs) || [];
   let out = '<div class="wl-govs" style="margin-top:4px">' +
     '<button type="button" class="chip-gov' + (!sel.gov ? ' on' : '') + '" data-action="price-gov" data-gov="">كل المحافظات</button>';
   out += govs.map(function(g){
     const b = file && file.govs ? file.govs[g.slug] : null;
-    const n = (b && b.status === 'ok') ? (b.n || 0) : 0;
+    const n = (b && b.status === 'ok') ? ((condStats(b, cond).n) || 0) : 0;
     const label = n >= 3 ? g.name + ' · ' + n : (n ? g.name + ' · ' + n : g.name);
     return '<button type="button" class="chip-gov' + (sel.gov === g.slug ? ' on' : '') + (n >= 3 ? '' : ' dim') + '" data-action="price-gov" data-gov="' + esc(g.slug) + '">' + esc(label) + '</button>';
   }).join('');
@@ -2835,11 +2903,13 @@ function renderPriceBody(){
     return;
   }
 
-  const all = f.all || {};
+  const cond = sel.cond || 'used';
+  const modelC = condStats(f, cond);
   const govBlock = sel.gov && f.govs ? f.govs[sel.gov] : null;
+  const govC = govBlock ? condStats(govBlock, cond) : null;
   const govLabel = govBlock ? govBlock.name : 'كل المحافظات';
-  const useGov = !!(govBlock && govBlock.status === 'ok' && (govBlock.n || 0) >= 3);
-  const useAll = (all.n || 0) >= 3;
+  const useGov = !!(govC && govBlock.status === 'ok' && (govC.n || 0) >= 3);
+  const useAll = (modelC.n || 0) >= 3;
 
   const head = '<div class="card" style="margin-top:14px">' +
     '<div class="wl-head">' + esc(f.name) + (modelNameAr(f) && normAr(modelNameAr(f)) !== normAr(f.name) ? ' — ' + esc(modelNameAr(f)) : '') + '</div>' +
@@ -2848,18 +2918,18 @@ function renderPriceBody(){
 
   let body = '';
   if(useGov || useAll){
-    const src = useGov ? govBlock : all;
+    const src = useGov ? govC : modelC;
     const scope = useGov ? govLabel : 'المحافظات اللي بنغطيها';
     let note = '';
     if(useGov){
-      note = 'الأرقام دي من إعلانات ' + govLabel + ' بس.';
+      note = 'الأرقام دي من إعلانات ' + COND_LABEL[cond] + ' في ' + govLabel + ' بس.';
     }else if(govBlock){
-      const gn = (govBlock.n || 0);
+      const gn = (govC && govC.n) || 0;
       note = (gn === 0)
-        ? 'مفيش ولا إعلان لـ«' + f.name + '» في ' + govLabel + ' دلوقتي. الأرقام اللي تحت على مستوى ' + scope + '، مش محافظتك.'
-        : 'في ' + govLabel + ' ' + gn + ' إعلان بس — أقل من ٣، فمش بنطلع منهم رقم. الأرقام اللي تحت على مستوى ' + scope + '، مش محافظتك.';
+        ? 'مفيش ولا إعلان ' + COND_LABEL[cond] + ' لـ«' + f.name + '» في ' + govLabel + ' دلوقتي. الأرقام اللي تحت على مستوى ' + scope + '، مش محافظتك.'
+        : 'في ' + govLabel + ' ' + gn + ' إعلان ' + COND_LABEL[cond] + ' بس — أقل من ٣، فمش بنطلع منهم رقم. الأرقام اللي تحت على مستوى ' + scope + '، مش محافظتك.';
     }else{
-      note = 'الأرقام دي على مستوى ' + scope + ' (مش محافظة واحدة).';
+      note = 'الأرقام دي ' + COND_LABEL[cond] + ' على مستوى ' + scope + ' (مش محافظة واحدة).';
     }
     const thin = (src.n || 0) < 6;
     body += '<div class="card price-big' + (thin ? ' thin' : '') + '">' +
@@ -2877,15 +2947,15 @@ function renderPriceBody(){
       'لو عايز تشوف الإعلانات ولينكاتها، ده في «راقب الإعلانات».</p>';
   }else{
     body += '<div class="empty">' + icon('i-search') +
-      '<b>مفيش إعلانات كفاية لـ«' + esc(f.name) + '»</b>' +
+      '<b>مفيش إعلانات ' + COND_LABEL[cond] + ' كفاية لـ«' + esc(f.name) + '»</b>' +
       '<p>' + (sel.gov && govBlock ? 'في ' + esc(govLabel) + ' ' : '') + 'عدد الإعلانات اللي عندنا أقل من ٣، ومش بنطلع رقم من إعلان أو اتنين.</p>' +
-      '<p class="tiny">جرّب «كل المحافظات»، أو افتح البحث على السوق المفتوح بنفسك.</p></div>';
+      '<p class="tiny">جرّب «كل المحافظات» أو بدّل بين «مستعمل» و«جديد»، أو افتح البحث على السوق المفتوح بنفسك.</p></div>';
   }
 
   body += '<div class="note" style="margin-top:14px">' + icon('i-alert') +
     '<div>الأرقام دي من <b>إعلانات معروضة للبيع</b> على السوق المفتوح، مش أسعار بيع مؤكدة. ' +
-    'الإعلانات المكتوب عليها «جديد» أو «زيرو» مش محسوبة، والأسعار الشاذة بتتستبعد. ' +
-    'علامة «تاجر» بتظهر لما نكون عارفينها من صفحة الإعلان.</div></div>' +
+    'إنت شايف أرقام <b>' + COND_LABEL[cond] + '</b> بس — النوع التاني ليه أرقامه لوحده، والأسعار الشاذة بتتستبعد. ' +
+    'الإعلان اللي مش واضح من عنوانه إنه جديد بيتحسب مستعمل.</div></div>' +
     '<button class="card-cta" data-action="go" data-to="#/watch" style="margin-top:12px">' +
       '<span class="ic">' + icon('i-radar') + '</span>' +
       '<span class="t"><b>موبايلك اتسرق؟ راقب الإعلانات</b><span>بندوّر على موديلك في إعلانات المستعمل</span></span>' +
