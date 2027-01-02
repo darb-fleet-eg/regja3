@@ -1,9 +1,8 @@
 rules_version = '2';
 
-// رجعه — قواعد قاعدة البيانات
-// - activations: التطبيق يقدر يعمل طلب «مستني» بس، ومحدش يقدر يفعّله غير المالك.
-// - fbads: قراءة بس (بيتكتب من GitHub Actions بحساب الخدمة).
-// - watches: اشتراكات الإشعارات (إنشاء/تحديث بشكل محدود).
+// رجعه — قواعد قاعدة البيانات (حماية على السيرفر)
+// كل جهاز بيعمل تسجيل دخول مجهول وبيبقى له uid. قراءة الإعلانات مسموحة
+// للسيرفر بس لو فيه ريكورد تفعيل نشط للـuid ده ولسه ما خلصش.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -12,16 +11,38 @@ service cloud.firestore {
         && request.auth.token.email_verified == true
         && request.auth.token.email == 'mhmuod111111@gmail.com';
     }
+    function signedIn() { return request.auth != null; }
 
-    // الطلب اللي التطبيق مسموح يكتبه: pending، من غير أي تاريخ تفعيل
-    function pendingOnly(d) {
+    function myActivation() {
+      return get(/databases/$(database)/documents/activations/$(request.auth.uid)).data;
+    }
+    function activeSub() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/activations/$(request.auth.uid))
+        && myActivation().status == 'active'
+        && myActivation().expiresAt > request.time;
+    }
+
+    function codeDoc(c) {
+      return get(/databases/$(database)/documents/codes/$(c)).data;
+    }
+    function codeActive(c) {
+      return c is string
+        && c.matches('^[A-Z0-9]{3}-[A-Z0-9]{3}$')
+        && exists(/databases/$(database)/documents/codes/$(c))
+        && codeDoc(c).status == 'active'
+        && codeDoc(c).expiresAt > request.time;
+    }
+
+    // طلب تفعيل مستني موافقة
+    function pendingShape(d) {
       return d.status == 'pending'
         && !('expiresAt' in d)
         && !('approvedAt' in d)
         && !('approvedBy' in d)
-        && d.keys().hasOnly(['code', 'deviceId', 'model', 'gov', 'status', 'createdAt', 'price', 'plan'])
+        && d.keys().hasOnly(['code', 'uid', 'model', 'gov', 'status', 'createdAt', 'price', 'plan'])
         && d.code is string && d.code.matches('^[A-Z0-9]{3}-[A-Z0-9]{3}$')
-        && d.deviceId is string && d.deviceId.size() >= 16 && d.deviceId.size() <= 64
+        && d.uid is string && d.uid.size() >= 8 && d.uid.size() <= 64
         && d.model is string && d.model.size() <= 80
         && d.gov is string && d.gov.size() <= 40
         && d.price is int
@@ -31,39 +52,64 @@ service cloud.firestore {
         && d.createdAt < request.time + duration.value(1, 'h');
     }
 
-    match /activations/{deviceId} {
-      // التطبيق بيقرا تفعيل الجهاز بتاعه هو بس (بالـ id)، مش بيلف على الجدول
-      allow get: if true;
+    // تفعيل بيتعمل من كود نشط (استعادة على جهاز/متصفح تاني) — من غير ما يعدي مدة الكود
+    function activeFromCode(d) {
+      return d.status == 'active'
+        && d.keys().hasOnly(['code', 'uid', 'model', 'gov', 'status', 'createdAt', 'expiresAt'])
+        && d.uid is string && d.uid == request.auth.uid
+        && d.code is string
+        && codeActive(d.code)
+        && d.expiresAt is timestamp
+        && d.expiresAt <= codeDoc(d.code).expiresAt
+        && d.model is string && d.model.size() <= 80
+        && d.gov is string && d.gov.size() <= 40
+        && d.createdAt is timestamp;
+    }
+
+    match /activations/{uid} {
+      allow get: if isOwner() || (signedIn() && request.auth.uid == uid);
       allow list: if isOwner();
-      allow create: if pendingOnly(request.resource.data)
-                    && request.resource.data.deviceId == deviceId;
-      // المالك بس هو اللي بيحوّل الطلب لـ active ويحدد expiresAt
+      allow create: if isOwner()
+        || (signedIn() && request.auth.uid == uid
+            && (pendingShape(request.resource.data) || activeFromCode(request.resource.data)));
       allow update: if isOwner()
-                    || (pendingOnly(request.resource.data)
-                        && request.resource.data.deviceId == deviceId);
+        || (signedIn() && request.auth.uid == uid
+            && (pendingShape(request.resource.data) || activeFromCode(request.resource.data)));
       allow delete: if isOwner();
     }
 
-    // فهرس الأكواد: بيخلي أي متصفح يستعيد التفعيل بالكود من غير ما يلف على الجدول
+    // فهرس الأكواد: الكود هو اللي بيتنقل بين الأجهزة
     match /codes/{code} {
-      allow get: if true;
+      allow get: if signedIn();
       allow list: if isOwner();
-      allow create: if !exists()
+      allow create: if signedIn()
         && code.matches('^[A-Z0-9]{3}-[A-Z0-9]{3}$')
-        && request.resource.data.keys().hasOnly(['deviceId', 'createdAt'])
-        && request.resource.data.deviceId is string
-        && request.resource.data.deviceId.size() >= 16 && request.resource.data.deviceId.size() <= 64
+        && !exists()
+        && request.resource.data.keys().hasOnly(['uid', 'status', 'createdAt', 'model', 'gov', 'expiresAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && !('expiresAt' in request.resource.data)
         && request.resource.data.createdAt is timestamp
         && request.resource.data.createdAt > request.time - duration.value(24, 'h')
         && request.resource.data.createdAt < request.time + duration.value(1, 'h');
-      allow update, delete: if isOwner();
+      allow update: if isOwner()
+        || (signedIn() && resource.data.uid == request.auth.uid
+            && request.resource.data.status == 'pending'
+            && !('expiresAt' in request.resource.data));
+      allow delete: if isOwner();
     }
 
+    // الإعلانات: قراءة بس، وبتتقرا من GitHub Actions بحساب الخدمة (بيتخطى القواعد)
+    match /ads/{docId} {
+      allow read: if activeSub();
+      allow write: if false;
+    }
     match /fbads/{docId} {
-      allow read: if true;
+      allow read: if activeSub();
       allow write: if false;
     }
 
+    // اشتراكات الإشعارات
     match /watches/{docId} {
       allow read: if false;
       allow create, update: if request.resource.data.keys().hasOnly(['model', 'gov', 'endpoint', 'p256dh', 'auth', 'createdAt', 'active'])

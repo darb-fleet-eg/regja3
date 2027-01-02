@@ -1567,17 +1567,14 @@ async function fillWatch(){
       '<div><b>لسه مبدأتش المراقبة</b><span>اكتب الموديل والمحافظة، ودوس «ابدأ المراقبة».</span></div></div>';
     // بنجيب التغطية عشان نوريها من الأول
     try{
-      const res = await fetch(ADS_URL + '?t=' + Date.now(), { cache: 'no-store' });
-      if(res.ok){ const d = await res.json(); paintCoverage(d); }
+      try{ const d = await fetchAdsData(); paintCoverage(d); }catch(err){}
     }catch(e){}
     return;
   }
   host.innerHTML = watchShell();
   let data = null;
   try{
-    const res = await fetch(ADS_URL + '?t=' + Date.now(), { cache: 'no-store' });
-    if(!res.ok) throw new Error('HTTP ' + res.status);
-    data = await res.json();
+    data = await fetchAdsData();
   }catch(e){
     watchData = null;
     watchError = 'مش قادر أجيب نتائج المراقبة دلوقتي. اتأكد من النت وجرّب تاني.';
@@ -1586,7 +1583,7 @@ async function fillWatch(){
   }
   data.ads = data.ads || [];
   try{
-    const fbr = await fetch('https://firestore.googleapis.com/v1/projects/' + FB.projectId + '/databases/(default)/documents/fbads?pageSize=300&key=' + FB.apiKey, { cache: 'no-store' });
+    const fbr = await fetch('https://firestore.googleapis.com/v1/projects/' + FB.projectId + '/databases/(default)/documents/fbads?pageSize=300&key=' + FB.apiKey, { cache: 'no-store', headers: authHeaders() });
     if(fbr.ok){
       const fbj = await fbr.json();
       (fbj.documents || []).forEach(function(d){
@@ -1784,12 +1781,51 @@ let actTimer = null;
 let actAutoTried = false;
 let actWasActive = false;
 
-function deviceId(){
-  let v = '';
-  try{ v = localStorage.getItem(ACT_DEV_KEY) || ''; }catch(e){}
-  if(!v){ v = randId(); try{ localStorage.setItem(ACT_DEV_KEY, v); }catch(e){} }
-  return v;
+/* ---------- تسجيل دخول مجهول (uid) ---------- */
+const AUTH_KEY = 'regja3_auth_v1';
+let AUTH = { uid:'', token:'', refresh:'', exp:0 };
+let authJob = null;
+
+function authLoad(){
+  try{
+    const j = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null');
+    if(j && j.uid && j.refresh) AUTH = j;
+  }catch(e){}
 }
+function authSave(){
+  try{ localStorage.setItem(AUTH_KEY, JSON.stringify(AUTH)); }catch(e){}
+}
+async function ensureAuth(){
+  if(!AUTH.uid) authLoad();
+  if(AUTH.uid && AUTH.token && AUTH.exp > Date.now() + 120000) return AUTH;
+  if(authJob) return authJob;
+  authJob = (async function(){
+    try{
+      if(AUTH.refresh){
+        const r = await fetch('https://securetoken.googleapis.com/v1/token?key=' + FB.apiKey, {
+          method:'POST', headers:{ 'content-type':'application/x-www-form-urlencoded' },
+          body:'grant_type=refresh_token&refresh_token=' + encodeURIComponent(AUTH.refresh)
+        });
+        if(r.ok){
+          const j = await r.json();
+          AUTH = { uid:j.user_id, token:j.id_token, refresh:j.refresh_token, exp: Date.now() + (Number(j.expires_in || 3600) * 1000) };
+          authSave(); return AUTH;
+        }
+      }
+      const r2 = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + FB.apiKey, {
+        method:'POST', headers:{ 'content-type':'application/json' }, body: JSON.stringify({ returnSecureToken:true })
+      });
+      const j2 = await r2.json();
+      if(!r2.ok || !j2.idToken) throw new Error((j2.error && j2.error.message) || 'auth failed');
+      AUTH = { uid:j2.localId, token:j2.idToken, refresh:j2.refreshToken, exp: Date.now() + (Number(j2.expiresIn || 3600) * 1000) };
+      authSave();
+    }finally{ authJob = null; }
+    return AUTH;
+  })();
+  return authJob;
+}
+function authHeaders(){ return AUTH.token ? { 'authorization':'Bearer ' + AUTH.token } : {}; }
+function uid(){ return AUTH.uid || ''; }
 function actActive(){ return ACT.status === 'active' && ACT.expiresAt > Date.now(); }
 function actDaysLeft(){ return Math.max(0, Math.ceil((ACT.expiresAt - Date.now()) / 86400000)); }
 function newActCode(){
@@ -1803,7 +1839,7 @@ function newActCode(){
 }
 function actUrl(){
   return 'https://firestore.googleapis.com/v1/projects/' + FB.projectId +
-    '/databases/(default)/documents/activations/' + encodeURIComponent(deviceId()) + '?key=' + FB.apiKey;
+    '/databases/(default)/documents/activations/' + encodeURIComponent(uid()) + '?key=' + FB.apiKey;
 }
 function tsMs(v){ return (v && v.timestampValue) ? (Date.parse(v.timestampValue) || 0) : 0; }
 function fmtDate(ms){
@@ -1815,7 +1851,8 @@ function expDate(){ return fmtDate(ACT.expiresAt); }
 
 async function loadActivation(){
   try{
-    const res = await fetch(actUrl() + '&t=' + Date.now(), { cache:'no-store' });
+    await ensureAuth();
+    const res = await fetch(actUrl() + '&t=' + Date.now(), { cache:'no-store', headers: authHeaders() });
     if(res.status === 404){
       ACT.loaded = true; ACT.status = 'none'; ACT.code = ''; ACT.expiresAt = 0; ACT.error = '';
       return ACT;
@@ -1850,7 +1887,7 @@ async function startActivation(){
   const now = Date.now();
   const body = { fields:{
     code:{ stringValue: code },
-    deviceId:{ stringValue: deviceId() },
+    uid:{ stringValue: uid() },
     model:{ stringValue: model },
     gov:{ stringValue: gov },
     status:{ stringValue: 'pending' },
@@ -1859,11 +1896,18 @@ async function startActivation(){
     plan:{ stringValue: PAY.days + 'd' }
   }};
   try{
-    const res = await fetch(actUrl(), { method:'PATCH', headers:{ 'content-type':'application/json' }, body: JSON.stringify(body) });
+    await ensureAuth();
+    const res = await fetch(actUrl(), { method:'PATCH', headers: Object.assign({ 'content-type':'application/json' }, authHeaders()), body: JSON.stringify(body) });
     if(!res.ok) throw new Error('HTTP ' + res.status);
     // فهرس الأكواد: يخلي أي متصفح تاني يقدر يستعيد التفعيل بالكود
-    const cbody = { fields:{ deviceId:{ stringValue: deviceId() }, createdAt:{ timestampValue: new Date(now).toISOString() } } };
-    const cres = await fetch(codeUrl(code), { method:'PATCH', headers:{ 'content-type':'application/json' }, body: JSON.stringify(cbody) });
+    const cbody = { fields:{
+      uid:{ stringValue: uid() },
+      status:{ stringValue: 'pending' },
+      createdAt:{ timestampValue: new Date(now).toISOString() },
+      model:{ stringValue: model },
+      gov:{ stringValue: gov }
+    } };
+    const cres = await fetch(codeUrl(code), { method:'PATCH', headers: Object.assign({ 'content-type':'application/json' }, authHeaders()), body: JSON.stringify(cbody) });
     if(!cres.ok) throw new Error('code HTTP ' + cres.status);
     ACT = { loaded:true, status:'pending', code:code, expiresAt:0, model:model, gov:gov, createdAt:now, busy:false, error:'' };
     toast('الكود جاهز — حوّل المبلغ وابعته');
@@ -1907,45 +1951,43 @@ async function restoreByCode(raw){
   const say = function(t, bad){ if(msg){ msg.textContent = t; msg.style.color = bad ? 'var(--danger)' : 'var(--primary)'; } };
   if(!/^[A-Z0-9]{3}-[A-Z0-9]{3}$/.test(code)){ say('الكود شكله مش مظبوط — ٦ حروف وأرقام زي ABC-123', true); return; }
   say('بندوّر على الكود…');
-  let device = '';
+  let status = '', exp = 0, cModel = '', cGov = '';
   try{
-    const r = await fetch(codeUrl(code) + '&t=' + Date.now(), { cache:'no-store' });
+    await ensureAuth();
+    const r = await fetch(codeUrl(code) + '&t=' + Date.now(), { cache:'no-store', headers: authHeaders() });
     if(r.status === 404){ say('الكود ده مش موجود. اتأكد من الحروف والأرقام وجرّب تاني.', true); return; }
     if(!r.ok) throw new Error('HTTP ' + r.status);
     const j = await r.json();
-    device = (j.fields && j.fields.deviceId && j.fields.deviceId.stringValue) || '';
-    if(!device) throw new Error('bad code doc');
-  }catch(e){ say('مش قادر أدوّر على الكود دلوقتي — اتأكد من النت', true); return; }
-  try{
-    const r2 = await fetch('https://firestore.googleapis.com/v1/projects/' + FB.projectId +
-      '/databases/(default)/documents/activations/' + encodeURIComponent(device) + '?key=' + FB.apiKey + '&t=' + Date.now(), { cache:'no-store' });
-    if(r2.status === 404){ say('الكود ده مش مربوط بتفعيل. كلّم صاحب التطبيق.', true); return; }
-    if(!r2.ok) throw new Error('HTTP ' + r2.status);
-    const j2 = await r2.json();
-    const f = j2.fields || {};
+    const f = j.fields || {};
     const g = function(k){ return (f[k] && f[k].stringValue) ? f[k].stringValue : ''; };
-    const status = g('status');
-    const exp = tsMs(f.expiresAt);
-    if(status === 'active' && exp > Date.now()){
-      try{ localStorage.setItem(ACT_DEV_KEY, device); }catch(e){}
+    status = g('status');
+    exp = tsMs(f.expiresAt);
+    cModel = g('model');
+    cGov = g('gov');
+  }catch(e){ say('مش قادر أدوّر على الكود دلوقتي — اتأكد من النت', true); return; }
+  if(status === 'active' && exp > Date.now()){
+    try{
+      const body = { fields:{
+        code:{ stringValue: code },
+        uid:{ stringValue: uid() },
+        model:{ stringValue: cModel },
+        gov:{ stringValue: cGov },
+        status:{ stringValue: 'active' },
+        createdAt:{ timestampValue: new Date().toISOString() },
+        expiresAt:{ timestampValue: new Date(exp).toISOString() }
+      } };
+      const rr = await fetch(actUrl(), { method:'PATCH', headers: Object.assign({ 'content-type':'application/json' }, authHeaders()), body: JSON.stringify(body) });
+      if(!rr.ok) throw new Error('HTTP ' + rr.status);
       await loadActivation();
       say('تم — المراقبة اتفتحت لحد ' + fmtDate(exp));
       toast('المراقبة اتفتحت لحد ' + fmtDate(exp));
       setTimeout(function(){ go('#/watch'); }, 900);
       return;
-    }
-    if(status === 'pending'){
-      try{ localStorage.setItem(ACT_DEV_KEY, device); }catch(e){}
-      await loadActivation();
-      say('الكود ده لسه مستني موافقة صاحب التطبيق. هنفتح المراقبة أول ما يوافق.');
-      return;
-    }
-    if(status === 'active' && exp && exp <= Date.now()){
-      say('الكود ده كان شغال لحد ' + fmtDate(exp) + ' وخلص. محتاج تجديد.', true);
-      return;
-    }
-    say('الكود ده مش مفعّل. كلّم صاحب التطبيق.', true);
-  }catch(e){ say('مش قادر أقرا التفعيل دلوقتي — جرّب تاني', true); }
+    }catch(e){ say('مش قادر أفتح التفعيل على الجهاز ده — جرّب تاني', true); return; }
+  }
+  if(status === 'pending'){ say('الكود ده لسه مستني موافقة صاحب التطبيق. هنفتح المراقبة أول ما يوافق.', true); return; }
+  if(status === 'active' && exp && exp <= Date.now()){ say('الكود ده كان شغال لحد ' + fmtDate(exp) + ' وخلص. محتاج تجديد.', true); return; }
+  say('الكود ده مش مفعّل. كلّم صاحب التطبيق.', true);
 }
 
 function screenRestore(){
@@ -2179,12 +2221,17 @@ async function adminApprove(id){
   render();
   try{
     const m = FBMOD;
+    const expTs = m.f.Timestamp.fromMillis(Date.now() + PAY.days * 86400000);
+    const row = (ADM.list || []).find(function(x){ return x.id === id; }) || {};
     await m.f.updateDoc(m.f.doc(m.db, 'activations', id), {
       status: 'active',
-      expiresAt: m.f.Timestamp.fromMillis(Date.now() + PAY.days * 86400000),
+      expiresAt: expTs,
       approvedAt: m.f.serverTimestamp(),
       approvedBy: ADM.user
     });
+    if(row.code){
+      try{ await m.f.updateDoc(m.f.doc(m.db, 'codes', row.code), { status: 'active', expiresAt: expTs }); }catch(e){}
+    }
     ADM.busy = '';
     toast('اتفعّل ' + PAY.days + ' يوم');
     await adminLoad();
@@ -2205,7 +2252,7 @@ function adminRow(r){
     '<div class="top"><span class="code">' + esc(r.code || '—') + '</span>' + chip + '</div>' +
     '<p class="tiny" style="margin:7px 0 0">' + esc(r.model || 'موديل مش مكتوب') + ' · ' + esc(govTxt) + '</p>' +
     '<p class="tiny" style="margin:2px 0 0">' + (r.createdMs ? esc(relTime(new Date(r.createdMs).toISOString())) : '—') +
-      ' · جهاز ' + esc(String(r.deviceId).slice(0, 8)) + '</p>' +
+      ' · uid ' + esc(String(r.deviceId).slice(0, 10)) + '</p>' +
     (pend ? '<button class="btn btn-primary btn-sm" style="margin-top:10px" data-action="adm-approve" data-id="' + esc(r.id) + '">' +
       (ADM.busy === r.id ? 'بنجهّز…' : 'موافق — ' + PAY.days + ' يوم') + '</button>' : '') +
   '</div>';
@@ -2418,15 +2465,15 @@ async function unsubscribeAll(){
 
 async function refreshBadge(){
   try{
+    if(!actActive()) return;
     const wl = watchList();
     const models = wl.models.length ? wl.models : ['Samsung A20s'];
     const govs = wl.govs.length ? wl.govs : ['cairo'];
-    const res = await fetch(ADS_URL + '?t=' + Date.now(), { cache: 'no-store' });
-    if(!res.ok) return;
-    const data = await res.json();
+    let data;
+    try{ data = await fetchAdsData(); }catch(err){ return; }
     data.ads = data.ads || [];
     try{
-      const fbr = await fetch('https://firestore.googleapis.com/v1/projects/' + FB.projectId + '/databases/(default)/documents/fbads?pageSize=300&key=' + FB.apiKey, { cache: 'no-store' });
+      const fbr = await fetch('https://firestore.googleapis.com/v1/projects/' + FB.projectId + '/databases/(default)/documents/fbads?pageSize=300&key=' + FB.apiKey, { cache: 'no-store', headers: authHeaders() });
       if(fbr.ok){
         const fbj = await fbr.json();
         (fbj.documents || []).forEach(function(d){
