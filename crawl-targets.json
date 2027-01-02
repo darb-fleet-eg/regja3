@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T19:41:28.308Z",
+ "updatedAt": "2027-01-02T07:34:28.725Z",
  "query": "موبايل",
  "budgetPerRun": 10,
  "runsPerDay": 2,
@@ -45,20 +45,40 @@
    "verified": true
   },
   {
+   "slug": "110364562325839",
+   "name": "القليوبية (بنها)",
+   "verified": true,
+   "note": "slug corrected 2027-01-02 via the Marketplace location picker — label: بنها"
+  },
+  {
+   "slug": "108662412498149",
+   "name": "المنوفية (شبين الكوم)",
+   "verified": true,
+   "note": "slug corrected 2027-01-02 via the Marketplace location picker — label: شبين الكوم"
+  },
+  {
    "slug": "kafr-el-sheikh",
    "name": "كفر الشيخ",
    "verified": true,
    "note": "slug corrected 2027-01-01 (was kafrelsheikh)"
   },
   {
+   "slug": "102154523159279",
+   "name": "البحيرة (دمنهور)",
+   "verified": true,
+   "note": "slug corrected 2027-01-02 via the Marketplace location picker — label: دمنهور"
+  },
+  {
    "slug": "ismailia",
    "name": "الإسماعيلية",
-   "verified": false
+   "verified": true,
+   "note": "slug corrected 2027-01-02 via the Marketplace location picker"
   },
   {
    "slug": "suez",
    "name": "السويس",
-   "verified": false
+   "verified": true,
+   "note": "slug corrected 2027-01-02 via the Marketplace location picker"
   },
   {
    "slug": "faiyum",
@@ -75,7 +95,8 @@
   {
    "slug": "minya",
    "name": "المنيا",
-   "verified": false
+   "verified": true,
+   "note": "slug corrected 2027-01-02 via the Marketplace location picker"
   },
   {
    "slug": "asyut",
@@ -86,61 +107,46 @@
   {
    "slug": "sohag",
    "name": "سوهاج",
-   "verified": false
+   "verified": true,
+   "note": "slug corrected 2027-01-02 via the Marketplace location picker"
   },
   {
    "slug": "qena",
    "name": "قنا",
-   "verified": false
+   "verified": true,
+   "note": "slug corrected 2027-01-02 via the Marketplace location picker"
   },
   {
    "slug": "luxor",
    "name": "الأقصر",
-   "verified": false
+   "verified": true,
+   "note": "slug corrected 2027-01-02 via the Marketplace location picker"
   },
   {
    "slug": "aswan",
    "name": "أسوان",
-   "verified": false
+   "verified": true,
+   "note": "slug corrected 2027-01-02 via the Marketplace location picker"
+  },
+  {
+   "slug": "104066399629872",
+   "name": "البحر الأحمر (الغردقة)",
+   "verified": true,
+   "note": "slug corrected 2027-01-02 via the Marketplace location picker — label: الغردقة"
+  },
+  {
+   "slug": "106574379379431",
+   "name": "مطروح",
+   "verified": true,
+   "note": "slug corrected 2027-01-02 via the Marketplace location picker — label: مرسى مطروح"
+  },
+  {
+   "slug": "112219805471432",
+   "name": "شمال سيناء (العريش)",
+   "verified": true,
+   "note": "slug corrected 2027-01-02 via the Marketplace location picker — label: العريش"
   }
  ],
- "notes": "المطابقة بتحصل في التطبيق محليًا على أي موديل، فقائمة models للعلم فقط. verified=true معناها إن الـslug رجّع إعلانات فعليًا. budgetPerRun=10 يعني 10 صفحات بحث في اللفة، والتناوب: اللفة الصبح أول 10، ولفة بالليل اللي بعدهم، فالمحافظات الـ24 بتتغطى كل يوم مرة. أي slug مش verified بيتجرب ويتشال من القائمة لو رجّع صفر إعلانات. | 2027-01-01: every slug was validated by checking whether /marketplace/{slug}/search/ redirects to /marketplace/category/search/. 4 slugs were wrong and are corrected (kafrelsheikh->kafr-el-sheikh, fayoum->faiyum, assiut->asyut, banisuef->beni-suef). 6 could not be resolved by any name tried and moved to unresolvedGovernorates, so they no longer take rotation slots. Governorates are now 18.",
- "unresolvedGovernorates": [
-  {
-   "slug": "banha",
-   "name": "القليوبية (بنها)",
-   "verified": false,
-   "note": "slug could not be resolved on 2027-01-01: /marketplace/banha/search/ redirects to /marketplace/category/search/ and shows the session location instead. Excluded from rotation until a working slug is found."
-  },
-  {
-   "slug": "shebin",
-   "name": "المنوفية (شبين الكوم)",
-   "verified": false,
-   "note": "slug could not be resolved on 2027-01-01: /marketplace/shebin/search/ redirects to /marketplace/category/search/ and shows the session location instead. Excluded from rotation until a working slug is found."
-  },
-  {
-   "slug": "damanhour",
-   "name": "البحيرة (دمنهور)",
-   "verified": false,
-   "note": "slug could not be resolved on 2027-01-01: /marketplace/damanhour/search/ redirects to /marketplace/category/search/ and shows the session location instead. Excluded from rotation until a working slug is found."
-  },
-  {
-   "slug": "hurghada",
-   "name": "البحر الأحمر (الغردقة)",
-   "verified": false,
-   "note": "slug could not be resolved on 2027-01-01: /marketplace/hurghada/search/ redirects to /marketplace/category/search/ and shows the session location instead. Excluded from rotation until a working slug is found."
-  },
-  {
-   "slug": "marsa-matrouh",
-   "name": "مطروح",
-   "verified": false,
-   "note": "slug could not be resolved on 2027-01-01: /marketplace/marsa-matrouh/search/ redirects to /marketplace/category/search/ and shows the session location instead. Excluded from rotation until a working slug is found."
-  },
-  {
-   "slug": "arish",
-   "name": "شمال سيناء (العريش)",
-   "verified": false,
-   "note": "slug could not be resolved on 2027-01-01: /marketplace/arish/search/ redirects to /marketplace/category/search/ and shows the session location instead. Excluded from rotation until a working slug is found."
-  }
- ]
+ "notes": "المطابقة بتحصل في التطبيق محليًا على أي موديل، فقائمة models للعلم فقط. verified=true معناها إن الـslug رجّع إعلانات فعليًا. budgetPerRun=10 يعني 10 صفحات بحث في اللفة، والتناوب: اللفة الصبح أول 10، ولفة بالليل اللي بعدهم، فالمحافظات الـ24 بتتغطى كل يوم مرة. أي slug مش verified بيتجرب ويتشال من القائمة لو رجّع صفر إعلانات. | 2027-01-01: every slug was validated by checking whether /marketplace/{slug}/search/ redirects to /marketplace/category/search/. 4 slugs were wrong and are corrected (kafrelsheikh->kafr-el-sheikh, fayoum->faiyum, assiut->asyut, banisuef->beni-suef). 6 could not be resolved by any name tried and moved to unresolvedGovernorates, so they no longer take rotation slots. Governorates are now 18. | 2027-01-02: all 24 governorates resolve now. The 6 parked ones were resolved through Marketplace own location picker, which returns numeric place slugs (banha 110364562325839, shebin 108662412498149, damanhour 102154523159279, hurghada 104066399629872, marsa-matrouh 106574379379431, arish 112219805471432). unresolvedGovernorates is empty.",
+ "unresolvedGovernorates": []
 }
