@@ -1333,7 +1333,18 @@ function readPhoto(file){
    البيانات بقت لكل محافظة على حدة، والفلتر بيشتغل على اللي اتجمع فعلًا.
    ========================================================= */
 
-const ADS_URL = 'https://raw.githubusercontent.com/darb-fleet-eg/regja3/main/ads.json';
+const ADS_URL = 'https://firestore.googleapis.com/v1/projects/regja3/databases/(default)/documents/ads/latest';
+
+/* الإعلانات بقت في Firestore، وقراءتها مسموحة للسيرفر بس لو الجهاز مفعّل */
+async function fetchAdsData(){
+  await ensureAuth();
+  const res = await fetch(ADS_URL + '?key=' + FB.apiKey + '&t=' + Date.now(), { cache:'no-store', headers: authHeaders() });
+  if(!res.ok) throw new Error('HTTP ' + res.status);
+  const j = await res.json();
+  const p = j.fields && j.fields.payload && j.fields.payload.stringValue;
+  if(!p) throw new Error('empty ads');
+  return JSON.parse(p);
+}
 
 const GOVS = [
   ['cairo','القاهرة'], ['giza','الجيزة'], ['alexandria','الإسكندرية'], ['qalyubia','القليوبية'],
