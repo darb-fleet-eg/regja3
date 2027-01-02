@@ -1948,14 +1948,15 @@ function screenPrice(){
 async function fillPrice(){
   priceErr = '';
   if(!priceData){
-    try{
-      const res = await fetch(PRICE_URL + '?t=' + Date.now(), { cache: 'no-store' });
-      if(!res.ok) throw new Error('HTTP ' + res.status);
-      priceData = await res.json();
-    }catch(e){
-      priceData = null;
-      priceErr = 'مش قادر أجيب الأسعار دلوقتي. اتأكد من النت وجرّب تاني.';
+    const urls = ['prices.json?t=' + Date.now(), PRICE_URL + '?t=' + Date.now()];
+    for(let i = 0; i < urls.length && !priceData; i++){
+      try{
+        const res = await fetch(urls[i], { cache: 'no-store' });
+        if(!res.ok) throw new Error('HTTP ' + res.status);
+        priceData = await res.json();
+      }catch(e){ priceData = null; }
     }
+    if(!priceData) priceErr = 'مش قادر أجيب الأسعار دلوقتي. اتأكد من النت وجرّب تاني.';
   }
   paintPriceList();
   renderPriceBody();
