@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * رجّعه — يزامن إعلانات ماركت من marketplace-ads.json إلى مجموعة fbads في Firestore.
+ * رجّعه — يزامن إعلانات ماركت من marketplace-ads.enc (المشفّر) أو marketplace-ads.json إلى fbads في Firestore.
  * ملف مستقل تمامًا عن ads.json (اللي watch.mjs بيعيد كتابته). لو الملف مش موجود بيخرج 0.
  * idempotent: نفس الإدخال = نفس المستندات (PATCH على نفس الـid).
  * الأسرار: FIREBASE_SERVICE_ACCOUNT (JSON) — بييجي من GitHub Secrets.
@@ -19,8 +19,25 @@ let data;
 try {
   data = JSON.parse(await readFile('marketplace-ads.json', 'utf8'));
 } catch (e) {
-  console.log('[sync] marketplace-ads.json مش موجود — مفيش حاجة تتزامن');
-  process.exit(0);
+  // المسار المشفّر: الملف العلني اتشال 2027-01-02، والحالة بقت بتوصل مشفّرة
+  try {
+    const enc = JSON.parse(await readFile('marketplace-ads.enc', 'utf8'));
+    const key = Buffer.from(process.env.CRAWL_KEY || '', 'hex');
+    if (key.length !== 32) {
+      console.log('[sync] CRAWL_KEY مش موجود أو غلط — مفيش حاجة تتزامن');
+      process.exit(0);
+    }
+    const buf = Buffer.from(enc.data, 'base64');
+    const tag = buf.subarray(buf.length - 16);
+    const ct = buf.subarray(0, buf.length - 16);
+    const d = crypto.createDecipheriv('aes-256-gcm', key, Buffer.from(enc.iv, 'base64'));
+    d.setAuthTag(tag);
+    data = JSON.parse(Buffer.concat([d.update(ct), d.final()]).toString('utf8'));
+    console.log('[sync] فك تشفير marketplace-ads.enc');
+  } catch (e2) {
+    console.log('[sync] مفيش marketplace-ads.json ولا .enc صالح — مفيش حاجة تتزامن');
+    process.exit(0);
+  }
 }
 
 const ads = (data.ads || []).filter(a => a && a.source === 'facebook' && a.id && a.title);
