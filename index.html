@@ -776,7 +776,7 @@ function screenHome(){
     '</button>' +
 
     '<div class="tiles">' +
-      '<button class="tile" data-action="go" data-to="#/price">' + icon('i-search') + '<b>موبايلك بيساوي كام</b><span>سعر المستعمل من إعلانات حقيقية</span></button>' +
+      '<button class="tile" data-action="go" data-to="#/price">' + icon('i-search') + '<b>موبايلك بيساوي كام؟</b><span>سعر المستعمل من إعلانات حقيقية</span></button>' +
       '<button class="tile" data-action="go" data-to="#/report">' + icon('i-file') + '<b>ورقة البلاغ</b><span>ملخص جاهز للقسم</span></button>' +
       '<button class="tile" data-action="go" data-to="#/family/1">' + icon('i-users') + '<b>جهّز موبايل أهلك</b><span>من غير حساب</span></button>' +
     '</div>' +
@@ -1914,7 +1914,7 @@ function screenSubs(){
 
 
 /* =========================================================
-   موبايلك بيساوي كام — أسعار المستعمل
+   موبايلك بيساوي كام؟ — أسعار المستعمل
    بتقرا prices/index.json و prices/<model>.json اللي prices.mjs بيكتبهم
    من إعلانات السوق المفتوح. كل رقم جنبه عدد الإعلانات اللي اتحسب منها.
    ========================================================= */
@@ -1932,9 +1932,9 @@ function priceSel(){
 function setPriceSel(p){ try{ localStorage.setItem(PRICE_KEY, JSON.stringify(p)); }catch(e){} }
 
 function screenPrice(){
-  return flowBar('موبايلك بيساوي كام', '#/') +
+  return flowBar('موبايلك بيساوي كام؟', '#/') +
   '<main class="screen">' +
-    '<h1>موبايلك بيساوي كام</h1>' +
+    '<h1>موبايلك بيساوي كام؟</h1>' +
     '<p class="lead">أرقام من إعلانات المستعمل الحقيقية اللي بنقراها كل يوم. مفيش تقديرات: كل رقم جنبه عدد الإعلانات اللي اتحسب منها.</p>' +
     '<div class="card">' +
       '<div class="wl-head">دوّر على موديلك</div>' +
