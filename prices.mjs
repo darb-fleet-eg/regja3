@@ -148,7 +148,12 @@ const BRANDS = [
 const ID_SUFFIX = ['pro', 'max', 'plus', 'ultra', 'mini', 'lite', 'se', 'fe', 'prime', 'neo', 's', 'e', 'core', 'fan', 'edition', '5g', '4g', 'lte'];
 const STORAGE = ['16', '32', '64', '128', '256', '512', '1024'];
 const NOT_PHONE = /ساعه|ساعة|watch|تابلت|tablet|تاب|ipad|ايباد|matepad|مات باد|سماعه|سماعة|هيدفون|هيدسيت|شاحن|كابل|كفر|جراب|باور بانك|power bank|قطع غيار|اكسسوار|اسكرينه|سكرينه/;
-const BAIT = /عروض|عرض خاص|وفر|استمتع|نفاذ الكمية|اول درجه|أول درجة|اول درجه بعد|كوبي|كوبى|هاي كوبي|مقلد|تقليد|درجة تانية|درجه تانية|درجة اولي|درجه اولي/;
+const BAIT = /عرض|عروض|خصم|وفر|استمتع|نفاذ الكمية|اول درجه|أول درجه|كوبي|كوبى|هاي كوبي|مقلد|تقليد|درجه تانيه|درجه اولي|افضل سعر|اقوي مواصفات|اصدار صيني|فيتنامي|جمله|بالجمله|طبق الاصل|نسخه طبق|تصفيات|قواعد اللعبه|بلا حدود|معاينه قبل/;
+
+// «عرووووووووض» و«سااااامسونج»: بنوحّد الحروف المكررة قبل أي فلتر أو مطابقة
+function collapse(s) {
+  return String(s || '').replace(/(.)\1{1,}/g, '$1');
+}
 const SERIES_SKIP = ['للبيع','بحاله','بحالة','حاله','حالة','مستعمل','مستعمله','الجهاز','جهاز','سعر','جنيه','الف','موبايل','موبايلات','هاتف','تليفون','الاصلي','اصلي','جديد','جديده','جديدة','كسر','خط','ضمان','وارد','على','في','مع','من','بعد','قبل','شهر','شهور','سنه','سنين','يوم','ايام','كام','فقط','نهائي','بدون','معاه','معاها','لون','اللون','سعه','مساحة','مساحه','ذاكرة','ذاكره','كاميرا','كاميره','شاشه','شاشة','بطارية','بطاريه','رام','جيجا','جيجابايت','تيرابايت','بروسيسور','معالج','نظام','اندرويد','ios','اف','f','اف4g'];
 const NOT_MODEL = ['gb', 'جيجا', 'جيجابايت', 'تيرابايت', 'ram', 'رام', 'بطاريه', 'بطارية', 'كاميرا', 'شاشه', 'شاشة', 'ضمان', 'وارد', 'خط', 'جيل', 'الجيل', 'بحاله', 'حاله', 'سعر', 'جنيه', 'الف', 'بسعر'];
 
@@ -315,7 +320,7 @@ function quantile(sorted, q) {
   return Math.round(sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo));
 }
 
-function stats(prices) {
+function statsBase(prices) {
   const vals = prices.filter(p => Number.isFinite(p) && p >= MIN_PRICE && p <= MAX_PRICE).sort((a, b) => a - b);
   if (!vals.length) return { n: 0, min: null, p25: null, med: null, p75: null, max: null, dropped: 0 };
   let kept = vals, dropped = 0;
@@ -333,8 +338,33 @@ function stats(prices) {
   };
 }
 
+// لو الأسعار مكوّنة من عنقودين (إعلانات تقليد/عروض رخيصة جانب أسعار حقيقية)،
+// بنلاقي أكبر فجوة نسبية في الأسعار المرتبة وبنحسب على العنقود الغالي.
+// لو العنقود الغالي أقل من ٣ إعلانات، الموديل بيتشال خالص.
+function stats(prices) {
+  const vals = prices.filter(p => Number.isFinite(p) && p >= MIN_PRICE && p <= MAX_PRICE).sort((a, b) => a - b);
+  if (vals.length < 4) return statsBase(prices);
+  let gapAt = -1, gapRatio = 0;
+  for (let i = 0; i < vals.length - 1; i++) {
+    const ratio = vals[i + 1] / vals[i];
+    if (ratio > gapRatio) { gapRatio = ratio; gapAt = i; }
+  }
+  if (gapRatio >= 2.5 && gapAt >= 1 && (vals.length - gapAt - 1) >= 3) {
+    const upper = vals.slice(gapAt + 1);
+    const alt = statsBase(upper);
+    if (alt.n >= 3) {
+      alt.dropped = (alt.dropped || 0) + (vals.length - upper.length);
+      alt.split = true;
+      return alt;
+    }
+  }
+  return statsBase(prices);
+}
+
 function pickSamples(ads, st) {
-  const priced = ads.filter(a => Number.isFinite(a.price) && a.price >= MIN_PRICE && a.price <= MAX_PRICE);
+  const lo = st.p25 ? st.p25 * 0.6 : MIN_PRICE;
+  const hi = st.p75 ? st.p75 * 1.6 : MAX_PRICE;
+  const priced = ads.filter(a => Number.isFinite(a.price) && a.price >= Math.max(MIN_PRICE, lo) && a.price <= Math.min(MAX_PRICE, hi));
   if (!priced.length) return [];
   const byPrice = [...priced].sort((a, b) => a.price - b.price);
   const chosen = new Map();
@@ -403,7 +433,7 @@ async function main() {
   for (const slug of Object.keys(byGov)) {
     for (const a of byGov[slug].ads) {
       if (a.cond === 'new') continue;
-      if (BAIT.test(tokens(a.title).join(' '))) continue;
+      if (BAIT.test(collapse(tokens(a.title).join(' ')))) continue;
       const mk = modelKey(a.title);
       if (!mk) continue;
       allAds.push({ ...a, gov: slug, mk });
@@ -440,6 +470,7 @@ async function main() {
   let enrichedTotal = 0;
   const enrichBudget = ENRICH ? Math.max(1, Math.round(ENRICH / Math.max(1, catalog.length))) : 0;
 
+  const catalogFinal = [];
   for (const model of catalog) {
     const prev = prevByKey.get(model.key) || null;
     const prevAd = new Map();
@@ -489,6 +520,10 @@ async function main() {
       govsWithData: Object.keys(govBlock).filter(k => govBlock[k].status === 'ok').length,
       govs: govBlock
     };
+    if ((file.all.n || 0) < 3) { log(`  ${model.key}: اتشال (إعلانات قليلة بعد التنضيف)`); continue; }
+    if (/ultra|pro max|برو ماكس|الترا/i.test(model.name) && (file.all.p75 || 0) < 15000) {
+      log(`  ${model.key}: اتشال (سعر غير منطقي لموديل فلاجشيب)`); continue;
+    }
     out.models.push({
       key: model.key, name: model.name, brand: model.brand,
       all: file.all, govs: file.govs, govsWithData: file.govsWithData, updatedAt: file.updatedAt
