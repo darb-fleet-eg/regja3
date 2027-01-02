@@ -410,8 +410,8 @@ html,body{overflow-x:clip;max-width:100%}
 /* ---------- print ---------- */
 @media print{
   body{background:#fff}
-  .no-print{display:none!important}
-  .screen{max-width:none;padding:0}
+  .no-print,.topbar,.tabbar,.nav,.steps{display:none!important}
+  .screen{max-width:none;padding:0;animation:none}
   .sheet{border:0;box-shadow:none;padding:0}
   .sheet .photo img{max-height:240px}
   @page{margin:16mm}
@@ -535,6 +535,49 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(
 .adm-row .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .adm-row .code{font-size:19px;font-weight:700;direction:ltr;letter-spacing:1.5px;color:var(--ink)}
 
+
+/* ---------- إضافات: الجاهزية، الحقيبة، الفحص، الحالات ---------- */
+.score-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.score{display:flex;align-items:baseline;gap:5px;justify-content:center}
+.score b{font-size:44px;font-weight:700;color:var(--primary);letter-spacing:-1.5px;line-height:1}
+.score span{font-size:15px;color:var(--muted)}
+.meter{height:8px;border-radius:99px;background:#E4EAEC;margin:12px 0 0;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--primary);border-radius:99px;transition:width .3s}
+.ck-list{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.ck{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;text-align:start;color:inherit;text-decoration:none}
+.ck.on{border-color:#CFE5DF;background:#F7FBFA}
+.ck .box{width:22px;height:22px;border-radius:7px;border:1.5px solid #C6D2D7;display:grid;place-items:center;flex:none;color:#fff;background:#fff}
+.ck.on .box{background:var(--primary);border-color:var(--primary)}
+.ck .box svg{width:14px;height:14px}
+.ck .t{flex:1;min-width:0}
+.ck .t b{display:block;font-size:14.5px;font-weight:600;line-height:1.4}
+.ck .t span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.ck .ext{color:#AEBAC1}
+.ck .ext svg{width:16px;height:16px}
+.ok-txt{color:var(--primary)!important}
+.warn-txt{color:var(--amber)!important}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.tag{font-size:11.5px;font-weight:600;border-radius:8px;padding:3px 8px;background:#EEF3F4;color:#41565F}
+.tag.ok{background:#E7F1EF;color:#0A4A42}
+.tag.warn{background:var(--amber-soft);color:var(--amber)}
+.tag.bad{background:var(--danger-soft);color:var(--danger)}
+.tl{list-style:none;margin:6px 0 0;padding:0}
+.tl li{position:relative;padding:0 16px 12px 0;margin-inline-start:5px;border-inline-start:2px solid var(--line-2)}
+.tl li:last-child{border-inline-start-color:transparent;padding-bottom:0}
+.tl li:before{content:"";position:absolute;inset-inline-start:-5px;top:6px;width:8px;height:8px;border-radius:99px;background:var(--primary-soft);border:2px solid var(--primary)}
+.tl b{display:block;font-size:13.5px;font-weight:600}
+.tl span{display:block;font-size:11.5px;color:var(--muted)}
+.case-row{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);margin-bottom:10px}
+.case-row .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sec-h{font-size:13px;font-weight:700;color:var(--primary);margin:18px 2px 8px;letter-spacing:-.1px}
+.big-num{font-size:20px;font-weight:700;letter-spacing:-.3px}
+.split{display:flex;gap:10px;flex-wrap:wrap}
+.split > *{flex:1 1 140px}
+.mini-link{font-size:13px;font-weight:600;color:var(--primary);text-decoration:underline}
+.qr-box{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+.qr-box img{width:96px;height:96px;display:block;border-radius:8px;flex:none}
+.offline-dot{font-size:11.5px;color:var(--muted)}
+
 </style>
 </head>
 <body>
@@ -628,7 +671,7 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(
    ========================================================= */
 
 const KEY = 'regja3.v1';
-const DEFAULT = { device:{ model:'', serial:'', photo:'', phone:'', reward:'' }, lastPlace:'', owner:'', updatedAt:'', watch:null, verdicts:{} };
+const DEFAULT = { device:{ model:'', serial:'', photo:'', phone:'', reward:'', invoice:'', buyDate:'', marks:'', boxPhoto:'' }, lastPlace:'', owner:'', updatedAt:'', watch:null, verdicts:{}, quiet:false, contacts:['',''], secure:{}, cases:[], log:[], seen:{}, sell:{}, hand:{} };
 
 let D = loadData();
 let showInfo = false;
@@ -666,17 +709,28 @@ function lockMessage(){
   else lines.push('شكرًا.');
   return lines.join('\n');
 }
-function reportText(){
+function maskVal(s){
+  s = String(s || '');
+  if(!s) return s;
+  if(s.length <= 4) return '•••';
+  return s.slice(0, 3) + '•••' + s.slice(-2);
+}
+function reportText(redact){
   const d = D.device;
   const rows = [
     ['اسم صاحب الجهاز', D.owner || '—'],
     ['الموديل', d.model || '—'],
     ['السيريال / IMEI', d.serial || '—'],
-    ['رقم التواصل', d.phone || '—'],
-    ['آخر مكان معروف', D.lastPlace || '—'],
+    ['حالة الرقم', d.serial ? (imeiCheck(d.serial).ok ? 'متطابق (١٥ رقم)' : 'محتاج مراجعة') : '—'],
+    ['رقم الفاتورة', d.invoice || '—'],
+    ['تاريخ الشراء', d.buyDate || '—'],
+    ['علامات مميزة', d.marks || '—'],
+    ['رقم التواصل', redact ? maskVal(d.phone) : (d.phone || '—')],
+    ['آخر مكان معروف', redact ? maskVal(D.lastPlace) : (D.lastPlace || '—')],
     ['تاريخ تحرير الورقة', today()]
   ];
-  return 'ورقة بيانات جهاز مفقود\n' + rows.map(function(r){ return r[0] + ': ' + r[1]; }).join('\n');
+  return (redact ? 'ورقة بيانات جهاز مفقود (نسخة مخفية)\n' : 'ورقة بيانات جهاز مفقود\n') +
+    rows.map(function(r){ return r[0] + ': ' + r[1]; }).join('\n');
 }
 
 /* ---------- toast / copy ---------- */
@@ -728,6 +782,15 @@ function parseHash(){
   if(p[0] === 'pay') return { name:'pay' };
   if(p[0] === 'restore') return { name:'restore' };
   if(p[0] === 'admin') return { name:'admin' };
+  if(p[0] === 'readiness') return { name:'readiness' };
+  if(p[0] === 'vault') return { name:'vault' };
+  if(p[0] === 'secure') return { name:'secure' };
+  if(p[0] === 'safety') return { name:'safety' };
+  if(p[0] === 'sell') return { name:'sell' };
+  if(p[0] === 'check') return { name:'check' };
+  if(p[0] === 'cases') return { name:'cases' };
+  if(p[0] === 'share') return { name:'share' };
+  if(p[0] === 'log') return { name:'log' };
   return { name:'home' };
 }
 function go(hash){
@@ -747,6 +810,15 @@ function render(){
   else if(r.name === 'ready') html = screenReady();
   else if(r.name === 'pay') html = screenPay();
   else if(r.name === 'restore') html = screenRestore();
+  else if(r.name === 'readiness') html = screenReadiness();
+  else if(r.name === 'vault') html = screenVault();
+  else if(r.name === 'secure') html = screenSecure();
+  else if(r.name === 'safety') html = screenSafety();
+  else if(r.name === 'sell') html = screenSell();
+  else if(r.name === 'check') html = screenCheck();
+  else if(r.name === 'cases') html = screenCases();
+  else if(r.name === 'share') html = screenShare();
+  else if(r.name === 'log') html = screenLog();
   else if(r.name === 'admin') html = screenAdmin();
   else html = screenHome();
   const app = document.getElementById('app');
@@ -788,8 +860,9 @@ function eyebrow(text, danger){
 function screenHome(){
   const d = D.device;
   const ready = hasDevice();
+  const rd = readiness();
   const sub = ready
-    ? (d.model || 'جهاز محفوظ') + (d.serial ? ' · السيريال محفوظ' : '')
+    ? (D.quiet ? 'وضع الخفاء شغّال' : ((d.model || 'جهاز محفوظ') + (d.serial ? ' · السيريال محفوظ' : ''))) + ' · جاهزية ' + rd.score + '%'
     : '٤ خطواط بسيطة وتبقى جاهز';
   return brandBar() +
   '<main class="screen">' +
@@ -827,6 +900,16 @@ function screenHome(){
       '<button class="tile" data-action="go" data-to="#/price">' + icon('i-search') + '<b>موبايلك بيساوي كام؟</b><span>سعر المستعمل من إعلانات حقيقية</span></button>' +
       '<button class="tile" data-action="go" data-to="#/report">' + icon('i-file') + '<b>ورقة البلاغ</b><span>ملخص جاهز للقسم</span></button>' +
       '<button class="tile" data-action="go" data-to="#/family/1">' + icon('i-users') + '<b>جهّز موبايل أهلك</b><span>من غير حساب</span></button>' +
+    '</div>' +
+    '<div class="sec-h">كمان في رجعه</div>' +
+    '<div class="link-list">' +
+      rowLink('#/check', 'i-search', 'افحص قبل ما تشتري', 'السعر طبيعي؟ وقايمة استلام آمنة') +
+      rowLink('#/vault', 'i-key', 'حقيبة إثبات الملكية', 'الفاتورة والعلامات والرقم المسلسل') +
+      rowLink('#/readiness', 'i-shield', 'اختبار الجاهزية', 'درجة من ١٠٠ وإيه الناقص') +
+      rowLink('#/secure', 'i-lock', 'تأمين الحسابات', 'الشريحة والمحافظ والإيميل') +
+      rowLink('#/cases', 'i-file', 'أرشيف الحالات', 'كل حالة وسجلها') +
+      rowLink('#/sell', 'i-copy', 'بتبيع موبايلك؟', 'تهيئة آمنة وإيصال بيع') +
+      rowLink('#/safety', 'i-info', 'الأمان وإخلاء المسؤولية', 'الروابط المزيفة وعدم المواجهة') +
     '</div>' +
 
     '<p class="footline">مفيش تسجيل دخول ومفيش سيرفر.<br>كل بياناتك متخزنة على الموبايل ده بس.</p>' +
@@ -890,7 +973,8 @@ function screenPrepare(mode, step){
         '</label>' +
       '</div>' +
       '<div style="height:12px"></div>' +
-      '<div class="note">' + icon('i-alert') + '<div>لو مش لاقي السيريال دلوقتي، تقدر تسيبه فاضي وتكتبه بعدين.</div></div>';
+      '<div class="note">' + icon('i-alert') + '<div>لو مش لاقي السيريال دلوقتي، تقدر تسيبه فاضي وتكتبه بعدين. بنتأكد من الرقم على الموبايل: لازم يكون ١٥ رقم ومتطابق.</div></div>' +
+      '<p class="tiny" style="text-align:center"><a class="mini-link" href="#/vault">الفاتورة والعلامات المميزة في حقيبة الجهاز</a></p>';
 
     actions = '<div class="row">' +
       '<button class="btn btn-outline" data-action="go" data-to="' + base + '1">رجوع</button>' +
@@ -942,6 +1026,7 @@ const OPERATORS = [
 function screenStolen(step){
   let body = '', actions = '';
   const total = 4;
+  if(step === 1) startCase();
 
   if(step === 1){
     body = eyebrow('خطوة ١ من ٤', true) +
@@ -950,7 +1035,10 @@ function screenStolen(step){
       '<a class="action-link danger" href="https://www.google.com/android/find" target="_blank" rel="noopener">' +
         icon('i-pin') + '<span>افتح Find My Device</span>' + icon('i-external') + '</a>' +
       '<div style="height:12px"></div>' +
-      '<div class="note">' + icon('i-alert') + '<div>لو الجهاز مقفول أو مش متصل بالنت، هتلاقي آخر مكان معروف وتوقيت آخر اتصال. المكان ده هو أهم حاجة تكتبها في البلاغ.</div></div>';
+      '<div class="note">' + icon('i-alert') + '<div>لو الجهاز مقفول أو مش متصل بالنت، هتلاقي آخر مكان معروف وتوقيت آخر اتصال. المكان ده هو أهم حاجة تكتبها في البلاغ.</div></div>' +
+      '<div style="height:12px"></div>' +
+      caseCard() +
+      '<div class="note rose">' + icon('i-alert') + '<div>أي رسالة فيها لينك «اعرف مكان جهازك» أو «تم إيقاف جهازك» غالبًا تصيّد. متضغطش على اللينك — افتح موقع جوجل الرسمي بنفسك.</div></div>';
     actions = '<div class="row">' +
       '<button class="btn btn-outline" data-action="go" data-to="#/">رجوع</button>' +
       '<button class="btn btn-primary" data-action="go" data-to="#/stolen/2">اللي بعدها</button></div>';
@@ -983,7 +1071,9 @@ function screenStolen(step){
       '<p class="lead">اتصل بخدمة عملاء شركتك من أي موبايل، قول إن الموبايل اتسرق، واطلب وقف الخط وتغيير الشريحة. الخط المفتوح بيخلّي اللي معاه الجهاز يستخدمه.</p>' +
       '<div class="op-list">' + ops + '</div>' +
       '<div style="height:12px"></div>' +
-      '<div class="note">' + icon('i-key') + '<div>وبعد كده غيّر باسورد حساب جوجل من جهاز تاني. ده اللي بيقفل حسابك عن الجهاز المسروق.</div></div>';
+      '<div class="note">' + icon('i-key') + '<div>وبعد كده غيّر باسورد حساب جوجل من جهاز تاني. ده اللي بيقفل حسابك عن الجهاز المسروق.</div></div>' +
+      '<div style="height:10px"></div>' +
+      rowLink('#/secure', 'i-shield', 'تأمين الحسابات المرتبطة بالرقم', 'المحافظ والإيميل وواتساب — بالترتيب');
     actions = '<div class="row">' +
       '<button class="btn btn-outline" data-action="go" data-to="#/stolen/2">رجوع</button>' +
       '<button class="btn btn-primary" data-action="go" data-to="#/stolen/4">اللي بعدها</button></div>';
@@ -1005,10 +1095,16 @@ function screenStolen(step){
           '<span class="ext">' + icon('i-chev-left') + '</span></a>' +
       '</div>' +
       '<div style="height:12px"></div>' +
-      '<div class="note">' + icon('i-alert') + '<div>قسم الشرطة بيسأل على الرقم المسلسل غالبًا. لو مش حافظه، ابقى حاططه وقت التجهيز وهتلاقيه في ورقة البلاغ.</div></div>';
+      '<div class="note">' + icon('i-alert') + '<div>قسم الشرطة بيسأل على الرقم المسلسل غالبًا. لو مش حافظه، ابقى حاططه وقت التجهيز وهتلاقيه في ورقة البلاغ.</div></div>' +
+      '<div class="card">' +
+        '<div class="wl-head">قبل ما تتحرك</div>' +
+        '<p class="small" style="margin:0 0 10px"><b>متذهبش لوحدك</b> للمكان اللي ظاهر على الخريطة. صوّر الشاشة والتوقيت، وقدّم البلاغ، وسيب التحرك للجهات المختصة.</p>' +
+        '<div class="tag-row"><a class="tag ok" href="#/share">مشاركة حالة</a><a class="tag" href="#/safety">الأمان وإخلاء المسؤولية</a></div>' +
+      '</div>';
     actions = '<div class="row">' +
       '<button class="btn btn-outline" data-action="go" data-to="#/stolen/3">رجوع</button>' +
-      '<button class="btn btn-primary" data-action="go" data-to="#/">خلصت</button></div>';
+      '<button class="btn btn-primary" data-action="go" data-to="#/">خلصت</button></div>' +
+      '<button class="btn btn-ghost" data-action="case-recovered">' + icon('i-check') + 'الجهاز رجع — اقفل الحالة</button>';
   }
 
   return flowBar('الموبايل اتسرق', step === 1 ? '#/' : '#/stolen/' + (step - 1)) +
@@ -1083,8 +1179,12 @@ function screenReport(){
         '<dt>صاحب الجهاز</dt><dd class="rtl" id="rOwner">' + esc(D.owner || '—') + '</dd>' +
         '<dt>الموديل</dt><dd class="rtl" id="rModel">' + esc(d.model || '—') + '</dd>' +
         '<dt>السيريال / IMEI</dt><dd id="rSerial">' + esc(d.serial || '—') + '</dd>' +
-        '<dt>رقم التواصل</dt><dd id="rPhone">' + esc(d.phone || '—') + '</dd>' +
-        '<dt>آخر مكان معروف</dt><dd class="rtl" id="rPlace">' + esc(D.lastPlace || '—') + '</dd>' +
+        '<dt>حالة الرقم</dt><dd class="rtl">' + (d.serial ? (imeiCheck(d.serial).ok ? 'متطابق (١٥ رقم)' : 'محتاج مراجعة') : '—') + '</dd>' +
+        '<dt>رقم الفاتورة</dt><dd>' + esc(d.invoice || '—') + '</dd>' +
+        '<dt>تاريخ الشراء</dt><dd class="rtl">' + esc(d.buyDate || '—') + '</dd>' +
+        '<dt>علامات مميزة</dt><dd class="rtl">' + esc(d.marks || '—') + '</dd>' +
+        '<dt>رقم التواصل</dt><dd id="rPhone">' + esc(D.redact ? maskVal(d.phone) : (d.phone || '—')) + '</dd>' +
+        '<dt>آخر مكان معروف</dt><dd class="rtl" id="rPlace">' + esc(D.redact ? maskVal(D.lastPlace) : (D.lastPlace || '—')) + '</dd>' +
         '<dt>تاريخ تحرير الورقة</dt><dd class="rtl" id="rDate">' + esc(today()) + '</dd>' +
       '</dl>' +
       (d.photo ? '<div class="photo"><img src="' + d.photo + '" alt="صورة الجهاز"></div>' : '') +
@@ -1096,6 +1196,9 @@ function screenReport(){
         '<button class="btn btn-primary" data-action="copy-report">' + icon('i-copy') + 'انسخ</button>' +
         '<button class="btn btn-outline" data-action="print">' + icon('i-printer') + 'اطبع</button>' +
       '</div>' +
+      '<button class="btn ' + (D.redact ? 'btn-primary' : 'btn-outline') + '" style="margin-top:10px" data-action="report-redact">' +
+        (D.redact ? 'النسخة المخفية شغالة — رجّع التفاصيل' : 'اعمل نسخة مخفية (لو هتبعتها لحد)') + '</button>' +
+      '<p class="tiny" style="margin:8px 0 0">النسخة المخفية بتخفي رقم التواصل وجزء من العنوان — مناسبة لما تبعتها لصديق أو محل صيانة.</p>' +
       '<div style="height:12px"></div>' +
       '<div class="note teal">' + icon('i-info') + '<div>الورقة دي ملخص بسيط بتقدمه مع البلاغ، ومش وثيقة رسمية. لو محتاج صورة الجهاز أو الفاتورة، خدهم معاك.</div></div>' +
       '<div class="link-list">' +
@@ -1250,13 +1353,65 @@ document.addEventListener('click', function(e){
     render();
     return;
   }
+  if(act === 'sec'){
+    const k = t.getAttribute('data-key');
+    if(!D.secure) D.secure = {};
+    D.secure[k] = !D.secure[k];
+    saveData(); render(); return;
+  }
+  if(act === 'sell-ck'){
+    const k = t.getAttribute('data-key');
+    if(!D.sell) D.sell = {};
+    D.sell[k] = !D.sell[k];
+    saveData(); render(); return;
+  }
+  if(act === 'hand'){
+    const k = t.getAttribute('data-key');
+    if(!D.hand) D.hand = {};
+    D.hand[k] = !D.hand[k];
+    saveData(); render(); return;
+  }
+  if(act === 'hand-reset'){ D.hand = {}; saveData(); render(); toast('القايمة اتصفّرت'); return; }
+  if(act === 'quiet-toggle'){ D.quiet = !D.quiet; saveData(); render(); toast(D.quiet ? 'وضع الخفاء شغّال' : 'وضع الخفاء اتقفل'); return; }
+  if(act === 'check-run'){ runCheck(); return; }
+  if(act === 'refusal'){ copyText(refusalText(), 'تقرير الرفض اتنسخ'); return; }
+  if(act === 'case-close'){ closeCase(t.getAttribute('data-outcome')); render(); toast('الحالة اتقفلت'); return; }
+  if(act === 'case-recovered'){
+    closeCase('recovered');
+    D.watch = { started:false };
+    saveData(); render();
+    toast('مبروك — الحالة اتقفلت والمراقبة وقفت');
+    return;
+  }
+  if(act === 'case-del'){
+    const id = t.getAttribute('data-id');
+    if(confirm('تمسح الحالة دي من الأرشيف؟')){
+      D.cases = casesList().filter(function(c){ return c.id !== id; });
+      saveData(); render();
+    }
+    return;
+  }
+  if(act === 'copy-vault'){ copyText(vaultText(), 'بيانات الجهاز اتنسخت'); return; }
+  if(act === 'copy-receipt'){ copyText(receiptText(), 'الإيصال اتنسخ'); return; }
+  if(act === 'copy-guest'){ copyText(GUEST_URL, 'لينك صفحة الطوارئ اتنسخ'); return; }
+  if(act === 'copy-crisis'){ copyText(crisisText(), 'رسالة الأزمة اتنسخت'); return; }
+  if(act === 'copy-monitor'){ copyText(monitorText(), 'رسالة المراقبة اتنسخت'); return; }
+  if(act === 'copy-snapshot'){ copyText(snapshotText(), 'نسخة الحالة اتنسخت'); return; }
+  if(act === 'backup-export'){ backupExport(); return; }
+  if(act === 'backup-import'){ const bf = document.getElementById('backupFile'); if(bf) bf.click(); return; }
+  if(act === 'dev-photo-del'){
+    const k = t.getAttribute('data-key');
+    if(D.device && D.device[k]){ D.device[k] = ''; saveData(); render(); }
+    return;
+  }
+  if(act === 'report-redact'){ D.redact = !D.redact; saveData(); render(); return; }
   if(act === 'notif-allow'){ subscribeAll(); return; }
   if(act === 'notif-dismiss'){ try{ localStorage.setItem('regja3_notif_dismissed', '1'); }catch(e){} render(); return; }
   if(act === 'unsub-all'){ unsubscribeAll(); return; }
   if(act === 'subscribe'){ subscribeWatch(t.getAttribute('data-model'), t.getAttribute('data-gov')); return; }
   if(act === 'unsub'){ unsubscribeWatch(t.getAttribute('data-key')); return; }
   if(act === 'copy-lock'){ copyText(lockMessage(), 'الرسالة اتنسخت'); return; }
-  if(act === 'copy-report'){ copyText(reportText(), 'بيانات الجهاز اتنسخت'); return; }
+  if(act === 'copy-report'){ copyText(reportText(!!D.redact), 'بيانات الجهاز اتنسخت'); return; }
   if(act === 'print'){ window.print(); return; }
   if(act === 'info'){ showInfo = true; render(); return; }
   if(act === 'close-info'){ showInfo = false; render(); return; }
@@ -1275,6 +1430,14 @@ document.addEventListener('click', function(e){
 
 document.addEventListener('change', function(e){
   const el = e.target;
+  if(el && el.dataset && el.dataset.sell){ render(); return; }
+  if(el && el.id === 'backupFile' && el.files && el.files[0]){ backupImportFile(el.files[0]); el.value = ''; return; }
+  if(el && el.classList && el.classList.contains('dev-photo') && el.files && el.files[0]){
+    const key = el.getAttribute('data-key') || 'photo';
+    readPhoto(el.files[0], key);
+    el.value = '';
+    return;
+  }
   if(el && el.id === 'photoInput'){
     const files = Array.prototype.slice.call(el.files || []).slice(0, 6);
     el.value = '';
@@ -1287,6 +1450,13 @@ document.addEventListener('change', function(e){
 });
 document.addEventListener('input', function(e){
   const el = e.target;
+  if(el.dataset && el.dataset.chk){ CHK[el.dataset.chk] = el.value; return; }
+  if(el.dataset && el.dataset.sell){ if(!D.sell) D.sell = {}; D.sell[el.dataset.sell] = el.value; saveData(); return; }
+  if(el.dataset && el.dataset.contact){
+    if(!Array.isArray(D.contacts)) D.contacts = ['',''];
+    D.contacts[Number(el.dataset.contact)] = el.value;
+    saveData(); return;
+  }
   if(el.dataset && el.dataset.priceQ){
     priceQ = el.value;
     if(priceQ.trim()){ const cur = priceSel(); if(cur.model){ setPriceSel({ model: '', gov: cur.gov }); renderPriceBody(); } }
@@ -1297,6 +1467,14 @@ document.addEventListener('input', function(e){
     D.device[el.dataset.bind] = el.value;
     D.updatedAt = new Date().toISOString();
     saveData();
+    if(el.dataset.bind === 'serial'){
+      const nt = document.getElementById('imeiNote');
+      if(nt){
+        const im = imeiCheck(el.value);
+        nt.textContent = !el.value ? 'اكتب الرقم من الإعدادات أو العلبة.' : (im.ok ? 'الرقم سليم — اتأكدنا منه على الموبايل.' : (im.why || ''));
+        nt.className = im.ok ? 'ok-txt' : 'warn-txt';
+      }
+    }
     if(parseHash().name === 'prepare' && parseHash().step === 3){
       const prev = document.getElementById('msgPreview');
       if(prev){
@@ -1319,7 +1497,8 @@ document.addEventListener('change', function(e){
   }
 });
 
-function readPhoto(file){
+function readPhoto(file, key){
+  const field = key || 'photo';
   if(!/^image\//.test(file.type)){ toast('اختار صورة'); return; }
   const url = URL.createObjectURL(file);
   const img = new Image();
@@ -1331,7 +1510,7 @@ function readPhoto(file){
       c.width = Math.round(img.width * s);
       c.height = Math.round(img.height * s);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      D.device.photo = c.toDataURL('image/jpeg', 0.72);
+      D.device[field] = c.toDataURL('image/jpeg', 0.72);
       saveData();
       render();
       toast('الصورة اتحفظت');
@@ -1541,6 +1720,10 @@ function screenWatch(){
       '</label>' +
     '</div>' +
     '<div id="watchBody"></div>' +
+    '<div class="link-list" style="margin-top:14px">' +
+      rowLink('#/log', 'i-file', 'سجل الفحص', 'كام إعلان اتقرا وليه اتستبعد') +
+      rowLink('#/share', 'i-users', 'مشاركة المراقبة', 'خلي حد يساعدك يتابع') +
+    '</div>' +
     '<p class="tiny" style="text-align:center;margin-top:16px"><a href="#/subs">اشتراكاتي والإشعارات</a></p>' +
   '</main>';
 }
@@ -1622,6 +1805,20 @@ async function fillWatch(){
   }catch(e){}
   watchData = data;
   watchError = '';
+  try{
+    noteSeen(data.ads || []);
+    const wl0 = watchList();
+    const g0 = wl0.govs.length ? wl0.govs : ['cairo'];
+    const m0 = wl0.models.length ? wl0.models : [(D.device && D.device.model) || ''];
+    let scanned0 = 0;
+    g0.forEach(function(g){ const gi = (data.govs || {})[g]; if(gi) scanned0 += gi.scanned || 0; });
+    let matched0 = 0;
+    (data.ads || []).forEach(function(a){
+      if(g0.indexOf(a.gov || a.governorate) === -1) return;
+      if(m0.some(function(m){ return m && matchInfo(a.title, m).ok; })) matched0++;
+    });
+    logScan({ ts:Date.now(), model: m0[0] || '', govs: g0.slice(0, 4), scanned: scanned0, matched: matched0, excluded: Math.max(0, scanned0 - matched0), updatedAt: data.updatedAt || '' });
+  }catch(e){}
   paintCoverage(data);
   try{ host.innerHTML = watchResults(data, w); paintPhotos(); }
   catch(err){ host.innerHTML = '<div class="empty"><b>خطأ في العرض</b><p class="tiny">' + esc(String(err && err.message || err)) + '</p></div>'; }
@@ -1703,17 +1900,34 @@ function watchResults(data, w){
     '</div>' +
     '<p class="tiny" style="margin:6px 2px 0">اتستبعد: <b>' + newCount + '</b> مكتوب عليه «جديد» · ' +
       '<b>' + byModel + '</b> موديل مختلف · <b>' + noModel + '</b> مفيش موديل في العنوان.' +
-      (unknownMatches.length ? ' · <b>' + unknownMatches.length + '</b> مطابق بس حالته مش مكتوبة.' : '') + '</p>';
+      (unknownMatches.length ? ' · <b>' + unknownMatches.length + '</b> مطابق بس حالته مش مكتوبة.' : '') + '</p>' +
+    (function(){
+      const q = marketQuality(data, govs);
+      if(!q.length) return '';
+      return '<div class="tag-row" style="margin:8px 2px 0">' + q.map(function(x){
+        return '<span class="tag ' + x.cls + '">' + esc(x.name) + ': ' + esc(x.label) + ' (' + x.used + ' إعلان مستعمل)</span>';
+      }).join('') + '</div>' +
+      '<p class="tiny" style="margin:6px 2px 0">مؤشر جودة السوق بيقولك المحافظة فيها إعلانات فعلية ولا منطقة ميتة — عشان ما تدفعش على محافظة مفيهاش حركة.</p>';
+    })();
 
+  const metas = {};
+  matched.forEach(function(a){
+    let best = 0;
+    models.forEach(function(m){
+      const r = matchInfo(a.title, m);
+      if(r.ok){ const sc = matchScore(a.title, m); if(sc > best) best = sc; }
+    });
+    metas[a.id] = { score: best, drop: DROP_CACHE[a.id] || 0, fast: fastSale(a.title) };
+  });
   let list = '';
   if(shown.length){ list += '<div class="photo-compare"><div class="tiny">صورك (للمقارنة)</div><div id="photoStripRes" class="photo-strip"></div></div>'; }
   if(shownUsed.length){
-    list += '<div class="ads">' + shownUsed.map(function(a){ return adCard(a, verdicts[a.id]); }).join('') + '</div>';
+    list += '<div class="ads">' + shownUsed.map(function(a){ return adCard(a, verdicts[a.id], metas[a.id]); }).join('') + '</div>';
   }
   if(shownUnknown.length){
     list += '<div class="watch-meta" style="margin-top:14px"><span class="wm-item">' + icon('i-info') +
       'إعلانات حالتها مش مكتوبة (مش متأكدين إنها مستعملة)</span></div>' +
-      '<div class="ads">' + shownUnknown.map(function(a){ return adCard(a, verdicts[a.id]); }).join('') + '</div>';
+      '<div class="ads">' + shownUnknown.map(function(a){ return adCard(a, verdicts[a.id], metas[a.id]); }).join('') + '</div>';
   }
   if(!shown.length){
     list = watchEmpty(false, usedCount, model, gname);
@@ -1736,9 +1950,14 @@ function watchResults(data, w){
     '<p class="tiny" style="text-align:center;margin-top:14px">المراقبة بتشتغل من غير أي حساب ومن غير أي كوكيز. لو مصدر حجب، بنسجّله وبنكمّل.</p>';
 }
 
-function adCard(a, verdict){
+function adCard(a, verdict, meta){
   const fresh = (Date.now() - new Date(a.firstSeen).getTime()) < 6 * 3600 * 1000;
   const unknown = a.cond && a.cond !== 'used';
+  const tags = [];
+  if(meta && meta.score) tags.push('<span class="tag ok">تطابق ' + meta.score + '%</span>');
+  if(meta && meta.drop) tags.push('<span class="tag warn">نزل من ' + esc(money(meta.drop)) + '</span>');
+  if(meta && meta.fast) tags.push('<span class="tag">بيع سريع</span>');
+  const tagRow = tags.length ? '<span class="tag-row">' + tags.join('') + '</span>' : '';
   return '<div class="ad' + (verdict === 'match' ? ' matched' : '') + '">' +
     '<a class="ad-main" href="' + esc(a.url) + '" target="_blank" rel="noopener">' +
       '<span class="ad-thumb"' + (a.image ? ' data-zoom="' + esc(a.image) + '" role="button" tabindex="0" aria-label="تكبير صورة الإعلان"' : '') + '>' +
@@ -1750,6 +1969,7 @@ function adCard(a, verdict){
         '<span class="ad-meta"><span class="ad-price">' + esc(money(a.price)) + '</span>' +
           '<span class="ad-src">' + (unknown ? 'حالة مش مكتوبة' : 'مستعمل') + '</span></span>' +
         '<span class="ad-time">' + (fresh ? '<em class="new">جديد</em> ' : '') + esc(relTime(a.firstSeen)) + '</span>' +
+        tagRow +
       '</span>' +
     '</a>' +
     '<div class="ad-actions">' +
@@ -2035,6 +2255,9 @@ function payStatusCard(){
   if(actActive()){
     return '<div class="card"><div class="act-chip on">' + icon('i-check') + 'المراقبة شغالة</div>' +
       '<p class="tiny" style="margin:8px 0 0">مفعّلة لحد <b>' + esc(expDate()) + '</b> — فاضل ' + actDaysLeft() + ' يوم.</p>' +
+      (actDaysLeft() <= 3
+        ? '<p class="tiny warn-txt" style="margin:6px 0 0">باقي ' + actDaysLeft() + ' يوم بس. جدّد بدري عشان المراقبة متقفش في نص الأسبوع.</p>'
+        : '') +
       '<button class="btn btn-primary" style="margin-top:12px" data-action="go" data-to="#/watch">روح للمراقبة</button></div>';
   }
   if(ACT.status === 'pending'){
@@ -2967,6 +3190,842 @@ function renderPriceBody(){
   host.innerHTML = head + body;
 }
 
+
+/* =========================================================
+   إضافات رجعه: الجاهزية، حقيبة الملكية، تأمين الحسابات،
+   فحص الإعلان، أرشيف الحالات، المشاركة، سجل الفحص.
+   كلها على الموبايل — مفيش سيرفر ومفيش حساب.
+   ========================================================= */
+
+/* ---------- أدوات ---------- */
+function fmtWhen(ms){
+  if(!ms) return '—';
+  try{ return new Date(ms).toLocaleString('ar-EG-u-nu-latn', { day:'numeric', month:'long', hour:'2-digit', minute:'2-digit' }); }
+  catch(e){ return new Date(ms).toISOString().slice(0,16).replace('T',' '); }
+}
+/* فحص IMEI محلي (Luhn) — بيمسك الرقم الناقص أو المقلوب قبل ما تكتبه في البلاغ */
+function imeiCheck(v){
+  const s = String(v || '').replace(/[^0-9]/g, '');
+  if(!s) return { ok:false, empty:true, digits:'', why:'' };
+  if(s.length !== 15) return { ok:false, digits:s, why:'IMEI لازم يكون ١٥ رقم — اللي مكتوب ' + s.length + ' رقم' };
+  let sum = 0;
+  for(let i = 0; i < 15; i++){
+    let d = Number(s.charAt(14 - i));
+    if(i % 2 === 1){ d *= 2; if(d > 9) d -= 9; }
+    sum += d;
+  }
+  if(sum % 10 !== 0) return { ok:false, digits:s, why:'فيه رقم غلط في الكتابة (الرقم مش متطابق) — راجعه من الإعدادات أو العلبة' };
+  return { ok:true, digits:s };
+}
+function rowLink(href, ic, title, sub){
+  return '<a class="link-row" href="' + href + '">' +
+    '<span class="ic">' + icon(ic) + '</span>' +
+    '<span class="t"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span>' +
+    '<span class="ext">' + icon('i-chev-left') + '</span></a>';
+}
+function downloadFile(name, text, mime){
+  try{
+    const b = new Blob([text], { type: mime || 'application/json' });
+    const u = URL.createObjectURL(b);
+    const a = document.createElement('a');
+    a.href = u; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(u); }, 3000);
+    return true;
+  }catch(e){ toast('مش قادر أنزّل الملف'); return false; }
+}
+function b64(buf){
+  const bytes = new Uint8Array(buf);
+  let s = '';
+  for(let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  return btoa(s);
+}
+function unb64(str){
+  const bin = atob(str);
+  const out = new Uint8Array(bin.length);
+  for(let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+/* ---------- الحالة (case) — تبدأ لوحدها أول ما تقول «موبايلي اتسرق» ---------- */
+function casesList(){ if(!Array.isArray(D.cases)) D.cases = []; return D.cases; }
+function openCase(){
+  const list = casesList();
+  for(let i = 0; i < list.length; i++){ if(!list[i].closedAt) return list[i]; }
+  return null;
+}
+function startCase(){
+  let c = openCase();
+  if(c) return c;
+  c = { id:'c' + Date.now(), startedAt: Date.now(), model:(D.device && D.device.model) || '', serial:(D.device && D.device.serial) || '', events:[], closedAt:0, outcome:'' };
+  c.events.push({ ts: Date.now(), text: 'بدأت الحالة' });
+  casesList().unshift(c);
+  if(casesList().length > 20) D.cases = casesList().slice(0, 20);
+  saveData();
+  return c;
+}
+function caseEvent(text){
+  const c = startCase();
+  c.events.push({ ts: Date.now(), text: text });
+  if(c.events.length > 60) c.events = c.events.slice(-60);
+  saveData();
+}
+function closeCase(outcome){
+  const c = openCase();
+  if(!c) return;
+  c.closedAt = Date.now();
+  c.outcome = outcome || 'closed';
+  c.events.push({ ts: Date.now(), text: outcome === 'recovered' ? 'الجهاز رجع' : 'الحالة اتقفلت' });
+  saveData();
+}
+function outcomeLabel(o){
+  if(o === 'recovered') return 'رجع';
+  if(o === 'closed') return 'اتقفلت';
+  return '';
+}
+
+/* ---------- الجاهزية ---------- */
+function readiness(){
+  const d = D.device || {};
+  const sec = D.secure || {};
+  const im = imeiCheck(d.serial);
+  const items = [
+    { k:'imei', label:'السيريال / IMEI محفوظ ومتأكد', ok: !!d.serial && im.ok, hint: d.serial ? (im.ok ? 'الرقم سليم' : (im.why || 'راجعه')) : 'مش محفوظ', to:'#/prepare/2' },
+    { k:'model', label:'الموديل مكتوب', ok: !!d.model, hint: d.model || 'مش مكتوب', to:'#/prepare/2' },
+    { k:'photo', label:'صورة الجهاز محفوظة', ok: !!d.photo, hint: d.photo ? 'محفوظة' : 'مش محفوظة', to:'#/vault' },
+    { k:'phone', label:'رقم تواصل في رسالة القفل', ok: !!d.phone, hint: d.phone || 'مفيش رقم', to:'#/prepare/3' },
+    { k:'fmd', label:'Find My Device شغّال', ok: !!sec.fmd, hint: sec.fmd ? 'متأكد' : 'اتأكد منه', to:'#/secure' },
+    { k:'sim', label:'شريحة عليها PIN', ok: !!sec.sim, hint: sec.sim ? 'متأكد' : 'اتأكد منه', to:'#/secure' },
+    { k:'wallet', label:'المحافظ والبطاقات مؤمّنة', ok: !!sec.wallet, hint: sec.wallet ? 'متأكد' : 'اتأكد منه', to:'#/secure' },
+    { k:'backup', label:'نسخة من بياناتك بره الموبايل', ok: !!sec.backup, hint: sec.backup ? 'متأكد' : 'نزّل نسخة', to:'#/vault' }
+  ];
+  let done = 0;
+  items.forEach(function(i){ if(i.ok) done++; });
+  return { items:items, done:done, total:items.length, score: Math.round(100 * done / items.length) };
+}
+
+function screenReadiness(){
+  const r = readiness();
+  const rows = r.items.map(function(it){
+    return '<a class="ck' + (it.ok ? ' on' : '') + '" href="' + it.to + '">' +
+      '<span class="box">' + (it.ok ? icon('i-check') : '') + '</span>' +
+      '<span class="t"><b>' + esc(it.label) + '</b><span>' + esc(it.hint) + '</span></span>' +
+      '<span class="ext">' + icon('i-chev-left') + '</span></a>';
+  }).join('');
+  const msg = r.score >= 90 ? 'جاهز تمامًا' : (r.score >= 60 ? 'قريب — فاضل خطوة أو اتنين' : 'لسه ناقص');
+  return flowBar('اختبار الجاهزية', '#/') +
+  '<main class="screen">' +
+    '<h1>جاهزية موبايلك</h1>' +
+    '<p class="lead">الاختبار ده أقل من دقيقة: بيقولك إيه الناقص عشان لو الموبايل اتسرق تتصرف من غير ما تفكر.</p>' +
+    '<div class="score-card">' +
+      '<div class="score" dir="ltr"><b>' + r.score + '</b><span>/100</span></div>' +
+      '<div class="meter"><i style="width:' + r.score + '%"></i></div>' +
+      '<p class="tiny" style="margin:10px 0 0;text-align:center">' + esc(msg) + ' — خلّصت ' + r.done + ' من ' + r.total + ' خطوة.</p>' +
+    '</div>' +
+    '<div class="ck-list">' + rows + '</div>' +
+    '<div class="note">' + icon('i-info') + '<div>كل حاجة بتتحسب على الموبايل ده بس. مفيش حاجة بتتبعت لأي سيرفر.</div></div>' +
+    '<div class="btn-row" style="margin-top:14px">' +
+      '<button class="btn btn-primary" data-action="go" data-to="' + (r.done === r.total ? '#/report' : '#/prepare/2') + '">' + (r.done === r.total ? 'ورقة البلاغ' : 'كمّل التجهيز') + '</button>' +
+      '<button class="btn btn-outline" data-action="go" data-to="#/">الرئيسية</button>' +
+    '</div>' +
+  '</main>';
+}
+
+/* ---------- حقيبة إثبات الملكية ---------- */
+function devicePhotoBox(key, label, hint){
+  const src = (D.device || {})[key] || '';
+  return '<label class="upload">' +
+    '<span class="thumb">' + (src ? '<img src="' + src + '" alt="">' : icon('i-camera')) + '</span>' +
+    '<span class="t"><b>' + esc(label) + '</b><span>' + esc(src ? 'دوس لتغييرها' : hint) + '</span></span>' +
+    '<input type="file" accept="image/*" class="dev-photo" data-key="' + key + '"' + (src ? '' : '') + '>' +
+  '</label>' +
+  (src ? '<button class="mini-btn" data-action="dev-photo-del" data-key="' + key + '" style="margin:2px 0 10px">' + icon('i-trash') + 'شيل الصورة</button>' : '');
+}
+
+function vaultSheet(){
+  const d = D.device || {};
+  const im = imeiCheck(d.serial);
+  const rows = [
+    ['صاحب الجهاز', D.owner || '—', 'rtl'],
+    ['الموديل', d.model || '—', 'rtl'],
+    ['السيريال / IMEI', d.serial ? im.digits : '—', ''],
+    ['حالة الرقم', d.serial ? (im.ok ? 'متطابق (١٥ رقم)' : 'محتاج مراجعة') : '—', 'rtl'],
+    ['رقم الفاتورة', d.invoice || '—', ''],
+    ['تاريخ الشراء', d.buyDate || '—', 'rtl'],
+    ['علامات مميزة', d.marks || '—', 'rtl'],
+    ['رقم التواصل', d.phone || '—', ''],
+    ['تاريخ تحرير الورقة', today(), 'rtl']
+  ];
+  return '<div class="sheet print-root">' +
+    '<div class="sheet-head"><span class="mark">' + icon('i-logo') + '</span>' +
+      '<div><b>بيانات جهاز — إثبات ملكية</b><span>من تطبيق رجعه — ' + esc(today()) + '</span></div></div>' +
+    '<dl>' + rows.map(function(r){
+      return '<dt>' + esc(r[0]) + '</dt><dd class="' + r[2] + '">' + esc(r[1]) + '</dd>';
+    }).join('') + '</dl>' +
+    (d.photo ? '<div class="photo"><img src="' + d.photo + '" alt="صورة الجهاز"></div>' : '') +
+    (d.boxPhoto ? '<div class="photo"><img src="' + d.boxPhoto + '" alt="صورة العلبة أو الفاتورة"></div>' : '') +
+  '</div>';
+}
+
+function screenVault(){
+  const d = D.device || {};
+  const im = imeiCheck(d.serial);
+  const imeiNote = !d.serial ? 'اكتب الرقم من الإعدادات ← عن الموبايل، أو من علبة الجهاز.'
+    : (im.ok ? 'الرقم سليم — اتأكدنا منه على الموبايل.' : (im.why || ''));
+  return flowBar('حقيبة الجهاز', '#/') +
+  '<main class="screen">' +
+    '<div class="no-print">' +
+      '<h1>حقيبة إثبات الملكية</h1>' +
+      '<p class="lead">اللي بيثبت إن الجهاز بتاعك: الرقم المسلسل والفاتورة والعلامات المميزة. كلها على موبايلك بس، وبتطلع في ورقة جاهزة للطبع.</p>' +
+      '<div class="card">' +
+        '<label class="field"><span>الموديل</span><input data-bind="model" value="' + esc(d.model) + '" placeholder="مثال: Samsung Galaxy A32" autocomplete="off"></label>' +
+        '<label class="field"><span>السيريال / IMEI</span><input data-bind="serial" dir="ltr" inputmode="numeric" value="' + esc(d.serial) + '" placeholder="15 رقم" autocomplete="off">' +
+          '<small id="imeiNote" class="' + (im.ok ? 'ok-txt' : 'warn-txt') + '">' + esc(imeiNote) + '</small></label>' +
+        '<label class="field"><span>رقم الفاتورة أو الإيصال</span><input data-bind="invoice" value="' + esc(d.invoice || '') + '" placeholder="اختياري" autocomplete="off"></label>' +
+        '<label class="field"><span>تاريخ الشراء</span><input data-bind="buyDate" value="' + esc(d.buyDate || '') + '" placeholder="مثال: ٣ مارس ٢٠٢٥" autocomplete="off"></label>' +
+        '<label class="field" style="margin-bottom:0"><span>علامات مميزة</span><textarea data-bind="marks" rows="3" placeholder="شرخ في الإسكرينة، كسر في الحافة، ستيكر على الظهر، لون الجراب...">' + esc(d.marks || '') + '</textarea>' +
+          '<small>العلامات دي بتفرّق جهازك عن أي جهاز تاني بنفس الموديل.</small></label>' +
+      '</div>' +
+      '<div class="card">' +
+        '<div class="wl-head">صور</div>' +
+        '<p class="tiny" style="margin:2px 0 10px">صورة الجهاز وصورة العلبة أو الفاتورة بتقوّي البلاغ.</p>' +
+        devicePhotoBox('photo', 'صورة الجهاز', 'صوّر وش الجهاز') +
+        devicePhotoBox('boxPhoto', 'صورة العلبة أو الفاتورة', 'صوّر العلبة أو الفاتورة') +
+      '</div>' +
+      '<div class="btn-row" style="margin-top:12px">' +
+        '<button class="btn btn-primary" data-action="print">' + icon('i-printer') + 'اطبع / PDF</button>' +
+        '<button class="btn btn-outline" data-action="copy-vault">' + icon('i-copy') + 'انسخ البيانات</button>' +
+      '</div>' +
+      '<div class="sec-h">نسخة احتياطية</div>' +
+      '<div class="card">' +
+        '<p class="tiny" style="margin:0 0 10px">لو غيّرت الموبايل أو مسحت بيانات المتصفح، تقدر ترجّع كل حاجة من ملف مشفّر بكلمة سر تختارها. الملف بيتنزّل على جهازك، ومحدش يقدر يفتحه غيرك.</p>' +
+        '<div class="btn-row">' +
+          '<button class="btn btn-outline" data-action="backup-export">صدّر نسخة</button>' +
+          '<button class="btn btn-outline" data-action="backup-import">استورد نسخة</button>' +
+        '</div>' +
+        '<input type="file" id="backupFile" accept=".json,application/json" style="display:none">' +
+      '</div>' +
+      '<div style="height:14px"></div>' +
+    '</div>' +
+    vaultSheet() +
+    '<p class="tiny no-print" style="text-align:center;margin-top:16px">الورقة دي ملخص بسيط، ومش وثيقة رسمية. الفاتورة الأصلية أقوى دليل عندك.</p>' +
+  '</main>';
+}
+
+/* ---------- تأمين الحسابات ---------- */
+const SEC_BEFORE = [
+  ['fmd', 'Find My Device شغّال', 'الإعدادات ← Google ← Find My Device'],
+  ['sim', 'شريحة عليها PIN', 'بيمنع اللي معاه الجهاز إنه يستخدم خطك'],
+  ['email2fa', 'مصادقة ثنائية على الإيميل', 'ده اللي بيمنع استعادة حساباتك بالرقم'],
+  ['wallet', 'قفل المحافظ والبطاقات', 'كود أو بصمة على تطبيقات البنك والمحافظ'],
+  ['backup', 'نسخة من بياناتك بره الموبايل', 'عشان ما تخسرش حاجة لما تعمل مسح للجهاز']
+];
+const SEC_AFTER = [
+  ['stopline', 'وقّف الخط / بدل فاقد', 'بالرقم القومي من فرع الشركة، قبل ما حد يستغل الرقم'],
+  ['freeze', 'جمّد البطاقات والمحافظ', 'من تطبيق البنك أو بخدمة العملاء — تجميد فوري'],
+  ['signout', 'سجّل خروج من جوجل وأبل', 'من أي جهاز تاني: «أجهزتي» ← خروج'],
+  ['pass', 'غيّر باسورد الإيميل الأساسي', 'أسرع طريق لاستعادة حساباتك'],
+  ['unlink', 'ألغِ ربط الجهاز من واتساب وتيليجرام', 'واتساب: الأجهزة المرتبطة ← خروج'],
+  ['bank2fa', 'فعّل المصادقة الثنائية على البنوك', 'عشان الرقم ما يتستغلش في استعادة الحساب']
+];
+
+function secRow(k, label, hint){
+  const on = !!(D.secure && D.secure[k]);
+  return '<button class="ck' + (on ? ' on' : '') + '" data-action="sec" data-key="' + k + '">' +
+    '<span class="box">' + (on ? icon('i-check') : '') + '</span>' +
+    '<span class="t"><b>' + esc(label) + '</b><span>' + esc(hint) + '</span></span>' +
+  '</button>';
+}
+
+function screenSecure(){
+  if(!D.secure) D.secure = {};
+  const all = SEC_BEFORE.concat(SEC_AFTER);
+  let done = 0;
+  all.forEach(function(x){ if(D.secure[x[0]]) done++; });
+  const pct = Math.round(100 * done / all.length);
+  return flowBar('تأمين الحسابات', '#/') +
+  '<main class="screen">' +
+    '<h1>تأمين الحسابات المرتبطة بالرقم</h1>' +
+    '<p class="lead">الموبايل مش بس الجهاز — الرقم والشريحة والحسابات اللي عليها. القايمة دي مرتبة، والترتيب هو اللي بيفرق في أول ساعة.</p>' +
+    '<div class="score-card"><div class="score" dir="ltr"><b>' + pct + '</b><span>%</span></div>' +
+      '<div class="meter"><i style="width:' + pct + '%"></i></div>' +
+      '<p class="tiny" style="margin:10px 0 0;text-align:center">' + done + ' من ' + all.length + ' خطوة خلصت.</p></div>' +
+    '<div class="sec-h">قبل ما تحتاجها</div>' +
+    '<div class="ck-list">' + SEC_BEFORE.map(function(x){ return secRow(x[0], x[1], x[2]); }).join('') + '</div>' +
+    '<div class="sec-h">بعد السرقة — بالترتيب</div>' +
+    '<div class="ck-list">' + SEC_AFTER.map(function(x){ return secRow(x[0], x[1], x[2]); }).join('') + '</div>' +
+    '<div class="note">' + icon('i-key') + '<div>«بدل فاقد» بيحتاج الرقم القومي وبطاقة الشريحة القديمة لو موجودة. اطلبه من فرع الشركة، ومتشتريش شريحة جديدة من غير ما تقفل القديمة.</div></div>' +
+    '<div class="note teal" style="margin-top:10px">' + icon('i-info') + '<div>العلامات دي بتتحفظ على موبايلك عشان تعرف إنت خلّصت إيه. مفيش حاجة بتتبعت لحد.</div></div>' +
+  '</main>';
+}
+
+/* ---------- الأمان وإخلاء المسؤولية ---------- */
+function screenSafety(){
+  const quiet = !!D.quiet;
+  return flowBar('الأمان وإخلاء المسؤولية', '#/') +
+  '<main class="screen">' +
+    '<h1>الأمان وإخلاء المسؤولية</h1>' +
+    '<p class="lead">رجعه بيمشيك خطوة بخطوة، بس القرار والتنفيذ ليك. الكلام هنا قصير وواضح عشان تعرف إنت بتستخدم إيه.</p>' +
+
+    '<div class="sec-h">روابط مزيفة</div>' +
+    '<div class="card">' +
+      '<p style="margin:0">بعد السرقة، ممكن توصلك رسالة SMS أو واتساب فيها لينك «اعرف مكان جهازك» أو «تم إيقاف جهازك — ادخل هنا». ده غالبًا محاولة تصيّد عشان ياخدوا باسوردك أو كود التحقق.</p>' +
+      '<div class="tag-row"><span class="tag bad">متضغطش على أي لينك</span><span class="tag">افتح موقع جوجل الرسمي بنفسك</span></div>' +
+      '<p class="tiny" style="margin:10px 0 0">رجعه نفسه مش بيبعتلك رسائل ولا لينكات. لو حد بعتلك لينك باسم رجعه، يبقى مش إحنا.</p>' +
+    '</div>' +
+
+    '<div class="sec-h">بروتوكول عدم المواجهة</div>' +
+    '<div class="card">' +
+      '<p style="margin:0"><b>متذهبش لوحدك</b> للمكان اللي ظاهر على الخريطة. المكان في التطبيق مش دليل، وممكن يكون مكان قديم أو عنوان غلط.</p>' +
+      '<ul style="margin:8px 0 0;padding-inline-start:18px">' +
+        '<li>صوّر شاشة المكان والتوقيت، واحفظ اللقطات.</li>' +
+        '<li>قدّم البلاغ بالورقة اللي في التطبيق، وخلي الجهات المختصة هي اللي تتحرك.</li>' +
+        '<li>لو حد كلّمك يطلب فلوس مقابل الجهاز، متدفعش قبل ما تشوف الجهاز والرقم المسلسل.</li>' +
+      '</ul>' +
+    '</div>' +
+
+    '<div class="sec-h">هل رجعه آمن؟</div>' +
+    '<div class="card">' +
+      '<ul style="margin:0;padding-inline-start:18px">' +
+        '<li>مش بيطلب باسوردك ولا بيدخل على حسابك.</li>' +
+        '<li>مش بيقرا رسايلك ولا بيتتبع مكانك في الخلفية.</li>' +
+        '<li>بياناتك (الموديل، الرقم المسلسل، الصور، الحالات) متخزنة على موبايلك بس.</li>' +
+        '<li>اللي بيطلع بره الموبايل هو بس: طلبات تفعيل المراقبة (كود وموديل ومحافظة) والإشعارات لو فعّلتها.</li>' +
+      '</ul>' +
+    '</div>' +
+
+    '<div class="sec-h">وضع الخفاء</div>' +
+    '<div class="card">' +
+      '<p class="tiny" style="margin:0 0 10px">لو إنت في زحمة أو سفر أو حد بيبص على شاشتك: وضع الخفاء بيخفي موديل جهازك ورقمه المسلسل من الشاشة الرئيسية.</p>' +
+      '<button class="btn ' + (quiet ? 'btn-primary' : 'btn-outline') + '" data-action="quiet-toggle">' + (quiet ? 'وضع الخفاء شغّال — اقفله' : 'شغّل وضع الخفاء') + '</button>' +
+    '</div>' +
+
+    '<div class="sec-h">إخلاء مسؤولية</div>' +
+    '<div class="card">' +
+      '<p class="tiny" style="margin:0">رجعه أداة تنظيم وبحث: بيمشيك في الخطوات، وبيجمّع بيانات جهازك، وبيعرض إعلانات مستعمل مطابقة للموديل اللي إنت كتبته. ' +
+      'التطبيق <b>مش بيتهم أي بائع</b>، ومش بيثبت إن أي جهاز معروض للبيع مسروق. التحقق الرسمي بيتم من خلال الجهات المختصة بس. ' +
+      'الأسعار والأرقام واللينكات بتتغير، وبتتأكد منها بنفسك قبل ما تعتمد عليها. المراقبة بتقرا جزء من الإعلانات المنشورة، مش كلها، وممكن تفوتها إعلانات.</p>' +
+    '</div>' +
+    '<div style="height:14px"></div>' +
+    '<button class="danger-link" data-action="delete-data">' + icon('i-trash') + 'امسح بياناتي من التطبيق</button>' +
+  '</main>';
+}
+
+/* ---------- بتبيع موبايلك؟ ---------- */
+function screenSell(){
+  const d = D.device || {};
+  const wipe = [
+    ['w1', 'سجّل خروج من كل الحسابات', 'جوجل، أبل، واتساب، البنوك'],
+    ['w2', 'اقفل Find My Device وامسح الجهاز', 'مسح كامل بيرجّعه زي الجديد'],
+    ['w3', 'شيل الشريحة والذاكرة', 'واحتفظ بيهم لو هتستخدمهم'],
+    ['w4', 'صوّر الجهاز قبل التسليم', 'صورة وش وضهر مع التاريخ'],
+    ['w5', 'اكتب إيصال بيع', 'الاسم والتاريخ والسعر والرقم المسلسل']
+  ];
+  if(!D.sell) D.sell = {};
+  const rows = wipe.map(function(x){
+    const on = !!D.sell[x[0]];
+    return '<button class="ck' + (on ? ' on' : '') + '" data-action="sell-ck" data-key="' + x[0] + '">' +
+      '<span class="box">' + (on ? icon('i-check') : '') + '</span>' +
+      '<span class="t"><b>' + esc(x[1]) + '</b><span>' + esc(x[2]) + '</span></span></button>';
+  }).join('');
+  const receipt =
+    'إيصال بيع موبايل مستعمل\n' +
+    'التاريخ: ' + today() + '\n' +
+    'البائع: ' + (D.owner || '—') + '\n' +
+    'المشتري: ' + (D.sell.buyer || '—') + '\n' +
+    'الموديل: ' + (d.model || '—') + '\n' +
+    'السيريال / IMEI: ' + (d.serial || '—') + '\n' +
+    'السعر: ' + (D.sell.price || '—') + ' جنيه\n' +
+    'الجهاز ممسوح ومفصول من كل الحسابات، والبيع نهائي باتفاق الطرفين.';
+  return flowBar('بتبيع موبايلك؟', '#/') +
+  '<main class="screen">' +
+    '<div class="no-print">' +
+      '<h1>بتبيع موبايلك؟</h1>' +
+      '<p class="lead">تهيئة آمنة قبل البيع، وإيصال بسيط بيحميك إنت كمان: لو الجهاز اتحوّل لحاجة تانية، الورقة دي بتثبت إنك بعته سليم وممسوح.</p>' +
+      '<div class="ck-list">' + rows + '</div>' +
+      '<div class="card">' +
+        '<div class="wl-head">إيصال البيع</div>' +
+        '<label class="field"><span>اسم المشتري</span><input data-sell="buyer" value="' + esc(D.sell.buyer || '') + '" placeholder="الاسم زي البطاقة" autocomplete="off"></label>' +
+        '<label class="field" style="margin-bottom:0"><span>سعر البيع (جنيه)</span><input data-sell="price" inputmode="numeric" value="' + esc(D.sell.price || '') + '" placeholder="مثال: 4500" autocomplete="off"></label>' +
+      '</div>' +
+      '<div class="btn-row" style="margin-top:12px">' +
+        '<button class="btn btn-primary" data-action="print">' + icon('i-printer') + 'اطبع الإيصال</button>' +
+        '<button class="btn btn-outline" data-action="copy-receipt">' + icon('i-copy') + 'انسخ</button>' +
+      '</div>' +
+      '<div style="height:14px"></div>' +
+    '</div>' +
+    '<div class="sheet print-root">' +
+      '<div class="sheet-head"><span class="mark">' + icon('i-logo') + '</span>' +
+        '<div><b>إيصال بيع موبايل مستعمل</b><span>من تطبيق رجعه — ' + esc(today()) + '</span></div></div>' +
+      '<dl>' +
+        '<dt>البائع</dt><dd class="rtl">' + esc(D.owner || '—') + '</dd>' +
+        '<dt>المشتري</dt><dd class="rtl">' + esc(D.sell.buyer || '—') + '</dd>' +
+        '<dt>الموديل</dt><dd class="rtl">' + esc(d.model || '—') + '</dd>' +
+        '<dt>السيريال / IMEI</dt><dd>' + esc(d.serial || '—') + '</dd>' +
+        '<dt>السعر</dt><dd class="rtl">' + esc(D.sell.price || '—') + ' جنيه</dd>' +
+        '<dt>التاريخ</dt><dd class="rtl">' + esc(today()) + '</dd>' +
+      '</dl>' +
+      '<p class="tiny" style="margin:14px 0 0">الجهاز ممسوح ومفصول من كل الحسابات، والبيع نهائي باتفاق الطرفين.</p>' +
+    '</div>' +
+  '</main>';
+}
+
+/* ---------- افحص قبل ما تشتري ---------- */
+let CHK = { q:'', price:'', gov:'', res:null, err:'', busy:false };
+const HAND_ITEMS = [
+  ['imei', 'الرقم المسلسل مطابق', 'قارن الإعدادات بالعلبة وبالفاتورة — لازم نفس الـ ١٥ رقم'],
+  ['net', 'الشبكة والشريحة', 'جرّب مكالمة وشوف الأبراج بتشتغل'],
+  ['bat', 'البطارية والشحن', 'شوف نسبة الصحة إن كانت متاحة، وجرّب الشاحن'],
+  ['cam', 'الكاميرات والسماعة', 'صوّر وفيديو، وجرّب مكالمة بصوت عالي'],
+  ['screen', 'الشاشة واللمس', 'لاحظ أي بقعة أو خط، وجرّب اللمس في كل الشاشة'],
+  ['lock', 'القفل والبصمة', 'اتأكد إن الجهاز مش مربوط بحساب حد تاني']
+];
+
+async function ensurePrices(){
+  if(priceData) return priceData;
+  const urls = [PRICE_URL + '?t=' + Date.now(), 'prices.json?t=' + Date.now()];
+  let best = null;
+  for(let i = 0; i < urls.length; i++){
+    try{
+      const res = await fetch(urls[i], { cache:'no-store' });
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      const j = await res.json();
+      if(!best || (j.updatedAt || '') > (best.updatedAt || '')) best = j;
+    }catch(e){}
+  }
+  priceData = best;
+  return priceData;
+}
+
+function findPriceModel(q){
+  if(!priceData) return null;
+  const nq = normAr(q);
+  if(!nq) return null;
+  const toks = nq.split(' ').filter(Boolean);
+  let best = null, bestScore = 0;
+  (priceData.models || []).forEach(function(m){
+    const blob = modelSearchBlob(m);
+    let hits = 0;
+    toks.forEach(function(t){ if(blob.indexOf(t) !== -1) hits++; });
+    let score = hits / Math.max(1, toks.length);
+    if(normAr(m.name) === nq) score += 0.5;
+    if(score > bestScore){ bestScore = score; best = m; }
+  });
+  return bestScore >= 0.6 ? best : null;
+}
+
+function handoverDone(){
+  if(!D.hand) D.hand = {};
+  let n = 0;
+  HAND_ITEMS.forEach(function(x){ if(D.hand[x[0]]) n++; });
+  return n;
+}
+
+function checkVerdict(r){
+  if(!r || r.kind !== 'ok') return null;
+  if(!r.price) return { cls:'', txt:'اكتب السعر اللي طالبه البائع عشان نقارن' };
+  const ratio = r.ratio;
+  if(ratio < 0.65) return { cls:'bad', txt:'أرخص من السوق بشكل مريب' };
+  if(ratio < 0.85) return { cls:'warn', txt:'أقل من متوسط السوق' };
+  if(ratio <= 1.2) return { cls:'ok', txt:'سعر طبيعي للسوق' };
+  return { cls:'warn', txt:'أعلى من متوسط السوق' };
+}
+
+function checkBody(){
+  if(CHK.err) return '<div class="note rose">' + icon('i-alert') + '<div>' + esc(CHK.err) + '</div></div>';
+  if(!CHK.res) return '<p class="tiny" style="margin:0">اكتب الموديل والسعر، وإحنا نقارنهم بإعلانات حقيقية في نفس المحافظة.</p>';
+  const r = CHK.res;
+  if(r.kind === 'nomodel'){
+    return '<div class="note">' + icon('i-info') + '<div>مفيش إعلانات كفاية للموديل ده في الأسعار اللي عندنا. جرّب تكتبه بشكل أبسط (مثال: «A32» بدل «Samsung Galaxy A32»).</div></div>';
+  }
+  const v = checkVerdict(r);
+  const govTxt = r.gov ? govName(r.gov) : 'كل المحافظات';
+  return '<div class="card">' +
+      '<div class="wl-head">' + esc(r.name) + '</div>' +
+      '<div class="score"><b>' + money(r.med).replace(' جنيه','') + '</b><span>متوسط السوق</span></div>' +
+      '<div class="tag-row"><span class="tag">' + esc(govTxt) + '</span><span class="tag">' + r.n + ' إعلان</span>' +
+        (r.min ? '<span class="tag">أرخص واحد ' + money(r.min) + '</span>' : '') + '</div>' +
+      (v ? '<div class="tag-row"><span class="tag ' + v.cls + '">' + esc(v.txt) + '</span></div>' : '') +
+      '<p class="tiny" style="margin:10px 0 0">السعر الأرخص من كده بكتير علامة استفهام، مش دليل إن الجهاز مسروق. اسأل عن الفاتورة والرقم المسلسل قبل أي تحويل.</p>' +
+    '</div>';
+}
+
+function screenCheck(){
+  const done = handoverDone();
+  const rows = HAND_ITEMS.map(function(x){
+    const on = !!(D.hand && D.hand[x[0]]);
+    return '<button class="ck' + (on ? ' on' : '') + '" data-action="hand" data-key="' + x[0] + '">' +
+      '<span class="box">' + (on ? icon('i-check') : '') + '</span>' +
+      '<span class="t"><b>' + esc(x[1]) + '</b><span>' + esc(x[2]) + '</span></span></button>';
+  }).join('');
+  return flowBar('افحص قبل ما تشتري', '#/') +
+  '<main class="screen">' +
+    '<h1>افحص قبل ما تشتري</h1>' +
+    '<p class="lead">قبل ما تدفع في موبايل مستعمل: شوف السعر طبيعي ولا لأ، وامشي على قايمة الاستلام. الحاجتين دول بيحموك من شراء جهاز مسروق أو معيوب.</p>' +
+    '<div class="card">' +
+      '<div class="wl-head">مدقّق السعر</div>' +
+      '<label class="field"><span>الموديل</span><input id="chkQ" data-chk="q" value="' + esc(CHK.q) + '" placeholder="مثال: iPhone 13" autocomplete="off"></label>' +
+      '<label class="field"><span>السعر المطلوب (جنيه)</span><input id="chkP" data-chk="price" inputmode="numeric" value="' + esc(CHK.price) + '" placeholder="مثال: 15000" autocomplete="off"></label>' +
+      '<label class="field" style="margin-bottom:0"><span>المحافظة</span><select id="chkG" data-chk="gov">' +
+        '<option value=""' + (CHK.gov ? '' : ' selected') + '>كل المحافظات</option>' +
+        GOVS.map(function(g){ return '<option value="' + g[0] + '"' + (CHK.gov === g[0] ? ' selected' : '') + '>' + esc(g[1]) + '</option>'; }).join('') +
+      '</select></label>' +
+      '<button class="btn btn-primary" style="margin-top:12px" data-action="check-run">' + (CHK.busy ? 'بنقارن…' : 'افحص السعر') + '</button>' +
+      '<div id="checkBody" style="margin-top:12px">' + checkBody() + '</div>' +
+    '</div>' +
+    '<div class="sec-h">قايمة الاستلام الآمن — ' + done + ' من ' + HAND_ITEMS.length + '</div>' +
+    '<div class="ck-list">' + rows + '</div>' +
+    (done >= HAND_ITEMS.length ? '<div class="note teal">' + icon('i-check') + '<div>كمّلت القايمة كلها. لو البائع رفض أي بند — خصوصًا مطابقة الرقم المسلسل — خد تقرير الرفض وامشي.</div></div>' : '') +
+    '<div class="btn-row" style="margin-top:12px">' +
+      '<button class="btn btn-outline" data-action="refusal">' + icon('i-copy') + 'تقرير رفض جاهز</button>' +
+      '<button class="btn btn-ghost" data-action="hand-reset">ابدأ القايمة من جديد</button>' +
+    '</div>' +
+    '<div class="note" style="margin-top:12px">' + icon('i-info') + '<div>الفحص ده تنظيمي — مش تقرير فني ولا إثبات ملكية. مطابقة الرقم المسلسل مع الفاتورة والعلبة هي أهم بند في القايمة.</div></div>' +
+  '</main>';
+}
+
+/* ---------- أرشيف الحالات ---------- */
+function screenCases(){
+  const list = casesList();
+  const open = openCase();
+  const rows = list.map(function(c){
+    const evs = (c.events || []).slice(-8).reverse().map(function(e){
+      return '<li><b>' + esc(e.text) + '</b><span>' + esc(fmtWhen(e.ts)) + '</span></li>';
+    }).join('');
+    return '<div class="case-row">' +
+      '<div class="top"><b>' + esc(c.model || 'جهاز من غير موديل') + '</b>' +
+        (c.closedAt ? '<span class="tag ok">' + esc(outcomeLabel(c.outcome) || 'اتقفلت') + '</span>' : '<span class="tag warn">مفتوحة</span>') + '</div>' +
+      '<p class="tiny" style="margin:4px 0 0">بدأت ' + esc(fmtWhen(c.startedAt)) + (c.closedAt ? ' · اتقفلت ' + esc(fmtWhen(c.closedAt)) : '') + '</p>' +
+      (evs ? '<ul class="tl">' + evs + '</ul>' : '') +
+      (c.closedAt
+        ? '<button class="btn btn-ghost btn-sm" style="margin-top:8px" data-action="case-del" data-id="' + esc(c.id) + '">امسح من الأرشيف</button>'
+        : '<div class="btn-row" style="margin-top:10px">' +
+            '<button class="btn btn-primary btn-sm" data-action="case-close" data-outcome="recovered">الجهاز رجع</button>' +
+            '<button class="btn btn-outline btn-sm" data-action="case-close" data-outcome="closed">اقفل الحالة</button>' +
+          '</div>') +
+    '</div>';
+  }).join('');
+  return flowBar('أرشيف الحالات', '#/') +
+  '<main class="screen">' +
+    '<h1>أرشيف الحالات</h1>' +
+    '<p class="lead">بدل ما الحالة تتمسح، بتتحول لسجل مقروء: إمتى بدأت، عملت إيه، وإيه اللي نفع. ده اللي بيوريك إنت محتاج تجهّز إيه تاني.</p>' +
+    (open ? '<div class="note teal">' + icon('i-clock') + '<div>فيه حالة مفتوحة بدأت ' + esc(fmtWhen(open.startedAt)) + '.</div></div>' : '') +
+    (list.length ? rows : '<div class="empty">' + icon('i-file') + '<b>مفيش حالات لسه</b><p>أول ما تدوس «موبايلي اتسرق»، الحالة بتتفتح لوحدها وتتسجل هنا.</p></div>') +
+    '<p class="tiny" style="text-align:center;margin-top:16px">كل ده على موبايلك. مفيش سيرفر بيشوفه.</p>' +
+  '</main>';
+}
+
+/* ---------- المشاركة ---------- */
+const GUEST_URL = 'https://regja3.web.app/g/';
+function waNum(v){
+  let s = String(v || '').replace(/[^0-9]/g, '');
+  if(!s) return '';
+  if(s.charAt(0) === '0' && s.length === 11) s = '20' + s.slice(1);
+  if(s.length === 10 && s.charAt(0) === '1') s = '20' + s;
+  return s;
+}
+function waLink(num, text){
+  const n = waNum(num);
+  return 'https://wa.me/' + (n ? n : '') + '?text=' + encodeURIComponent(text);
+}
+function crisisText(){
+  const d = D.device || {};
+  return 'الموبايل اتسرق دلوقتي.\n' +
+    (d.model ? 'الجهاز: ' + d.model + '\n' : '') +
+    'لو حد كلّمني على الرقم القديم، متردوش عليه ومتبعتوش أي كود.\n' +
+    (d.phone ? 'رقم التواصل البديل: ' + d.phone + '\n' : '') +
+    'ابعتلي رسالة هنا لو عرفت أي حاجة.';
+}
+function monitorText(){
+  const wl = watchList();
+  const model = wl.models[0] || (D.device && D.device.model) || 'موبايل';
+  const gov = wl.govs.length ? wl.govs.map(govName).join('، ') : 'القاهرة';
+  return 'ممكن تساعدني تراقب إعلانات المستعمل؟\n' +
+    'بندوّر على: ' + model + '\n' +
+    'المحافظات: ' + gov + '\n' +
+    'افتح رجعه من هنا: ' + GUEST_URL + '\n' +
+    'من التطبيق: «راقب الإعلانات» ← اكتب نفس الموديل واختار نفس المحافظة.';
+}
+function snapshotText(){
+  const d = D.device || {};
+  const c = openCase();
+  const sec = D.secure || {};
+  const r = readiness();
+  const done = [];
+  if(sec.stopline) done.push('الخط اتوقف');
+  if(sec.freeze) done.push('البطاقات اتجمّدت');
+  if(sec.signout) done.push('خرجت من الحسابات');
+  if(sec.pass) done.push('غيّرت باسورد الإيميل');
+  if(sec.unlink) done.push('فصلت واتساب وتيليجرام');
+  const lines = [
+    'حالة موبايل مسروق — من رجعه',
+    'الوقت: ' + fmtWhen(Date.now()),
+    'الجهاز: ' + (d.model || 'مش مكتوب') + (d.serial ? ' · ' + d.serial : ''),
+    'صاحب الجهاز: ' + (D.owner || 'مش مكتوب'),
+    c ? 'الحالة بدأت: ' + fmtWhen(c.startedAt) : 'مفيش حالة مفتوحة',
+    'الخطوات اللي خلصت: ' + (done.length ? done.join(' · ') : 'لسه مفيش'),
+    'آخر مكان معروف: ' + (D.lastPlace || 'مش مكتوب'),
+    'الجاهزية: ' + r.score + '/100'
+  ];
+  return lines.join('\n');
+}
+function screenShare(){
+  const d = D.device || {};
+  const c0 = (D.contacts && D.contacts[0]) || '';
+  const c1 = (D.contacts && D.contacts[1]) || '';
+  const crisis = crisisText();
+  return flowBar('مشاركة', '#/') +
+  '<main class="screen">' +
+    '<h1>مشاركة ومفتاح الأزمة</h1>' +
+    '<p class="lead">لما الموبايل يتسرق، إنت مش هتقدر تفتح التطبيق من الموبايل المسروق. الصفحة الخفيفة دي بتفتح من أي موبايل تاني — من غير تثبيت ومن غير حساب.</p>' +
+    '<div class="qr-box">' +
+      '<img src="/g/qr.png" alt="كود QR لصفحة الطوارئ" width="96" height="96">' +
+      '<div style="flex:1;min-width:0">' +
+        '<b style="font-size:14.5px">صفحة الطوارئ</b>' +
+        '<p class="tiny" style="margin:2px 0 8px;word-break:break-all">' + esc(GUEST_URL) + '</p>' +
+        '<div class="btn-row">' +
+          '<button class="btn btn-outline btn-sm" data-action="copy-guest">انسخ اللينك</button>' +
+          '<a class="btn btn-outline btn-sm" href="' + GUEST_URL + '" target="_blank" rel="noopener">افتحها</a>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="note teal" style="margin-top:12px">' + icon('i-info') + '<div>صوّر الكود ده أو اطبعه وحطه في محفظتك أو ابعت اللينك لنفسك على إيميل. الصفحة فيها الخطوات وأرقام الشركات وتنبيه الروابط المزيفة.</div></div>' +
+
+    '<div class="sec-h">مشاركة لحظة الأزمة</div>' +
+    '<div class="card">' +
+      '<p class="tiny" style="margin:0 0 10px">رقمين لأقرب شخصين. الزرار بيبعت رسالة جاهزة على واتساب فيها إن الموبايل اتسرق والرقم البديل.</p>' +
+      '<label class="field"><span>رقم أول شخص</span><input data-contact="0" inputmode="tel" dir="ltr" value="' + esc(c0) + '" placeholder="01xxxxxxxxx" autocomplete="off"></label>' +
+      '<label class="field" style="margin-bottom:0"><span>رقم تاني (اختياري)</span><input data-contact="1" inputmode="tel" dir="ltr" value="' + esc(c1) + '" placeholder="01xxxxxxxxx" autocomplete="off"></label>' +
+      '<div class="btn-row" style="margin-top:12px">' +
+        (c0 ? '<a class="btn btn-primary" href="' + esc(waLink(c0, crisis)) + '" target="_blank" rel="noopener">واتساب للأول</a>' : '<button class="btn btn-primary" data-action="copy-crisis">انسخ الرسالة</button>') +
+        (c1 ? '<a class="btn btn-outline" href="' + esc(waLink(c1, crisis)) + '" target="_blank" rel="noopener">واتساب للتاني</a>' : '<button class="btn btn-outline" data-action="copy-crisis">انسخ الرسالة</button>') +
+      '</div>' +
+      '<p class="tiny" style="margin:10px 0 0">الرسالة: «' + esc(crisis.split('\n')[0]) + ' …»</p>' +
+    '</div>' +
+
+    '<div class="sec-h">مشاركة المراقبة</div>' +
+    '<div class="card">' +
+      '<p class="tiny" style="margin:0 0 10px">لو حد من أهلك عايز يساعد: ابعتله الموديل والمحافظة. هو يفعّل المراقبة على جهازه بكوده، وإنت تفضل مسيطر على اللي بيوصلك.</p>' +
+      '<div class="btn-row">' +
+        '<button class="btn btn-outline" data-action="copy-monitor">' + icon('i-copy') + 'انسخ رسالة المراقبة</button>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="sec-h">نسخة حالة (مقروءة فقط)</div>' +
+    '<div class="card">' +
+      '<p class="tiny" style="margin:0 0 10px">لو أهلك بيسألوا كل شوية: ابعتلهم ملخص واحد فيه اللي خلص واللي لسه. مش بيتفتح من حد تاني، ومفيش فيه بيانات زيادة.</p>' +
+      '<div class="msg-card" style="font-size:13px">' + esc(snapshotText()) + '</div>' +
+      '<div class="btn-row" style="margin-top:10px">' +
+        '<button class="btn btn-primary btn-sm" data-action="copy-snapshot">' + icon('i-copy') + 'انسخ النسخة</button>' +
+        '<a class="btn btn-outline btn-sm" href="' + esc(waLink(c0 || '', snapshotText())) + '" target="_blank" rel="noopener">واتساب</a>' +
+      '</div>' +
+    '</div>' +
+    '<p class="tiny" style="text-align:center;margin-top:16px">مفيش سيرفر بيبعت حاجة عنك. اللينكات دي بتفتح التطبيق بس.</p>' +
+  '</main>';
+}
+
+/* ---------- نسخة احتياطية مشفّرة ---------- */
+async function backupExport(){
+  const pass = prompt('كلمة سر للملف (٦ حروف على الأقل). هتحتاجها وقت الاستيراد.');
+  if(!pass) return;
+  if(pass.length < 6){ toast('كلمة السر لازم ٦ حروف على الأقل'); return; }
+  const payload = JSON.stringify({ v:1, at:Date.now(), D:D, watch:watchList() });
+  try{
+    const enc = new TextEncoder();
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const km = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name:'PBKDF2', salt:salt, iterations:120000, hash:'SHA-256' }, km, { name:'AES-GCM', length:256 }, false, ['encrypt']);
+    const ct = await crypto.subtle.encrypt({ name:'AES-GCM', iv:iv }, key, enc.encode(payload));
+    const out = { v:1, enc:'aes-gcm', kdf:'pbkdf2-sha256', it:120000, salt:b64(salt), iv:b64(iv), ct:b64(ct) };
+    downloadFile('regja3-backup-' + new Date().toISOString().slice(0,10) + '.json', JSON.stringify(out));
+    toast('النسخة اتنزّلت على جهازك');
+  }catch(e){
+    toast('التشفير مش متاح في المتصفح ده — افتح التطبيق من اللينك الأساسي');
+  }
+}
+async function backupImportFile(file){
+  const pass = prompt('كلمة سر الملف');
+  if(!pass) return;
+  try{
+    const j = JSON.parse(await file.text());
+    if(!j || !j.ct) throw new Error('bad');
+    const enc = new TextEncoder();
+    const km = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name:'PBKDF2', salt:unb64(j.salt), iterations:Number(j.it) || 120000, hash:'SHA-256' }, km, { name:'AES-GCM', length:256 }, false, ['decrypt']);
+    const pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv:unb64(j.iv) }, key, unb64(j.ct));
+    const obj = JSON.parse(new TextDecoder().decode(pt));
+    const base = loadData();
+    const merged = Object.assign(base, obj.D || {});
+    merged.device = Object.assign(base.device, (obj.D && obj.D.device) || {});
+    D = merged;
+    saveData();
+    if(obj.watch) saveWatchList(obj.watch);
+    render();
+    toast('رجعت بياناتك');
+  }catch(e){ toast('الملف مش مقروء أو كلمة السر غلط'); }
+}
+
+/* ---------- نصوص جاهزة للنسخ ---------- */
+function vaultText(){
+  const d = D.device || {};
+  const im = imeiCheck(d.serial);
+  return 'بيانات جهاز — رجعه\n' +
+    'صاحب الجهاز: ' + (D.owner || '—') + '\n' +
+    'الموديل: ' + (d.model || '—') + '\n' +
+    'السيريال / IMEI: ' + (d.serial || '—') + (d.serial ? (im.ok ? ' (متطابق)' : ' (محتاج مراجعة)') : '') + '\n' +
+    'رقم الفاتورة: ' + (d.invoice || '—') + '\n' +
+    'تاريخ الشراء: ' + (d.buyDate || '—') + '\n' +
+    'علامات مميزة: ' + (d.marks || '—') + '\n' +
+    'رقم التواصل: ' + (d.phone || '—') + '\n' +
+    'التاريخ: ' + today();
+}
+function receiptText(){
+  const d = D.device || {};
+  return 'إيصال بيع موبايل مستعمل\n' +
+    'التاريخ: ' + today() + '\n' +
+    'البائع: ' + (D.owner || '—') + '\n' +
+    'المشتري: ' + ((D.sell && D.sell.buyer) || '—') + '\n' +
+    'الموديل: ' + (d.model || '—') + '\n' +
+    'السيريال / IMEI: ' + (d.serial || '—') + '\n' +
+    'السعر: ' + ((D.sell && D.sell.price) || '—') + ' جنيه\n' +
+    'الجهاز ممسوح ومفصول من كل الحسابات، والبيع نهائي باتفاق الطرفين.';
+}
+function refusalText(){
+  const d = D.device || {};
+  return 'رفض استلام جهاز مستعمل — من رجعه\n' +
+    'التاريخ: ' + today() + '\n' +
+    'الموديل: ' + (d.model || CHK.q || '—') + '\n' +
+    'السبب: البائع رفض مطابقة الرقم المسلسل (IMEI) بين الإعدادات والعلبة/الفاتورة.\n' +
+    'مطابقة الرقم المسلسل هي أبسط تأكيد إن الجهاز مش مسروق أو متبدّل. الرفض لوحده مش دليل جريمة، بس بيمنع إتمام الصفقة.\n' +
+    'نصيحة: متحوّلش أي مبلغ قبل مطابقة الرقم ومعاينة الجهاز.';
+}
+
+/* ---------- مراقبة: جودة السوق، سجل الفحص، تطابق ---------- */
+const FAST_WORDS = ['مستعجل','مستعجله','للسفر','عاجل','بدون علبه','بدون العلبه','الشاحن ضاع','متاح بالليل','لقطه','لقطة'];
+function fastSale(title){
+  const t = normTxt(title);
+  for(let i = 0; i < FAST_WORDS.length; i++){ if(t.indexOf(normTxt(FAST_WORDS[i])) !== -1) return true; }
+  return false;
+}
+function matchScore(title, query){
+  const r = matchInfo(title, query);
+  if(!r.ok) return 0;
+  const t = normTxt(title).split(' ').filter(Boolean);
+  const parts = modelParts(query);
+  const need = parts.model.filter(function(w){ return ID_SUFFIX.indexOf(w) === -1; });
+  if(!need.length) return 75;
+  let hit = 0;
+  need.forEach(function(w){ if(t.indexOf(w) !== -1) hit++; });
+  return Math.min(100, Math.round(70 + 30 * (hit / need.length)));
+}
+function marketQuality(data, govs){
+  const out = [];
+  (govs || []).forEach(function(g){
+    const gi = (data && data.govs) ? data.govs[g] : null;
+    if(!gi) return;
+    const used = gi.used || 0;
+    let cls = 'bad', label = 'مفيش نشاط';
+    if(used >= 40){ cls = 'ok'; label = 'سوق نشط'; }
+    else if(used >= 12){ cls = 'warn'; label = 'نشاط متوسط'; }
+    else if(used > 0){ cls = 'warn'; label = 'نشاط ضعيف'; }
+    out.push({ gov:g, name:govName(g), used:used, scanned:gi.scanned || 0, cls:cls, label:label, status:gi.status || '' });
+  });
+  return out;
+}
+let DROP_CACHE = {};
+function noteSeen(ads){
+  if(!D.seen || typeof D.seen !== 'object') D.seen = {};
+  const now = Date.now();
+  DROP_CACHE = {};
+  ads.forEach(function(a){
+    if(!a || !a.id) return;
+    const p = Number(a.price);
+    if(!p) return;
+    const prev = D.seen[a.id];
+    if(prev && prev.p && p < prev.p * 0.9) DROP_CACHE[a.id] = prev.p;
+    D.seen[a.id] = { p:p, t:now };
+  });
+  const keys = Object.keys(D.seen);
+  if(keys.length > 400){
+    keys.sort(function(x, y){ return (D.seen[x].t || 0) - (D.seen[y].t || 0); });
+    keys.slice(0, keys.length - 400).forEach(function(k){ delete D.seen[k]; });
+  }
+  saveData();
+}
+function logScan(entry){
+  if(!Array.isArray(D.log)) D.log = [];
+  const last = D.log[0];
+  if(last && (Date.now() - last.ts) < 20 * 60 * 1000 && last.model === entry.model) return;
+  D.log.unshift(entry);
+  if(D.log.length > 40) D.log = D.log.slice(0, 40);
+  saveData();
+}
+function screenLog(){
+  const list = Array.isArray(D.log) ? D.log : [];
+  const rows = list.map(function(e){
+    return '<div class="case-row">' +
+      '<div class="top"><b>' + esc(e.model || 'موديل مش مكتوب') + '</b><span class="tiny">' + esc(fmtWhen(e.ts)) + '</span></div>' +
+      '<p class="tiny" style="margin:4px 0 0">اتقرأ <b>' + (e.scanned || 0) + '</b> إعلان · مطابق <b>' + (e.matched || 0) + '</b>' +
+        (e.excluded ? ' · اتستبعد <b>' + e.excluded + '</b>' : '') + '</p>' +
+      (e.govs && e.govs.length ? '<p class="tiny" style="margin:2px 0 0">' + esc(e.govs.map(govName).join('، ')) + '</p>' : '') +
+    '</div>';
+  }).join('');
+  return flowBar('سجل الفحص', '#/watch') +
+  '<main class="screen">' +
+    '<h1>سجل الفحص</h1>' +
+    '<p class="lead">كل مرة المراقبة بتقرا إعلانات، بنسجّل هنا: كام إعلان اتقرا، وكام واحد اتستبعد ولإيه. عشان تشوف بعينك إن الفلتر شغال، وتعلّم «مش جهازي» على اللي بيزعّجك.</p>' +
+    (list.length ? rows : '<div class="empty">' + icon('i-radar') + '<b>لسه مفيش فحص مسجّل</b><p>أول ما تفتح «راقب الإعلانات» والمراقبة شغالة، السجل بيتملى لوحده.</p></div>') +
+    '<div class="note">' + icon('i-info') + '<div>الإعلانات المكتوب عليها «جديد» بتتستبعد، والإعلانات اللي مالهاش موديل في العنوان بتتستبعد كمان. «مش جهازي» بتشيل الإعلان من نتايجك بس.</div></div>' +
+    '<p class="tiny" style="text-align:center;margin-top:16px">السجل ده على موبايلك — مش بيتبعت لحد.</p>' +
+  '</main>';
+}
+
+/* ---------- كارت الحالة (بيظهر في خطوة السرقة) ---------- */
+function caseCard(){
+  const c = openCase();
+  if(!c) return '';
+  return '<div class="card">' +
+    '<div class="wl-head">الحالة اتفتحت</div>' +
+    '<p class="small" style="margin:0 0 10px">بدأنا نسجّل الساعة <b>' + esc(fmtWhen(c.startedAt)) + '</b> — عشان يبقى معاك تسلسل زمني لو احتجته في البلاغ.</p>' +
+    '<div class="tag-row">' +
+      '<a class="tag ok" href="#/share">مشاركة لحظة الأزمة</a>' +
+      '<a class="tag warn" href="#/secure">تأمين الحسابات</a>' +
+      '<a class="tag" href="#/cases">أرشيف الحالات</a>' +
+    '</div>' +
+  '</div>';
+}
+
+
+/* ---------- تشغيل فحص السعر ---------- */
+function paintCheck(){
+  const host = document.getElementById('checkBody');
+  if(host) host.innerHTML = checkBody();
+  const btn = document.querySelector('[data-action="check-run"]');
+  if(btn) btn.textContent = CHK.busy ? 'بنقارن…' : 'افحص السعر';
+}
+function runCheck(){
+  CHK.err = '';
+  const q = String(CHK.q || '').trim();
+  const price = Number(String(CHK.price || '').replace(/[^0-9]/g, ''));
+  if(!q){ CHK.err = 'اكتب موديل الجهاز الأول'; paintCheck(); return; }
+  CHK.busy = true; paintCheck();
+  ensurePrices().then(function(){
+    CHK.busy = false;
+    if(!priceData){ CHK.err = 'مش قادر أجيب الأسعار دلوقتي — اتأكد من النت وجرّب تاني'; paintCheck(); return; }
+    const m = findPriceModel(q);
+    if(!m){ CHK.res = { kind:'nomodel' }; paintCheck(); return; }
+    const st = condStats(m, 'used');
+    const g = (m.govs && CHK.gov && m.govs[CHK.gov]) || null;
+    const useGov = !!(g && (g.n || 0) >= 3);
+    const med = useGov ? g.med : st.med;
+    const n = useGov ? (g.n || 0) : (st.n || 0);
+    const min = useGov ? g.min : st.min;
+    CHK.res = { kind:'ok', model:m, name:modelNameAr(m), med:med, n:n, min:min, price:price, ratio:(med && price) ? price / med : 0, gov: useGov ? CHK.gov : '' };
+    paintCheck();
+  }).catch(function(){ CHK.busy = false; CHK.err = 'حصلت مشكلة في جلب الأسعار'; paintCheck(); });
+}
+
 /* ---------- boot ---------- */
 window.addEventListener('hashchange', function(){ showInfo = false; render(); });
 (function boot(){
@@ -2977,11 +4036,19 @@ window.addEventListener('hashchange', function(){ showInfo = false; render(); })
       if(/^[a-z0-9-]+$/.test(mk)){ setPriceSel({ model: mk, gov: '', cond: 'used' }); location.hash = '#/price'; }
     }
     if(q.has('demo') && !localStorage.getItem(KEY)){
-      D = { device:{ model:'Samsung Galaxy A32', serial:'356789012345678', photo:'', phone:'01012345678', reward:'1000' },
+      D = { device:{ model:'Samsung Galaxy A32', serial:'356789012345672', photo:'', phone:'01012345678', reward:'1000' },
             lastPlace:'محطة مترو العباسية، القاهرة', owner:'محمود عادل', updatedAt:new Date().toISOString() };
       saveData();
     }
   }catch(e){}
+  if(!D.secure || typeof D.secure !== 'object') D.secure = {};
+  if(!Array.isArray(D.contacts)) D.contacts = ['',''];
+  if(!Array.isArray(D.cases)) D.cases = [];
+  if(!Array.isArray(D.log)) D.log = [];
+  if(!D.seen || typeof D.seen !== 'object') D.seen = {};
+  if(!D.sell || typeof D.sell !== 'object') D.sell = {};
+  if(!D.hand || typeof D.hand !== 'object') D.hand = {};
+  try{ if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){}); }catch(e){}
   if(!location.hash) location.hash = '#/';
   render();
   try{ refreshBadge(); }catch(e){}
@@ -2997,4 +4064,4 @@ window.addEventListener('hashchange', function(){ showInfo = false; render(); })
   }, 60000);
 })();
 </script></body></html>
-<!-- build 2027-01-02T16:50 -->
+<!-- build 2027-01-02T18:55 -->
