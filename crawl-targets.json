@@ -1,9 +1,9 @@
 {
  "version": 1,
- "updatedAt": "2027-01-02T07:34:28.725Z",
+ "updatedAt": "2027-01-02T09:01:39.351Z",
  "query": "موبايل",
  "budgetPerRun": 10,
- "runsPerDay": 2,
+ "runsPerDay": 24,
  "models": [
   "Samsung A20s",
   "iPhone 13"
@@ -147,6 +147,6 @@
    "note": "slug corrected 2027-01-02 via the Marketplace location picker — label: العريش"
   }
  ],
- "notes": "المطابقة بتحصل في التطبيق محليًا على أي موديل، فقائمة models للعلم فقط. verified=true معناها إن الـslug رجّع إعلانات فعليًا. budgetPerRun=10 يعني 10 صفحات بحث في اللفة، والتناوب: اللفة الصبح أول 10، ولفة بالليل اللي بعدهم، فالمحافظات الـ24 بتتغطى كل يوم مرة. أي slug مش verified بيتجرب ويتشال من القائمة لو رجّع صفر إعلانات. | 2027-01-01: every slug was validated by checking whether /marketplace/{slug}/search/ redirects to /marketplace/category/search/. 4 slugs were wrong and are corrected (kafrelsheikh->kafr-el-sheikh, fayoum->faiyum, assiut->asyut, banisuef->beni-suef). 6 could not be resolved by any name tried and moved to unresolvedGovernorates, so they no longer take rotation slots. Governorates are now 18. | 2027-01-02: all 24 governorates resolve now. The 6 parked ones were resolved through Marketplace own location picker, which returns numeric place slugs (banha 110364562325839, shebin 108662412498149, damanhour 102154523159279, hurghada 104066399629872, marsa-matrouh 106574379379431, arish 112219805471432). unresolvedGovernorates is empty.",
+ "notes": "المطابقة بتحصل في التطبيق محليًا على أي موديل، فقائمة models للعلم فقط. verified=true معناها إن الـslug رجّع إعلانات فعليًا. budgetPerRun=10 يعني 10 صفحات بحث في اللفة، والتناوب: اللفة الصبح أول 10، ولفة بالليل اللي بعدهم، فالمحافظات الـ24 بتتغطى كل يوم مرة. أي slug مش verified بيتجرب ويتشال من القائمة لو رجّع صفر إعلانات. | 2027-01-01: every slug was validated by checking whether /marketplace/{slug}/search/ redirects to /marketplace/category/search/. 4 slugs were wrong and are corrected (kafrelsheikh->kafr-el-sheikh, fayoum->faiyum, assiut->asyut, banisuef->beni-suef). 6 could not be resolved by any name tried and moved to unresolvedGovernorates, so they no longer take rotation slots. Governorates are now 18. | 2027-01-02: all 24 governorates resolve now. The 6 parked ones were resolved through Marketplace own location picker, which returns numeric place slugs (banha 110364562325839, shebin 108662412498149, damanhour 102154523159279, hurghada 104066399629872, marsa-matrouh 106574379379431, arish 112219805471432). unresolvedGovernorates is empty. | 2027-01-02: cadence raised to hourly at the user's request (runsPerDay 24). budgetPerRun stays 10, so all 24 governorates are covered roughly every 2.4 hours instead of about once a day. If Facebook ever shows a verification screen the Marketplace crawl stops and the souq crawl keeps going.",
  "unresolvedGovernorates": []
 }
