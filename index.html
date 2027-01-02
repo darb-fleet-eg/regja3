@@ -830,6 +830,7 @@ function screenHome(){
     '</div>' +
 
     '<p class="footline">مفيش تسجيل دخول ومفيش سيرفر.<br>كل بياناتك متخزنة على الموبايل ده بس.</p>' +
+    '<p class="footline"><a href="/price/">أسعار الموبايلات المستعملة في مصر</a></p>' +
   '</main>';
 }
 
@@ -2672,6 +2673,7 @@ function screenPrice(){
       '<div id="priceList" class="price-list"><div class="tiny">بنجيب القايمة…</div></div>' +
     '</div>' +
     '<div id="priceBody"></div>' +
+    '<p class="tiny" style="margin:18px 0 0;text-align:center"><a href="/price/">كل الموديلات وأسعارها في صفحة واحدة</a></p>' +
   '</main>';
 }
 
@@ -2970,6 +2972,10 @@ window.addEventListener('hashchange', function(){ showInfo = false; render(); })
 (function boot(){
   try{
     const q = new URLSearchParams(location.search);
+    if(q.has('m')){
+      const mk = q.get('m');
+      if(/^[a-z0-9-]+$/.test(mk)){ setPriceSel({ model: mk, gov: '', cond: 'used' }); location.hash = '#/price'; }
+    }
     if(q.has('demo') && !localStorage.getItem(KEY)){
       D = { device:{ model:'Samsung Galaxy A32', serial:'356789012345678', photo:'', phone:'01012345678', reward:'1000' },
             lastPlace:'محطة مترو العباسية، القاهرة', owner:'محمود عادل', updatedAt:new Date().toISOString() };
