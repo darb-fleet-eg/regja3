@@ -9,13 +9,24 @@ on:
       - 'manifest.webmanifest'
       - 'sw.js'
       - 'icon.svg'
+      - 'prices.json'
+      - 'price-pages.mjs'
+      - '.github/workflows/deploy.yml'
+  workflow_run:
+    workflows: ["prices"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,6 +34,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+
+      # صفحات الأسعار العامة بتتبني من prices.json قبل النشر، عشان الأرقام تفضل محدَّثة
+      - name: Build public price pages
+        run: node price-pages.mjs
 
       - name: Firebase hosting deploy
         env:
