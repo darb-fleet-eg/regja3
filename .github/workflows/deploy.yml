@@ -8,6 +8,7 @@ on:
       - 'firebase.json'
       - 'manifest.webmanifest'
       - 'sw.js'
+      - 'g/**'
       - 'icon.svg'
       - 'prices.json'
       - 'price-pages.mjs'
