@@ -17,23 +17,8 @@ async function accessToken(){
   return j.access_token;
 }
 const B = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
-const now = new Date();
-const iso = d => d.toISOString();
-async function put(tok, path, fields){
-  const r = await fetch(`${B}/${path}`, {method:'PATCH', headers:{authorization:'Bearer '+tok,'content-type':'application/json'}, body:JSON.stringify({fields})});
-  console.log(path, r.status, (await r.text()).slice(0,120));
-}
 const tok = await accessToken();
-const cases = [
-  { dev:'testactive00000000000000000001', code:'TST-001', exp:new Date(Date.now()+10*864e5) },
-  { dev:'testexpired00000000000000000002', code:'TST-002', exp:new Date(Date.now()-2*864e5) }
-];
-for(const c of cases){
-  await put(tok, `activations/${c.dev}`, {
-    code:{stringValue:c.code}, deviceId:{stringValue:c.dev}, model:{stringValue:'Samsung A20s'},
-    gov:{stringValue:'cairo'}, status:{stringValue:'active'}, createdAt:{timestampValue:iso(now)},
-    expiresAt:{timestampValue:iso(c.exp)}, price:{integerValue:'30'}, plan:{stringValue:'30d'},
-    approvedBy:{stringValue:'test@test'}, approvedAt:{timestampValue:iso(now)}
-  });
-  await put(tok, `codes/${c.code}`, { deviceId:{stringValue:c.dev}, createdAt:{timestampValue:iso(now)} });
+for(const path of ['activations/testactive00000000000000000001','activations/testexpired00000000000000000002','codes/TST-001','codes/TST-002']){
+  const r = await fetch(`${B}/${path}`, {method:'DELETE', headers:{authorization:'Bearer '+tok}});
+  console.log(path, r.status);
 }
